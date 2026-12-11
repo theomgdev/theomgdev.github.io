@@ -8,6 +8,7 @@ import { SITE, RESEARCH_FEATURE, RESEARCH, PAPERS, LIVE, TOOLS, OLDER, PATH, PRI
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s); };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const vimg = (p) => `${p}?v=${ver(p.replace(/^\//, ''))}`;
 const ver = (p) => createHash('sha1').update(readFileSync(join(ROOT, p))).digest('hex').slice(0, 8);
 const V = { css: ver('assets/site.css'), js: ver('assets/site.js') };
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -157,7 +158,7 @@ ${header(L)}
         <p>${L.featureP}</p>
         <a class="btn pri" href="${F.url}" rel="noopener">${L.featureCta} ${ARROW}</a>
       </div>
-      <figure><img src="${F.img}" width="${F.imgW}" height="${F.imgH}" alt="${esc(L.imgAltOdyss)}" loading="lazy" decoding="async"><figcaption class="mono">${L.imgCapOdyss}</figcaption></figure>
+      <figure><img src="${vimg(F.img)}" width="${F.imgW}" height="${F.imgH}" alt="${esc(L.imgAltOdyss)}" loading="lazy" decoding="async"><figcaption class="mono">${L.imgCapOdyss}</figcaption></figure>
       <div class="stats">
         ${F.stats.map((x) => `<div class="stat"><div class="n" data-count="${x.n}">${fmtN(x.n)}</div><div class="k mono">${lc(x.k[lang])}</div><p>${x.v[lang]}</p></div>`).join('')}
       </div>
@@ -178,7 +179,7 @@ ${header(L)}
     <div class="live">
       ${LIVE.map((x, i) => {
         const cls = x.big ? 'tile big' : (x.img ? 'tile' : 'tile small');
-        const shot = x.img ? `<a class="shot" href="${x.url}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${x.img}" width="${x.imgW}" height="${x.imgH}" alt="" loading="lazy" decoding="async"></a>` : (x.art ? `<div class="artbox">${ART[x.art]}</div>` : '');
+        const shot = x.img ? `<a class="shot" href="${x.url}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${vimg(x.img)}" width="${x.imgW}" height="${x.imgH}" alt="" loading="lazy" decoding="async"></a>` : (x.art ? `<div class="artbox">${ART[x.art]}</div>` : '');
         return `<article class="${cls} rv">${shot}<div class="body"><div class="tg mono livedot">${lc(x.tag[lang])}</div><h3>${x.name}</h3><p>${x.d[lang]}</p><div class="acts"><a class="btn pri" href="${x.url}" rel="noopener">${L.open} ${ARROW}</a><a class="btn" href="${x.src}" rel="noopener">${L.source}</a></div></div></article>`;
       }).join('\n      ')}
     </div>

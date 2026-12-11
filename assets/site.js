@@ -20,7 +20,7 @@
   function countUp(el) {
     const end = +el.dataset.count; if (reduce || end === 0) { el.textContent = end.toLocaleString(doc.lang); return; }
     const t0 = performance.now(), dur = 1400;
-    const f = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+    const f = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
       el.textContent = Math.round(end * e).toLocaleString(doc.lang); if (p < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   }
