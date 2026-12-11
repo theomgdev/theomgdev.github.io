@@ -157,7 +157,7 @@ ${header(L)}
         <div class="meta mono"><span>${F.lang}</span><span>${F.license}</span><span>v3.x</span></div>
         <h3>${F.name}</h3>
         <p>${L.featureP}</p>
-        <div class="ctas"><a class="btn pri" href="${ODYSS[lang].path}">${L.featureMore} ${ARROW}</a><a class="btn" href="${F.url}" rel="noopener">GitHub</a></div>
+        <div class="ctas"><a class="btn pri" href="${ODYSS[lang].path}">${L.featureMore} ${ARROW}</a><a class="btn" href="${F.url}" rel="noopener"><span class="sr">OdyssNet · </span>GitHub</a></div>
       </div>
       <figure><img src="${vimg(F.img)}" width="${F.imgW}" height="${F.imgH}" alt="${esc(L.imgAltOdyss)}" loading="lazy" decoding="async"><figcaption class="mono">${L.imgCapOdyss}</figcaption></figure>
       <div class="stats">
@@ -181,7 +181,7 @@ ${header(L)}
       ${LIVE.map((x, i) => {
         const cls = x.big ? 'tile big' : (x.img ? 'tile' : 'tile small');
         const shot = x.img ? `<a class="shot" href="${x.url}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${vimg(x.img)}" width="${x.imgW}" height="${x.imgH}" alt="" loading="lazy" decoding="async"></a>` : (x.art ? `<div class="artbox">${ART[x.art]}</div>` : '');
-        return `<article class="${cls} rv">${shot}<div class="body"><div class="tg mono livedot">${lc(x.tag[lang])}</div><h3>${x.name}</h3><p>${x.d[lang]}</p><div class="acts"><a class="btn pri" href="${x.url}" rel="noopener">${L.open} ${ARROW}</a><a class="btn" href="${x.src}" rel="noopener">${L.source}</a></div></div></article>`;
+        return `<article class="${cls} rv">${shot}<div class="body"><div class="tg mono livedot">${lc(x.tag[lang])}</div><h3>${x.name}</h3><p>${x.d[lang]}</p><div class="acts"><a class="btn pri" href="${x.url}" rel="noopener">${lang==='tr'?`<span class="sr">${x.name}: </span>${L.open}`:`${L.open}<span class="sr"> ${x.name}</span>`} ${ARROW}</a><a class="btn" href="${x.src}" rel="noopener">${lang==='tr'?`<span class="sr">${x.name}: </span>${L.source}`:`${L.source}<span class="sr"> ${x.name}</span>`}</a></div></div></article>`;
       }).join('\n      ')}
     </div>
   </div>
