@@ -10,7 +10,7 @@
   /* ---------- header, nav, reveal ---------- */
   // the header sits on the print, then turns to paper once the print has scrolled past
   const top = document.querySelector('.top'), hero = document.querySelector('.hero');
-  const onScroll = () => { if (!top) return; const past = !hero || scrollY > hero.offsetHeight - top.offsetHeight - 8; top.classList.toggle('solid', past); top.classList.toggle('over', !past && scrollY > 24); };
+  const onScroll = () => { if (!top) return; top.style.setProperty('--sy', scrollY + 'px'); const past = !hero || scrollY > hero.offsetHeight - top.offsetHeight - 8; top.classList.toggle('solid', past); top.classList.toggle('over', !past && scrollY > 24); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   const io = new IntersectionObserver((es) => {
@@ -113,6 +113,35 @@
     shade.addColorStop(0, wide ? 'rgba(13,42,78,.8)' : 'rgba(13,42,78,.1)');
     shade.addColorStop(wide ? .55 : .3, wide ? 'rgba(13,42,78,.5)' : 'rgba(13,42,78,.72)');
     shade.addColorStop(1, wide ? 'rgba(13,42,78,0)' : 'rgba(13,42,78,.88)');
+    cvTop = r.top + scrollY; topH = top ? top.offsetHeight : 0;
+    photogram();
+  }
+
+  // A cyanotype photogram: whatever lies on the paper stays unexposed. Here the words
+  // lie on the print, so the network develops around them and never runs through a line of text.
+  const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+  let cvTop = 0, topH = 0;
+  function photogram() {
+    if (!hero) return;
+    mask.width = cv.width; mask.height = cv.height;
+    const cr = cv.getBoundingClientRect(), rs = [];
+    const lines = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); for (const q of rg.getClientRects()) rs.push(q); };
+    hero.querySelectorAll('.eyebrow,.lead,.lead2,.cap').forEach(lines);
+    hero.querySelectorAll('h1 .ln').forEach((ln) => { const a = ln.getBoundingClientRect(), b = (ln.firstElementChild || ln).getBoundingClientRect(); rs.push({ left: b.left, right: b.right, top: a.top + a.height * .08, bottom: a.bottom - a.height * .12 }); });
+    hero.querySelectorAll('.ctas a').forEach((a) => rs.push(a.getBoundingClientRect()));
+    const off = 20000, pad = 7;
+    mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.clearRect(0, 0, mask.width, mask.height);
+    mctx.fillStyle = mctx.shadowColor = '#000'; mctx.shadowBlur = 18 * dpr; mctx.shadowOffsetX = off * dpr;
+    mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (const q of rs) { if (q.right - q.left < 2) continue; mctx.fillRect(q.left - cr.left - pad - off, q.top - cr.top - pad, q.right - q.left + pad * 2, q.bottom - q.top + pad * 2); }
+  }
+  function unexpose() {
+    ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+    if (mask.width) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .93; ctx.drawImage(mask, 0, 0); ctx.globalAlpha = 1; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    // the masthead lies on the print too: keep the network out from under it
+    const yb = topH + scrollY - cvTop;
+    if (yb > 0) { const g = ctx.createLinearGradient(0, yb - 10, 0, yb + 60); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, yb - 10); ctx.fillStyle = g; ctx.fillRect(0, yb - 10, W, 70); }
+    ctx.restore();
   }
 
   function draw(alpha) {
@@ -143,6 +172,7 @@
       ctx.fillStyle = v < 0 ? `rgba(160,198,240,${.45 + m * .55})` : `rgba(244,246,242,${.45 + m * .55})`;
       ctx.beginPath(); ctx.arc(x, y, 1.6 + m * 3.4, 0, 6.2832); ctx.fill();
     }
+    if (!panel) unexpose();
     // keep the words readable: the field fades under the text column
     if (shade) { ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H); }
     // h(t): a few neurons over time. The depth lives here.
@@ -164,6 +194,7 @@
   resize(); build();
   for (let k = 0; k < 160; k++) think();   // let it settle before anyone looks
   addEventListener('resize', () => { resize(); if (reduce) draw(1); }, { passive: true });
+  if (document.fonts) document.fonts.ready.then(() => { resize(); if (reduce) draw(1); });
 
   if (reduce) { draw(1); return; }
   let visible = true, last = performance.now(), acc = 0, raf = 0;

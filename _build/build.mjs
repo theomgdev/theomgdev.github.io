@@ -270,13 +270,22 @@ ${header(L)}
 }
 
 function depthFig(O) {
-  const layer = (x, y, c, t) => `<rect x="${x}" y="${y}" width="150" height="30" rx="6" class="${c}"/><text x="${x + 75}" y="${y + 20}" text-anchor="middle">${t}</text>`;
-  const L = [0, 1, 2, 3].map((i) => layer(40, 40 + i * 44, 'ly l' + i, 'W' + (i + 1))).join('');
-  const T = [0, 1, 2, 3].map((i) => `<g transform="translate(${300 + i * 78},0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t${i + 1}</text>${i < 3 ? '<path d="M58 123h18" class="ar"/>' : ''}</g>`).join('');
-  return `<figure class="depth print" role="img" aria-label="${esc(O.figAlt)}"><svg viewBox="0 0 640 250" aria-hidden="true">
+  const layer = (x, y, w, c, t) => `<rect x="${x}" y="${y}" width="${w}" height="30" rx="6" class="${c}"/><text x="${x + w / 2}" y="${y + 20}" text-anchor="middle">${t}</text>`;
+  const box = (x, y, i) => `<g transform="translate(${x},${y})"><rect x="0" y="0" width="56" height="56" rx="8" class="ly w"/><text x="28" y="33" text-anchor="middle">W</text><text x="28" y="83" text-anchor="middle" class="tt">t${i + 1}</text>${i < 3 ? `<path d="M58 28h${x === 28 + i * 76 ? 16 : 18}" class="ar"/>` : ''}</g>`;
+  // wide: side by side
+  const L = [0, 1, 2, 3].map((i) => layer(40, 40 + i * 44, 150, 'ly l' + i, 'W' + (i + 1))).join('');
+  const T = [0, 1, 2, 3].map((i) => box(300 + i * 78, 95, i)).join('');
+  // tall, for phones: stacked, so the labels stay a readable size
+  const Lt = [0, 1, 2, 3].map((i) => layer(70, 44 + i * 40, 200, 'ly l' + i, 'W' + (i + 1))).join('');
+  const Tt = [0, 1, 2, 3].map((i) => box(28 + i * 76, 332, i)).join('');
+  return `<figure class="depth print" role="img" aria-label="${esc(O.figAlt)}"><svg class="wide" viewBox="0 0 640 250" aria-hidden="true">
   <text x="115" y="22" text-anchor="middle" class="hd">${O.figSpatial}</text>${L}<text x="115" y="232" text-anchor="middle" class="tt">${O.figSpatialSub}</text>
   <path d="M245 30v190" class="div"/>
   <text x="446" y="22" text-anchor="middle" class="hd">${O.figTemporal}</text>${T}<path d="M328 90c0-34 236-34 236 0" class="ar loop"/><text x="446" y="232" text-anchor="middle" class="tt">${O.figTemporalSub}</text>
+</svg><svg class="tall" viewBox="0 0 340 464" aria-hidden="true">
+  <text x="170" y="24" text-anchor="middle" class="hd">${O.figSpatial}</text>${Lt}<text x="170" y="222" text-anchor="middle" class="tt">${O.figSpatialSub}</text>
+  <path d="M20 246h300" class="div"/>
+  <text x="170" y="280" text-anchor="middle" class="hd">${O.figTemporal}</text>${Tt}<path d="M56 327c0-30 228-30 228 0" class="ar loop"/><text x="170" y="452" text-anchor="middle" class="tt">${O.figTemporalSub}</text>
 </svg></figure>`;
 }
 
