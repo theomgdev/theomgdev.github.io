@@ -105,7 +105,7 @@ function header(L, home = true) {
   <div class="wrap">
     <a class="brand" href="${L.path}" aria-label="${SITE.name}">${MARK}<span>Cahit Karahan</span><span class="h">@${SITE.handle}</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="${h('research')}">${L.nav.research}</a><a href="${h('live')}">${L.nav.live}</a><a href="${h('tools')}">${L.nav.tools}</a><a href="${h('path')}">${L.nav.path}</a><a href="${h('contact')}">${L.nav.contact}</a>
+      <a href="${h('research')}">${L.nav.research}</a><a href="${h('live')}">${L.nav.live}</a><a href="${h('tools')}">${L.nav.tools}</a><a href="${h('path')}">${L.nav.path}</a><a href="${h('principles')}">${L.nav.principles}</a><a href="${h('contact')}">${L.nav.contact}</a>
     </nav>
     <span class="tick" aria-hidden="true">t = <b id="tick">000000</b></span>
     <a class="lang" href="${L.switchHref}" hreflang="${L.switchLang}" lang="${L.switchLang}">${L.switchLabel}</a>
@@ -142,7 +142,7 @@ ${header(L)}
   </div>
 </section>
 
-<div class="band" aria-label="${esc(L.quote)} (${esc(L.quoteSrc)})"><div class="run" aria-hidden="true">${(`<span>${L.quote}</span><span>${L.quoteSrc}</span>`).repeat(4)}</div></div>
+<figure class="band"><blockquote class="sr"><p>${L.quote}</p></blockquote><figcaption class="sr">${L.quoteSrc}</figcaption><div class="run" aria-hidden="true">${(`<span>${L.quote}</span><span>${L.quoteSrc}</span>`).repeat(4)}</div></figure>
 
 <section class="s" id="research" aria-labelledby="research-h">
   <div class="wrap">
@@ -160,7 +160,7 @@ ${header(L)}
       </div>
     </article>
     <div class="grid rv">
-      ${RESEARCH.map((r) => `<article class="card"><div class="tg mono"><span>${r.tag[lang]}</span>${ARROW}</div><h3>${r.name}</h3><p>${r.d[lang]}</p><a class="cover" href="${r.url}" rel="noopener" aria-label="${r.name} · GitHub"></a></article>`).join('\n      ')}
+      ${RESEARCH.map((r) => `<article class="card"><div class="tg mono"><span>${r.tag[lang]}</span>${ARROW}</div><h3>${r.name}</h3><p>${r.d[lang]}</p><a class="cover" href="${r.url}" rel="noopener"><span class="sr">${r.name} · GitHub</span></a></article>`).join('\n      ')}
     </div>
     <div class="papers rv">
       <div class="mono" style="color:var(--mute);padding-top:1.3rem">${L.papers}</div>
