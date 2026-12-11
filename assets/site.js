@@ -38,7 +38,7 @@
   const ctx = cv.getContext('2d', { alpha: false });
   const tickEl = document.getElementById('tick');
   const N = 56, K = 5, LONG = 2;
-  let W = 0, H = 0, dpr = 1, wide = true;
+  let W = 0, H = 0, dpr = 1, wide = true, shade = null;
   const px = new Float32Array(N), py = new Float32Array(N);   // positions, 0..1
   const ax = new Float32Array(N), ay = new Float32Array(N);   // anchors
   const h = new Float32Array(N), hp = new Float32Array(N), s = new Float32Array(N), b = new Float32Array(N), inp = new Float32Array(N);
@@ -70,7 +70,7 @@
       d.sort((a, c) => a[0] - c[0]);
       const pick = d.slice(0, K).map((x) => x[1]);
       for (let l = 0; l < LONG; l++) pick.push(d[K + Math.floor(rnd() * (N - K - 1))][1]);
-      for (const j of pick) { const key = i * N + j; if (seen.has(key)) continue; seen.add(key); edges.push({ i, j, w: gauss() * .62, tr: 0 }); }
+      pick.forEach((j, n) => { const key = i * N + j; if (seen.has(key)) return; seen.add(key); edges.push({ i, j, w: gauss() * .62, tr: 0, f: n < K ? 1 : .4 }); });
     }
   }
   function near(x, y, n) { for (let k = 0; k < n; k++) if ((ax[k] - x) ** 2 + (ay[k] - y) ** 2 < .0042) return true; return false; }
@@ -114,6 +114,10 @@
     dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; wide = W > 900;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    shade = wide ? ctx.createLinearGradient(0, 0, W * .62, 0) : ctx.createLinearGradient(0, H * .25, 0, H);
+    shade.addColorStop(0, wide ? 'rgba(11,11,10,.78)' : 'rgba(11,11,10,.15)');
+    shade.addColorStop(wide ? .55 : .5, wide ? 'rgba(11,11,10,.5)' : 'rgba(11,11,10,.62)');
+    shade.addColorStop(1, wide ? 'rgba(11,11,10,0)' : 'rgba(11,11,10,.8)');
   }
 
   function draw(alpha) {
@@ -126,7 +130,7 @@
     ctx.lineWidth = 1;
     for (const e of edges) {
       const hi = hp[e.i] + (h[e.i] - hp[e.i]) * alpha, hj = hp[e.j] + (h[e.j] - hp[e.j]) * alpha;
-      const w = e.w + e.tr, a = Math.min(.55, .04 + Math.abs(w * hi * hj) * 1.4 + Math.abs(e.tr) * .25);
+      const w = e.w + e.tr, a = e.f * Math.min(.55, .04 + Math.abs(w * hi * hj) * 1.4 + Math.abs(e.tr) * .25);
       ctx.strokeStyle = w * hj < 0 ? `rgba(255,90,40,${a})` : `rgba(236,230,218,${a * .8})`;
       ctx.beginPath(); ctx.moveTo(X(e.j), Y(e.j)); ctx.lineTo(X(e.i), Y(e.i)); ctx.stroke();
     }
@@ -144,10 +148,13 @@
       ctx.fillStyle = v < 0 ? `rgba(255,90,40,${.45 + m * .55})` : `rgba(236,230,218,${.4 + m * .6})`;
       ctx.beginPath(); ctx.arc(x, y, 1.6 + m * 3.4, 0, 6.2832); ctx.fill();
     }
+    // keep the words readable: the field fades under the text column
+    ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H);
     // h(t): a few neurons over time. The depth lives here.
     if (wide) {
       const bx = W - Math.min(380, W * .3) - 40, bw = Math.min(380, W * .3), by = H * .16, bh = 70;
-      ctx.strokeStyle = 'rgba(236,230,218,.08)'; ctx.strokeRect(bx, by - bh / 2 - 8, bw, bh + 16);
+      ctx.fillStyle = 'rgba(11,11,10,.82)'; ctx.fillRect(bx, by - bh / 2 - 8, bw, bh + 16);
+      ctx.strokeStyle = 'rgba(236,230,218,.1)'; ctx.strokeRect(bx, by - bh / 2 - 8, bw, bh + 16);
       ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(236,230,218,.45)'; ctx.fillText('h(t)', bx, by - bh / 2 - 16);
       for (let k = 0; k < trace.length; k++) {
         ctx.strokeStyle = k === 0 ? 'rgba(255,90,40,.8)' : `rgba(236,230,218,${.12 + k * .04})`;

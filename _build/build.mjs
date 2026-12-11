@@ -154,7 +154,7 @@ ${header(L)}
         <p>${L.featureP}</p>
         <a class="btn pri" href="${F.url}" rel="noopener">${L.featureCta} ${ARROW}</a>
       </div>
-      <figure><img src="${F.img}" width="${F.imgW}" height="${F.imgH}" alt="${esc(L.imgAltOdyss)}" loading="lazy" decoding="async"></figure>
+      <figure><img src="${F.img}" width="${F.imgW}" height="${F.imgH}" alt="${esc(L.imgAltOdyss)}" loading="lazy" decoding="async"><figcaption class="mono">${L.imgCapOdyss}</figcaption></figure>
       <div class="stats">
         ${F.stats.map((x) => `<div class="stat"><div class="n" data-count="${x.n}">${fmtN(x.n)}</div><div class="k mono">${x.k[lang]}</div><p>${x.v[lang]}</p></div>`).join('')}
       </div>
