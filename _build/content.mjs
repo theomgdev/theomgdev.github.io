@@ -32,22 +32,22 @@ export const RESEARCH_FEATURE = {
 };
 
 export const RESEARCH = [
-  { name: 'Aleph', url: gh('Aleph'), tag: 'LLM', d: {
+  { name: 'Aleph', url: gh('Aleph'), tag: { en: 'LLM', tr: 'LLM' }, d: {
     en: 'A language model that is one matrix. Frozen sparse ternary token codes take the embedding and output head from 4,194,304 trainable parameters to 4,609, which is 910× less. What remains is the part that thinks.',
     tr: 'Tek bir matristen ibaret bir dil modeli. Dondurulmuş seyrek üçlü token kodları, gömme ve çıkış katmanını 4.194.304 eğitilebilir parametreden 4.609\'a indiriyor; 910 kat daha az. Geriye kalan, düşünen kısım.' } },
-  { name: 'Odydora', url: gh('Odydora'), tag: 'LLM', d: {
+  { name: 'Odydora', url: gh('Odydora'), tag: { en: 'LLM', tr: 'LLM' }, d: {
     en: 'One shared N×N recurrent core steering a frozen 4-bit language model, carrying state across every layer and across chunk boundaries. The question: how much of a bigger model can a million parameters of recurrence recover, against the same budget spent as LoRA?',
     tr: 'Dondurulmuş 4-bit bir dil modelini yöneten tek bir paylaşımlı N×N tekrarlayan çekirdek; durumu her katman boyunca ve parça sınırlarının ötesine taşıyor. Soru şu: bir milyon parametrelik tekrar, büyük modelin ne kadarını geri kazanır, aynı bütçe LoRA\'ya harcansa ne olur?' } },
-  { name: 'ChaosTrainer', url: gh('ChaosTrainer'), tag: 'Optimizer', d: {
+  { name: 'ChaosTrainer', url: gh('ChaosTrainer'), tag: { en: 'Optimizer', tr: 'Optimizer' }, d: {
     en: 'A gradient-free PyTorch optimizer. Evolution-strategy perturbations with LARS-style trust ratios, vectorised with vmap. For losses you cannot differentiate and simulators you cannot open.',
     tr: 'Gradyansız bir PyTorch optimizer\'ı. Evrim stratejisi tarzı pertürbasyonlar, LARS tarzı güven oranlarıyla; vmap ile vektörleştirilmiş. Türevi alınamayan kayıplar ve içi açılamayan simülatörler için.' } },
-  { name: 'EvolvingMemory', url: gh('EvolvingMemory'), tag: 'CUDA', d: {
+  { name: 'EvolvingMemory', url: gh('EvolvingMemory'), tag: { en: 'CUDA', tr: 'CUDA' }, d: {
     en: 'A genetic algorithm that lives entirely on the GPU. Thousands of bit mutations in parallel, fitness on the device, memory evolving toward a target without a round trip to the host.',
     tr: 'Tamamen GPU üzerinde yaşayan bir genetik algoritma. Binlerce bit mutasyonu paralel, uygunluk cihaz üzerinde; bellek, ana makineye gidip gelmeden hedefe doğru evriliyor.' } },
-  { name: 'LetFit', url: gh('letfit'), tag: 'Quantization', d: {
+  { name: 'LetFit', url: gh('letfit'), tag: { en: 'Quantization', tr: 'Nicemleme' }, d: {
     en: 'Make it fit. A quantization toolkit that keeps the current best methods for shrinking large language models under one API and one evaluation, so a comparison actually means something.',
     tr: 'Sığdır. Büyük dil modellerini küçültmenin en iyi yöntemlerini tek API ve tek değerlendirme altında tutan bir nicemleme aracı; böylece karşılaştırma gerçekten bir şey ifade ediyor.' } },
-  { name: 'bume-rag', url: gh('bume-rag'), tag: 'Agents', d: {
+  { name: 'bume-rag', url: gh('bume-rag'), tag: { en: 'Agent memory', tr: 'Ajan hafızası' }, d: {
     en: 'Memory for agents that forget everything between sessions. Early days: BM25 over SQLite FTS5 fused with embeddings by reciprocal rank, plus the benchmark that keeps it honest.',
     tr: 'Oturumlar arasında her şeyi unutan ajanlar için hafıza. Henüz erken: SQLite FTS5 üzerinde BM25 ile gömmelerin karşılıklı sıra füzyonu ve onu dürüst tutan bir benchmark.' } },
 ];
@@ -75,8 +75,8 @@ export const LIVE = [
     en: 'Build a trading strategy out of blocks, run it on history, optimise it, read the result. In a browser tab.',
     tr: 'Bloklarla bir alım satım stratejisi kur, geçmiş veride çalıştır, optimize et, sonucu oku. Bir tarayıcı sekmesinde.' } },
   { name: 'WebRTC Sunucusuz Chat', url: live('WebRTC-Sunucusuz-Chat'), src: gh('WebRTC-Sunucusuz-Chat'), tag: { en: 'Peer to peer', tr: 'Eşten eşe' }, d: {
-    en: 'Two phones scan each other\'s QR codes and talk directly. The handshake travels as pictures, so there is no server to trust.',
-    tr: 'İki telefon birbirinin karekodunu tarar ve doğrudan konuşur. El sıkışma resim olarak taşınır; güvenilecek bir sunucu yok.' } },
+    en: 'Two phones scan each other\'s QR codes and talk directly. The handshake travels as QR codes, so there is no server to trust.',
+    tr: 'İki telefon birbirinin karekodunu tarar ve doğrudan konuşur. El sıkışma karekodla taşınır; güvenilecek bir sunucu yok.' } },
   { name: 'BaşarSoft OL', url: live('sample-ol'), src: gh('sample-ol'), tag: { en: 'GIS', tr: 'CBS' }, d: {
     en: 'A map app for drawing, saving and querying geometry, built for BaşarSoft with OpenLayers and an ASP.NET Web API.',
     tr: 'BaşarSoft için geliştirilmiş; harita üzerinde çizim yapan, kaydeden ve sorgulayan bir uygulama. OpenLayers ve ASP.NET Web API.' } },
@@ -87,8 +87,8 @@ export const TOOLS = [
     en: 'Desktop automation where you name what you want instead of guessing where it is. auto.click("submit button"), open-vocabulary vision underneath.',
     tr: 'Nerede olduğunu tahmin etmek yerine ne istediğini söylediğin masaüstü otomasyonu. auto.click("submit button"), altında açık sözlüklü görü.' } },
   { name: 'Keel', url: gh('keel'), d: {
-    en: 'One AGENTS.md that keeps coding assistants upright. The rule: maximise the value to garbage ratio. Most of my repositories follow it.',
-    tr: 'Kodlama asistanlarını dik tutan tek bir AGENTS.md. Kural: değer/çöp oranını maksimize et. Repolarımın çoğu buna uyar.' } },
+    en: 'One AGENTS.md that keeps coding assistants upright. The rule: maximise the value to garbage ratio. My recent repositories follow it.',
+    tr: 'Kodlama asistanlarını dik tutan tek bir AGENTS.md. Kural: değer/çöp oranını maksimize et. Son repolarım buna uyuyor.' } },
   { name: 'who-put-this-here', url: gh('who-put-this-here'), d: {
     en: 'A text for minds that meet constraints, human or not. A rule is a surface; understanding why it holds leaves nothing to route around.',
     tr: 'Kısıtlarla karşılaşan zihinler için bir metin, insan olsun olmasın. Kural bir yüzeydir; neden var olduğunu anlayınca etrafından dolaşacak bir şey kalmaz.' } },

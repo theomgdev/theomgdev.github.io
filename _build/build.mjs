@@ -31,6 +31,7 @@ ${noindex ? '' : `<link rel="alternate" hreflang="en" href="${SITE.origin}/">
 <link rel="alternate" hreflang="tr" href="${SITE.origin}/tr/">
 <link rel="alternate" hreflang="x-default" href="${SITE.origin}/">`}
 <meta name="author" content="${SITE.name}">
+<link rel="me" href="${SITE.github}">
 <meta name="theme-color" content="#0b0b0a">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="${SITE.name}">
@@ -122,7 +123,7 @@ ${header(L)}
   <div class="wrap">
     <div>
       <p class="eyebrow mono">${L.eyebrow}</p>
-      <h1 id="name"><span class="ln"><span>Cahit</span></span><span class="ln"><span>Karahan</span></span></h1>
+      <h1 id="name"><span class="ln"><span>Cahit</span></span> <span class="ln"><span>Karahan</span></span></h1>
       <p class="lead">${L.lead}</p>
       <p class="lead2">${L.lead2}</p>
       <div class="ctas">
@@ -152,7 +153,7 @@ ${header(L)}
       </div>
     </article>
     <div class="grid rv">
-      ${RESEARCH.map((r) => `<article class="card"><div class="tg mono"><span>${r.tag}</span>${ARROW}</div><h3>${r.name}</h3><p>${r.d[lang]}</p><a class="cover" href="${r.url}" rel="noopener" aria-label="${r.name} · GitHub"></a></article>`).join('\n      ')}
+      ${RESEARCH.map((r) => `<article class="card"><div class="tg mono"><span>${r.tag[lang]}</span>${ARROW}</div><h3>${r.name}</h3><p>${r.d[lang]}</p><a class="cover" href="${r.url}" rel="noopener" aria-label="${r.name} · GitHub"></a></article>`).join('\n      ')}
     </div>
     <div class="papers rv">
       <div class="mono" style="color:var(--mute);padding-top:1.3rem">${L.papers}</div>
