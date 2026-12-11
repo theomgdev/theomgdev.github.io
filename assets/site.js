@@ -8,22 +8,15 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- header, nav, reveal ---------- */
-  const top = document.querySelector('.top');
-  const onScroll = () => top && top.classList.toggle('solid', scrollY > 40);
+  // the header sits on the print, then turns to paper once the print has scrolled past
+  const top = document.querySelector('.top'), hero = document.querySelector('.hero');
+  const onScroll = () => top && top.classList.toggle('solid', !hero || scrollY > hero.offsetHeight - top.offsetHeight - 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   const io = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.dataset.count !== undefined) countUp(e.target); }
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  document.querySelectorAll('.rv,.tl li,[data-count]').forEach((el) => io.observe(el));
-
-  function countUp(el) {
-    const end = +el.dataset.count; if (reduce || end === 0) { el.textContent = end.toLocaleString(doc.lang); return; }
-    const t0 = performance.now(), dur = 1400;
-    const f = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = Math.round(end * e).toLocaleString(doc.lang); if (p < 1) requestAnimationFrame(f); };
-    requestAnimationFrame(f);
-  }
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
   const links = [...document.querySelectorAll('.nav a[href^="#"]')];
   const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -35,7 +28,7 @@
   /* ---------- the core ---------- */
   const cv = document.getElementById('core');
   if (!cv) return;
-  const ctx = cv.getContext('2d', { alpha: false });
+  const ctx = cv.getContext('2d');   // transparent: the print's paper texture is CSS underneath
   const panel = cv.hasAttribute('data-panel');   // framed copy on project pages: no text to keep clear
   const tickEl = document.getElementById('tick');
   const N = 56, K = 5, LONG = 2;
@@ -108,7 +101,7 @@
 
   // sprite for glow
   const glow = document.createElement('canvas'); glow.width = glow.height = 64;
-  { const g = glow.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,120,70,.9)'); r.addColorStop(.25, 'rgba(255,90,40,.35)'); r.addColorStop(1, 'rgba(255,90,40,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
+  { const g = glow.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(250,252,248,.85)'); r.addColorStop(.25, 'rgba(214,230,248,.3)'); r.addColorStop(1, 'rgba(214,230,248,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
 
   function resize() {
     const r = cv.getBoundingClientRect();
@@ -117,13 +110,13 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (panel) { shade = null; return; }
     shade = wide ? ctx.createLinearGradient(0, 0, W * .62, 0) : ctx.createLinearGradient(0, H * .2, 0, H);
-    shade.addColorStop(0, wide ? 'rgba(11,11,10,.78)' : 'rgba(11,11,10,.1)');
-    shade.addColorStop(wide ? .55 : .3, wide ? 'rgba(11,11,10,.5)' : 'rgba(11,11,10,.7)');
-    shade.addColorStop(1, wide ? 'rgba(11,11,10,0)' : 'rgba(11,11,10,.86)');
+    shade.addColorStop(0, wide ? 'rgba(13,42,78,.8)' : 'rgba(13,42,78,.1)');
+    shade.addColorStop(wide ? .55 : .3, wide ? 'rgba(13,42,78,.5)' : 'rgba(13,42,78,.72)');
+    shade.addColorStop(1, wide ? 'rgba(13,42,78,0)' : 'rgba(13,42,78,.88)');
   }
 
   function draw(alpha) {
-    ctx.fillStyle = '#0b0b0a'; ctx.fillRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W, H);
     // gentle drift so the field breathes
     const t = step * .01;
     for (let i = 0; i < N; i++) { px[i] = ax[i] + Math.sin(t + i * 1.7) * .006; py[i] = ay[i] + Math.cos(t * .8 + i) * .008; }
@@ -133,21 +126,21 @@
     for (const e of edges) {
       const hi = hp[e.i] + (h[e.i] - hp[e.i]) * alpha, hj = hp[e.j] + (h[e.j] - hp[e.j]) * alpha;
       const w = e.w + e.tr, a = e.f * Math.min(.55, .04 + Math.abs(w * hi * hj) * 1.4 + Math.abs(e.tr) * .25);
-      ctx.strokeStyle = w * hj < 0 ? `rgba(255,90,40,${a})` : `rgba(236,230,218,${a * .8})`;
+      ctx.strokeStyle = w * hj < 0 ? `rgba(150,190,236,${a})` : `rgba(242,244,240,${a * .9})`;
       ctx.beginPath(); ctx.moveTo(X(e.j), Y(e.j)); ctx.lineTo(X(e.i), Y(e.i)); ctx.stroke();
     }
     // pulses travelling along edges
     for (let k = pulses.length - 1; k >= 0; k--) {
       const q = pulses[k]; q.p += q.v; if (q.p >= 1) { pulses.splice(k, 1); continue; }
       const x = X(q.e.j) + (X(q.e.i) - X(q.e.j)) * q.p, y = Y(q.e.j) + (Y(q.e.i) - Y(q.e.j)) * q.p;
-      ctx.fillStyle = q.neg ? 'rgba(255,138,92,.95)' : 'rgba(236,230,218,.9)';
+      ctx.fillStyle = q.neg ? 'rgba(170,204,242,.95)' : 'rgba(250,252,248,.95)';
       ctx.fillRect(x - 1, y - 1, 2, 2);
     }
     // neurons
     for (let i = 0; i < N; i++) {
       const v = hp[i] + (h[i] - hp[i]) * alpha, m = Math.abs(v), x = X(i), y = Y(i);
       if (inp[i] > .1 || m > .85) { const r = 10 + m * 22 + inp[i] * 6; ctx.globalAlpha = Math.min(1, .25 + inp[i] * .4); ctx.drawImage(glow, x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
-      ctx.fillStyle = v < 0 ? `rgba(255,90,40,${.45 + m * .55})` : `rgba(236,230,218,${.4 + m * .6})`;
+      ctx.fillStyle = v < 0 ? `rgba(160,198,240,${.45 + m * .55})` : `rgba(244,246,242,${.45 + m * .55})`;
       ctx.beginPath(); ctx.arc(x, y, 1.6 + m * 3.4, 0, 6.2832); ctx.fill();
     }
     // keep the words readable: the field fades under the text column
@@ -155,11 +148,11 @@
     // h(t): a few neurons over time. The depth lives here.
     if (wide || panel) {
       const bw = panel ? W - 48 : Math.min(380, W * .3), bx = panel ? 24 : W - bw - 40, bh = panel ? 56 : 70, by = panel ? H - bh / 2 - 26 : H * .16;
-      ctx.fillStyle = 'rgba(11,11,10,.82)'; ctx.fillRect(bx, by - bh / 2 - 8, bw, bh + 16);
-      ctx.strokeStyle = 'rgba(236,230,218,.1)'; ctx.strokeRect(bx, by - bh / 2 - 8, bw, bh + 16);
-      ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(236,230,218,.45)'; ctx.fillText('h(t)', bx, by - bh / 2 - 16);
+      ctx.fillStyle = 'rgba(10,34,64,.72)'; ctx.fillRect(bx, by - bh / 2 - 8, bw, bh + 16);
+      ctx.strokeStyle = 'rgba(238,240,236,.22)'; ctx.strokeRect(bx, by - bh / 2 - 8, bw, bh + 16);
+      ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(238,240,236,.6)'; ctx.fillText('h(t)', bx, by - bh / 2 - 16);
       for (let k = 0; k < trace.length; k++) {
-        ctx.strokeStyle = k === 0 ? 'rgba(255,90,40,.8)' : `rgba(236,230,218,${.12 + k * .04})`;
+        ctx.strokeStyle = k === 0 ? 'rgba(250,252,248,.95)' : `rgba(160,198,240,${.2 + k * .05})`;
         ctx.beginPath();
         let m = 0, sd = 0; if (panel) { for (let n = 0; n < TRACE; n++) m += trace[k][n]; m /= TRACE; for (let n = 0; n < TRACE; n++) sd += (trace[k][n] - m) ** 2; sd = Math.sqrt(sd / TRACE) * 3 + .05; }
         for (let n = 0; n < TRACE; n++) { let v = trace[k][(tpos + n) % TRACE]; if (panel) v = Math.max(-1, Math.min(1, (v - m) / sd)); const x = bx + n / (TRACE - 1) * bw, y = by - v * bh / 2; n ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }

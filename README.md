@@ -6,4 +6,6 @@ No framework. Copy lives in `_build/content.mjs`; `node _build/build.mjs` writes
 
 The hero is a real recurrent network (`assets/site.js`): 56 neurons, one sparse weight matrix, tanh with a step-wise RMS norm and a Hebbian trace per edge. The cursor is its input.
 
+The look is a cyanotype; `_build/DESIGN.md` says what that means and what not to bring back.
+
 `hermes/` and the Search Console file are unrelated to the portfolio and stay as they are. The previous site is on the `legacy-site` branch.
