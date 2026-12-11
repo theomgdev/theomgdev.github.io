@@ -88,7 +88,7 @@ export const ODYSS = {
     rows: [
       ['XOR', 'Bir gizli katman', 'Zamanda katlanmış kaos kapısı', '3 nöronla çözüldü'],
       ['MNIST', 'Bir gizli katman', 'Sıfır gizli katman, 10 düşünme adımı', '%98,71'],
-      ['MNIST rekoru', 'Bir gizli katman', 'Dikkatli 634 parametrelik çekirdek', '%89,89'],
+      ['MNIST rekoru', 'Bir gizli katman', 'Dikkat mekanizmalı 634 parametrelik çekirdek', '%89,89'],
       ['MNIST 7×7', 'Bir gizli katman', '4.669 parametre', '%96,05'],
       ['Mandal', 'Bir LSTM', 'Çekim havzası', 'Süresiz tutuyor'],
       ['Kronometre', 'Bir saat', 'İç ritim', 'Hata 0'],
