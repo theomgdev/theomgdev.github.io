@@ -194,7 +194,7 @@ ${header(L)}
 
 <section class="s" id="path" aria-labelledby="path-h">
   <div class="wrap">
-    ${sec('path', '04', L.s4.toLowerCase(), L.s4h, '')}
+    ${sec('path', '04', L.s4.toLowerCase(), L.s4h, L.s4p)}
     <div class="path">
       <div></div>
       <ol class="tl">${PATH.map((p) => `<li><span class="w mono">${p.when[lang]}</span><span class="x">${p.what[lang]}</span></li>`).join('')}</ol>
