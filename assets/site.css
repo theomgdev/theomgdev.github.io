@@ -159,6 +159,27 @@ h3{font-weight:500;font-size:1.25rem;letter-spacing:-.01em;margin:0 0 .5rem;line
 @media (max-width:980px){.tile,.tile.small{grid-column:span 3}.tile.big{grid-template-columns:1fr}.tile.big .shot{aspect-ratio:16/9}}
 @media (max-width:620px){.live{grid-template-columns:1fr}.tile,.tile.small,.tile.big{grid-column:1/-1}}
 
+/* small tile art */
+.artbox{aspect-ratio:16/7;display:grid;place-items:center;border-bottom:1px solid var(--line);background:radial-gradient(80% 120% at 50% 100%,rgba(255,90,40,.07),transparent 70%),var(--ink-3);color:var(--paper-2);overflow:hidden}
+.art{width:88%;height:auto}
+.art .e{color:var(--ember)}
+.art .dash{stroke-dasharray:4 5;animation:dash 1.6s linear infinite}
+.art .draw{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1)}
+.tile.in .art .draw{stroke-dashoffset:0}
+@keyframes dash{to{stroke-dashoffset:-18}}
+
+/* principles */
+.pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pr li{background:var(--ink);padding:clamp(1.6rem,3vw,2.4rem);display:flex;gap:1.2rem;transition:background .3s}
+.pr li:hover{background:var(--ink-2)}
+.pn{color:var(--ember);padding-top:.6rem}
+.pr blockquote{margin:0}
+.pr blockquote p{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 1rem;text-wrap:balance}
+.pr footer{color:var(--mute);border:0;padding:0;font-size:.78rem}
+.pr footer a{color:var(--paper-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.pr footer a:hover{text-decoration-color:var(--ember)}
+@media (max-width:860px){.pr{grid-template-columns:1fr}}
+
 /* tools */
 .list{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(10rem,18rem) minmax(0,1fr) auto;gap:1rem 2rem;padding:1.4rem 0;border-bottom:1px solid var(--line);align-items:baseline;position:relative;transition:padding .3s}

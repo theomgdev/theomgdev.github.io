@@ -71,13 +71,13 @@ export const LIVE = [
   { name: 'LLM Edge Bench', url: live('llm-edge-bench'), src: gh('llm-edge-bench'), img: '/assets/img/llm-edge-bench.webp', imgW: 1200, imgH: 675, tag: { en: 'LLM evaluation', tr: 'LLM değerlendirme' }, d: {
     en: 'Most benchmarks ask once and grade once. This one builds branching graphs of turns, so you can see whether a model recovers when it goes wrong.',
     tr: 'Çoğu benchmark bir kez sorar, bir kez puanlar. Bu, dallanan tur grafikleri kurar; böylece model yanlışa saptığında toparlayabiliyor mu, görürsün.' } },
-  { name: 'Trade-Evo Lab', url: live('Trade-Evo-Lab'), src: gh('Trade-Evo-Lab'), tag: { en: 'No-code backtesting', tr: 'Kodsuz backtest' }, d: {
+  { name: 'Trade-Evo Lab', url: live('Trade-Evo-Lab'), src: gh('Trade-Evo-Lab'), art: 'blocks', tag: { en: 'No-code backtesting', tr: 'Kodsuz backtest' }, d: {
     en: 'Build a trading strategy out of blocks, run it on history, optimise it, read the result. In a browser tab.',
     tr: 'Bloklarla bir alım satım stratejisi kur, geçmiş veride çalıştır, optimize et, sonucu oku. Bir tarayıcı sekmesinde.' } },
-  { name: 'WebRTC Sunucusuz Chat', url: live('WebRTC-Sunucusuz-Chat'), src: gh('WebRTC-Sunucusuz-Chat'), tag: { en: 'Peer to peer', tr: 'Eşten eşe' }, d: {
+  { name: 'WebRTC Sunucusuz Chat', url: live('WebRTC-Sunucusuz-Chat'), src: gh('WebRTC-Sunucusuz-Chat'), art: 'p2p', tag: { en: 'Peer to peer', tr: 'Eşten eşe' }, d: {
     en: 'Two phones scan each other\'s QR codes and talk directly. The handshake travels as QR codes, so there is no server to trust.',
     tr: 'İki telefon birbirinin karekodunu tarar ve doğrudan konuşur. El sıkışma karekodla taşınır; güvenilecek bir sunucu yok.' } },
-  { name: 'BaşarSoft OL', url: live('sample-ol'), src: gh('sample-ol'), tag: { en: 'GIS', tr: 'CBS' }, d: {
+  { name: 'BaşarSoft OL', url: live('sample-ol'), src: gh('sample-ol'), art: 'map', tag: { en: 'GIS', tr: 'CBS' }, d: {
     en: 'A map app for drawing, saving and querying geometry, built for BaşarSoft with OpenLayers and an ASP.NET Web API.',
     tr: 'BaşarSoft için geliştirilmiş; harita üzerinde çizim yapan, kaydeden ve sorgulayan bir uygulama. OpenLayers ve ASP.NET Web API.' } },
 ];
@@ -140,6 +140,13 @@ export const PATH = [
     tr: "Gündüz Evlog Mimarlık'ta Senior Full-Stack Engineer. Geceleri OdyssNet, Aleph, Odydora ve Alien Life Engine." } },
 ];
 
+export const PRINCIPLES = [
+  { q: { en: 'Maximise the value to garbage ratio.', tr: 'Değer/çöp oranını maksimize et.' }, src: 'Keel', url: gh('keel') },
+  { q: { en: 'A rule is a surface. Understand why it holds and there is nothing left to route around.', tr: 'Kural bir yüzeydir. Neden var olduğunu anla; etrafından dolaşacak bir şey kalmaz.' }, src: 'who-put-this-here', url: gh('who-put-this-here') },
+  { q: { en: 'Intelligence is a dynamic process, not a static structure.', tr: 'Zekâ statik bir yapı değil, dinamik bir süreçtir.' }, src: 'OdyssNet', url: gh('OdyssNet') },
+  { q: { en: 'People who learned to learn on their own are worth more than people who only know things.', tr: 'Kendi kendine öğrenmeyi öğrenmiş biri, sadece bilen birinden daha değerlidir.' }, src: { en: 'my CV, 2018', tr: "CV'm, 2018" } },
+];
+
 export const STACK = [
   { k: { en: 'Research', tr: 'Araştırma' }, v: 'Python · PyTorch · CUDA · Transformers · 4-bit quantization · evolutionary methods' },
   { k: { en: 'Product', tr: 'Ürün' }, v: 'TypeScript · JavaScript · Node.js · PHP · WordPress · WooCommerce · MySQL · ASP.NET' },
@@ -182,7 +189,9 @@ export const T = {
     s4: 'Path',
     s4h: 'The short version of a long road.',
     stack: 'What I work with',
+    s6p: 'principles',
     s5: 'Contact',
+    s6h: 'Things I keep coming back to.',
     s5h: 'Building something strange? I\'d like to hear about it.',
     s5p: 'Engineering work, research conversations, or a model that refuses to converge. Email is the fastest way.',
     foot: 'Hand-written HTML, CSS and one canvas. No framework, no tracker, no cookies.',
@@ -226,7 +235,9 @@ export const T = {
     s4: 'Yol',
     s4h: 'Uzun bir yolun kısa hali.',
     stack: 'Çalıştığım araçlar',
+    s6p: 'ilkeler',
     s5: 'İletişim',
+    s6h: 'Dönüp dolaşıp vardığım yerler.',
     s5h: 'Tuhaf bir şey mi inşa ediyorsun? Duymak isterim.',
     s5p: 'Mühendislik işi, araştırma sohbeti ya da yakınsamayı reddeden bir model. En hızlısı e-posta.',
     foot: 'Elle yazılmış HTML, CSS ve tek bir canvas. Framework yok, takipçi yok, çerez yok.',

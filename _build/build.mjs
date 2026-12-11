@@ -3,7 +3,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { SITE, RESEARCH_FEATURE, RESEARCH, PAPERS, LIVE, TOOLS, OLDER, PATH, STACK, T } from './content.mjs';
+import { SITE, RESEARCH_FEATURE, RESEARCH, PAPERS, LIVE, TOOLS, OLDER, PATH, PRINCIPLES, STACK, T } from './content.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s); };
@@ -14,6 +14,13 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>';
 export const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="16" cy="19" r="5.2" fill="#ff5a28"/><path d="M11.4 16.4C8.6 12.6 10.6 6.5 16 6.5s7.4 6.1 4.6 9.9" stroke="#ece6da" stroke-width="1.8" stroke-linecap="round"/><path d="M18.1 14.2l2.6 2.3 1-3.3" stroke="#ece6da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+
+const ART = {
+  blocks: `<svg class="art" viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 22h56l6 5h14l6-5h70v20H24z"/><path class="e" d="M40 48h56l6 5h14l6-5h50v20H40z"/><path d="M40 74h56l6 5h14l6-5h30v20H40z"/><path d="M24 100h56l6 5h14l6-5h70" opacity=".5"/><path class="e draw" d="M206 92l14-10 12 6 14-22 12 8 14-30 12 10 16-26" stroke-width="1.6"/><circle class="e" cx="300" cy="28" r="3" fill="currentColor"/></svg>`,
+  p2p: `<svg class="art" viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="30" y="18" width="52" height="88" rx="9"/><rect x="238" y="18" width="52" height="88" rx="9"/><path d="M44 46h10v10H44zM58 46h10v10H58zM44 60h10v10H44zM60 62h6v6h-6z"/><path d="M252 46h10v10h-10zM266 46h10v10h-10zM252 60h10v10h-10zM268 62h6v6h-6z"/><path id="arc" class="dash" d="M90 60C130 14 190 14 230 60"/><circle class="e" r="3.5" fill="currentColor"><animateMotion dur="2.6s" repeatCount="indefinite" path="M90 60C130 14 190 14 230 60"/></circle><circle r="3" fill="currentColor" opacity=".6"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M90 60C130 14 190 14 230 60"/></circle><path d="M150 92h20" opacity=".4"/><text x="160" y="110" text-anchor="middle" font-size="9" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none" opacity=".5">p2p</text></svg>`,
+  map: `<svg class="art" viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><g opacity=".22"><path d="M0 30h320M0 60h320M0 90h320M40 0v120M100 0v120M160 0v120M220 0v120M280 0v120"/></g><path d="M20 104c40-10 60-40 110-44s70-30 100-46 60-6 90-10" opacity=".45"/><path class="e draw" d="M118 36l58-12 40 34-22 40-62 6-26-30z" stroke-width="1.6"/><g class="e" fill="currentColor"><circle cx="118" cy="36" r="2.6"/><circle cx="176" cy="24" r="2.6"/><circle cx="216" cy="58" r="2.6"/><circle cx="194" cy="98" r="2.6"/><circle cx="132" cy="104" r="2.6"/><circle cx="106" cy="74" r="2.6"/></g></svg>`,
+};
 
 function head(L, { title, description, path, noindex = false }) {
   const url = SITE.origin + path;
@@ -168,7 +175,7 @@ ${header(L)}
     <div class="live">
       ${LIVE.map((x, i) => {
         const cls = x.big ? 'tile big' : (x.img ? 'tile' : 'tile small');
-        const shot = x.img ? `<a class="shot" href="${x.url}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${x.img}" width="${x.imgW}" height="${x.imgH}" alt="" loading="lazy" decoding="async"></a>` : '';
+        const shot = x.img ? `<a class="shot" href="${x.url}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${x.img}" width="${x.imgW}" height="${x.imgH}" alt="" loading="lazy" decoding="async"></a>` : (x.art ? `<div class="artbox">${ART[x.art]}</div>` : '');
         return `<article class="${cls} rv">${shot}<div class="body"><div class="tg mono livedot">${x.tag[lang]}</div><h3>${x.name}</h3><p>${x.d[lang]}</p><div class="acts"><a class="btn pri" href="${x.url}" rel="noopener">${L.open} ${ARROW}</a><a class="btn" href="${x.src}" rel="noopener">${L.source}</a></div></div></article>`;
       }).join('\n      ')}
     </div>
@@ -199,9 +206,20 @@ ${header(L)}
   </div>
 </section>
 
+<section class="s" id="principles" aria-labelledby="principles-h">
+  <div class="wrap">
+    ${sec('principles', '05', L.s6p, L.s6h, '')}
+    <ol class="pr">${PRINCIPLES.map((p, i) => {
+      const src = typeof p.src === 'string' ? p.src : p.src[lang];
+      const cite = p.url ? `<a href="${p.url}" rel="noopener">${src}</a>` : src;
+      return `<li class="rv"><span class="pn mono">0${i + 1}</span><blockquote><p>${p.q[lang]}</p><footer class="mono">— ${cite}</footer></blockquote></li>`;
+    }).join('')}</ol>
+  </div>
+</section>
+
 <section class="s contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    ${sec('contact', '05', L.s5.toLowerCase(), L.s5h, L.s5p)}
+    ${sec('contact', '06', L.s5.toLowerCase(), L.s5h, L.s5p)}
     <div class="rv">
       <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a>
       <div class="socials">
