@@ -58,7 +58,7 @@
     for (let i = 0; i < N; i++) {
       let x, y, tries = 0;
       do { x = .04 + rnd() * .92; y = .06 + rnd() * .82; tries++; }
-      while (tries < 40 && (rnd() > .25 && x < .45 && y > .48 || near(x, y, i)));
+      while (tries < 40 && (rnd() > .25 && (wide ? x < .45 && y > .48 : y > .38) || near(x, y, i)));
       ax[i] = px[i] = x; ay[i] = py[i] = y;
       b[i] = gauss() * .05; h[i] = gauss() * .3;
     }
@@ -114,10 +114,10 @@
     dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; wide = W > 900;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    shade = wide ? ctx.createLinearGradient(0, 0, W * .62, 0) : ctx.createLinearGradient(0, H * .25, 0, H);
-    shade.addColorStop(0, wide ? 'rgba(11,11,10,.78)' : 'rgba(11,11,10,.15)');
-    shade.addColorStop(wide ? .55 : .5, wide ? 'rgba(11,11,10,.5)' : 'rgba(11,11,10,.62)');
-    shade.addColorStop(1, wide ? 'rgba(11,11,10,0)' : 'rgba(11,11,10,.8)');
+    shade = wide ? ctx.createLinearGradient(0, 0, W * .62, 0) : ctx.createLinearGradient(0, H * .2, 0, H);
+    shade.addColorStop(0, wide ? 'rgba(11,11,10,.78)' : 'rgba(11,11,10,.1)');
+    shade.addColorStop(wide ? .55 : .3, wide ? 'rgba(11,11,10,.5)' : 'rgba(11,11,10,.7)');
+    shade.addColorStop(1, wide ? 'rgba(11,11,10,0)' : 'rgba(11,11,10,.86)');
   }
 
   function draw(alpha) {
@@ -165,7 +165,7 @@
     }
   }
 
-  build(); resize();
+  resize(); build();
   for (let k = 0; k < 160; k++) think();   // let it settle before anyone looks
   addEventListener('resize', () => { resize(); if (reduce) draw(1); }, { passive: true });
 
