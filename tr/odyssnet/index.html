@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OdyssNet · gizli katmansız sinir ağları · Cahit Karahan</title>
+<meta name="description" content="OdyssNet, gizli katmanı olmayan sinir ağları için bir PyTorch kütüphanesi: birkaç adım boyunca düşünen tek bir N×N matris. 634 parametre, MNIST'te %89,89.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://theomgdev.github.io/tr/odyssnet/">
+<link rel="alternate" hreflang="en" href="https://theomgdev.github.io/odyssnet/">
+<link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/odyssnet/">
+<link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/odyssnet/">
+<meta name="author" content="Cahit Karahan">
+<link rel="me" href="https://github.com/theomgdev">
+<meta name="theme-color" content="#0b0b0a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cahit Karahan">
+<meta property="og:title" content="OdyssNet · gizli katmansız sinir ağları · Cahit Karahan">
+<meta property="og:description" content="OdyssNet, gizli katmanı olmayan sinir ağları için bir PyTorch kütüphanesi: birkaç adım boyunca düşünen tek bir N×N matris. 634 parametre, MNIST'te %89,89.">
+<meta property="og:url" content="https://theomgdev.github.io/tr/odyssnet/">
+<meta property="og:image" content="https://theomgdev.github.io/assets/og-tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cahit Karahan. Zaman, nihai gizli katmandır.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OdyssNet · gizli katmansız sinir ağları · Cahit Karahan">
+<meta name="twitter:description" content="OdyssNet, gizli katmanı olmayan sinir ağları için bir PyTorch kütüphanesi: birkaç adım boyunca düşünen tek bir N×N matris. 634 parametre, MNIST'te %89,89.">
+<meta name="twitter:image" content="https://theomgdev.github.io/assets/og-tr.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/instrumentserif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b4234005">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://theomgdev.github.io/odyssnet/#code","name":"OdyssNet","codeRepository":"https://github.com/theomgdev/OdyssNet","programmingLanguage":"Python","runtimePlatform":"PyTorch","license":"https://opensource.org/licenses/MIT","description":"OdyssNet is a PyTorch library for neural networks with no hidden layers: one N×N matrix that thinks for several steps. 634 parameters, 89.89% on MNIST.","author":{"@id":"https://theomgdev.github.io/#person"},"url":"https://theomgdev.github.io/odyssnet/"},{"@type":"WebPage","@id":"https://theomgdev.github.io/tr/odyssnet/#page","url":"https://theomgdev.github.io/tr/odyssnet/","name":"OdyssNet · gizli katmansız sinir ağları · Cahit Karahan","inLanguage":"tr","isPartOf":{"@id":"https://theomgdev.github.io/#website"},"about":{"@id":"https://theomgdev.github.io/odyssnet/#code"},"dateModified":"2026-12-11"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cahit Karahan","item":"https://theomgdev.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Araştırma","item":"https://theomgdev.github.io/tr/#research"},{"@type":"ListItem","position":3,"name":"OdyssNet","item":"https://theomgdev.github.io/tr/odyssnet/"}]}]}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/tr/" aria-label="Cahit Karahan"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="16" cy="19" r="5.2" fill="#ff5a28"/><path d="M11.4 16.4C8.6 12.6 10.6 6.5 16 6.5s7.4 6.1 4.6 9.9" stroke="#ece6da" stroke-width="1.8" stroke-linecap="round"/><path d="M18.1 14.2l2.6 2.3 1-3.3" stroke="#ece6da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cahit Karahan</span><span class="h">@theomgdev</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/tr/#research">Araştırma</a><a href="/tr/#live">Canlı</a><a href="/tr/#tools">Araçlar</a><a href="/tr/#path">Yol</a><a href="/tr/#principles">İlkeler</a><a href="/tr/#contact">İletişim</a>
+    </nav>
+    
+    <a class="lang" href="/odyssnet/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<main id="main">
+<section class="phero" aria-labelledby="p-h">
+  <div class="wrap">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/tr/">Cahit Karahan</a> / <a href="/tr/#research">araştırma</a> / <span aria-current="page">odyssnet</span></nav>
+    <p class="eyebrow mono">araştırma · açık kaynak · mıt</p>
+    <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
+    <p class="lead">Gizli katmanı olmayan bir sinir ağı. Daha derine yığmak yerine daha çok adım çalışan tek bir N×N matris.</p>
+    <blockquote class="pq"><p>Zaman, nihai gizli katmandır.</p></blockquote>
+    <div class="ctas"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">GitHub'da oku <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/tr/">Diğer her şeye dön</a></div>
+    <div class="stats kpi rv"><div class="stat"><div class="n" data-count="634">634</div><div class="k mono">parametre</div><p>MNIST'te %89,89. Kartvizite basılacak kadar küçük.</p></div><div class="stat"><div class="n" data-count="0">0</div><div class="k mono">gizli katman</div><p>Tam 28×28 MNIST'te %98,71; giriş doğrudan çıkışa bağlı.</p></div><div class="stat"><div class="n" data-count="3">3</div><div class="k mono">nöron</div><p>XOR'u çözmeye yetiyor; 1969'da gizli katman isteyen problem.</p></div><div class="stat"><div class="n" data-count="8">8</div><div class="k mono">beden, tek hafıza</div><p>Hiçbir bedenin tek başına görmediği bilgiyi %100 hatırlıyor. Şans %12,5.</p></div></div>
+  </div>
+</section>
+
+<section class="s" id="idea" aria-labelledby="idea-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>01</b> / fikir</div><div><h2 id="idea-h">Yığmayı bırak, beklemeyi dene.</h2></div></div>
+    <div class="prose rv"><p>1969'da Minsky ve Papert, gizli katmanı olmayan bir ağın XOR'u çözemeyeceğini gösterdi. Herkesin seçtiği çözüm katman eklemekti; derin öğrenme o günden beri katman yığıyor.</p><p>OdyssNet öbür yoldan gidiyor. Giriş nöronları tek bir N×N matris üzerinden birbiriyle konuşuyor ve aynı matris tekrar tekrar çalışıyor. İlk adımdan sonra giriş nöronları zaten gizli nöronların işini görmeye başlıyor. Birinci adım ham sinyalleri karıştırıyor, ikinci adım karışımları; on beşinci adımda özellikler on beş katmanlı bir ağın çıkaracağı kadar soyut.</p><p>Derinlik yeni ağırlıklardan değil, zamandan geliyor. Kaosu eğitilebilir tutan StepNorm ve tanh.</p></div>
+    <div class="rv"><figure class="depth" role="img" aria-label="Diyagram: solda üst üste dizilmiş dört farklı katman, sağda dört zaman adımına açılmış tek bir W matrisi."><svg viewBox="0 0 640 250" aria-hidden="true">
+  <text x="115" y="22" text-anchor="middle" class="hd">Uzaysal derinlik</text><rect x="40" y="40" width="150" height="30" rx="6" class="ly l0"/><text x="115" y="60" text-anchor="middle">W1</text><rect x="40" y="84" width="150" height="30" rx="6" class="ly l1"/><text x="115" y="104" text-anchor="middle">W2</text><rect x="40" y="128" width="150" height="30" rx="6" class="ly l2"/><text x="115" y="148" text-anchor="middle">W3</text><rect x="40" y="172" width="150" height="30" rx="6" class="ly l3"/><text x="115" y="192" text-anchor="middle">W4</text><text x="115" y="232" text-anchor="middle" class="tt">her katman için yeni bir ağırlık matrisi</text>
+  <path d="M245 30v190" class="div"/>
+  <text x="446" y="22" text-anchor="middle" class="hd">Zamansal derinlik</text><g transform="translate(300,0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t1</text><path d="M58 123h18" class="ar"/></g><g transform="translate(378,0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t2</text><path d="M58 123h18" class="ar"/></g><g transform="translate(456,0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t3</text><path d="M58 123h18" class="ar"/></g><g transform="translate(534,0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t4</text></g><path d="M328 90c0-34 236-34 236 0" class="ar loop"/><text x="446" y="232" text-anchor="middle" class="tt">tek matris, her adımda yeniden</text>
+</svg></figure></div>
+  </div>
+</section>
+
+<section class="s" id="bench" aria-labelledby="bench-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>02</b> / ölçümler</div><div><h2 id="bench-h">Gizli katman istemesi gereken işler.</h2><p>Her satırın repoda bir betiği var. Sayılar README'de yazanlar.</p></div></div>
+    <div class="tbl rv"><table><thead><tr><th scope="col">Görev</th><th scope="col">Normalde gereken</th><th scope="col">OdyssNet</th><th scope="col">Sonuç</th></tr></thead><tbody>
+    <tr><th scope="row">XOR</th><td>Bir gizli katman</td><td>Zamanda katlanmış kaos kapısı</td><td class="res">3 nöronla çözüldü</td></tr>
+    <tr><th scope="row">MNIST</th><td>Bir gizli katman</td><td>Sıfır gizli katman, 10 düşünme adımı</td><td class="res">%98,71</td></tr>
+    <tr><th scope="row">MNIST rekoru</th><td>Bir gizli katman</td><td>Dikkatli 634 parametrelik çekirdek</td><td class="res">%89,89</td></tr>
+    <tr><th scope="row">MNIST 7×7</th><td>Bir gizli katman</td><td>4.669 parametre</td><td class="res">%96,05</td></tr>
+    <tr><th scope="row">Mandal</th><td>Bir LSTM</td><td>Çekim havzası</td><td class="res">Süresiz tutuyor</td></tr>
+    <tr><th scope="row">Kronometre</th><td>Bir saat</td><td>İç ritim</td><td class="res">Hata 0</td></tr>
+    <tr><th scope="row">Beceri aktarımı</th><td>Yeniden eğitim</td><td>Toplamadan çarpmaya nakil</td><td class="res">1,7 kat düşük son kayıp</td></tr>
+    <tr><th scope="row">Görüntü difüzyonu</th><td>Bir UNet ve bir VAE</td><td>573 bin parametrelik gürültü giderici</td><td class="res">15 dakikada ~%86 sınıf doğruluğu</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="s" id="hive" aria-labelledby="hive-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>03</b> / kovan</div><div><h2 id="hive-h">Tek hafıza, çok beden.</h2><p>Sekiz beden aynı 21.280 parametrelik çekirdeği çalıştırıyor; durumları, önbellekleri ve girişleri ayrı. Paylaştıkları tek şey çekirdekte bıraktıkları Hebbian iz. Her birine, her bölümde yeniden çizilen bir halkanın tek kenarı gösteriliyor, sonra halkada yürümeleri isteniyor. Çalışma anında hiçbir şey eğitilmiyor ve halka bölümden önce yoktu; yani cevap ağırlıklarda olamaz.</p></div></div>
+    <div class="hive rv">
+      <table><caption class="sr">Tek hafıza, çok beden.</caption><thead><tr><th scope="col"><span class="sr">Kovan</span></th><th scope="col" class="mono">adım 1</th><th scope="col" class="mono">adım 2</th><th scope="col" class="mono">adım 3</th></tr></thead><tbody>
+      <tr class="on"><th scope="row">Birlikte, tek ortak hafıza</th><td><span class="bar" style="--v:1"><i></i></span><span class="mono">%100</span></td><td><span class="bar" style="--v:1"><i></i></span><span class="mono">%100</span></td><td><span class="bar" style="--v:1"><i></i></span><span class="mono">%100</span></td></tr>
+      <tr class=""><th scope="row">Ayrı, tek başına bir beden</th><td><span class="bar" style="--v:0.297"><i></i></span><span class="mono">%29,7</span></td><td><span class="bar" style="--v:0.134"><i></i></span><span class="mono">%13,4</span></td><td><span class="bar" style="--v:0.094"><i></i></span><span class="mono">%9,4</span></td></tr>
+      <tr class=""><th scope="row">Birlikte, hafıza boş</th><td><span class="bar" style="--v:0.147"><i></i></span><span class="mono">%14,7</span></td><td><span class="bar" style="--v:0.141"><i></i></span><span class="mono">%14,1</span></td><td><span class="bar" style="--v:0.112"><i></i></span><span class="mono">%11,2</span></td></tr>
+      </tbody></table>
+      <p class="mono hnote"><span class="cl"></span>şans %12,5. 1. adım başka bir bedenin gördüğü kenar. 2. ve 3. adımlar farklı bedenlerdeki kenarları zincirliyor; hiçbir beden bunu kendi girişinden cevaplayamaz. Sütun başına 320 sorgu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="gen" aria-labelledby="gen-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>04</b> / üretim</div><div><h2 id="gen-h">UNet olmadan difüzyon.</h2><p>573.376 parametrelik bir OdyssNet gürültü gidericisi, yaklaşık on beş dakika eğitildi. Her satır bir örnek, her sütun bir rakam.</p></div></div>
+    <figure class="gen rv"><img src="/assets/img/odyssnet-diffusion.webp?v=857ddcbd" width="700" height="696" alt="OdyssNet gürültü gidericisinin ürettiği, her biri on örnekli 0-9 el yazısı rakam ızgarası" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="s use" id="use" aria-labelledby="use-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>05</b> / kullan</div><div><h2 id="use-h">Makale değil, kütüphane.</h2><p>Kur, ihtiyacın kadar nöronla bir ağ oluştur, hangilerinin giriş ve çıkış olduğunu işaretle, sonra herhangi bir PyTorch modeli gibi eğit.</p></div></div>
+    <figure class="code rv"><pre><code><i class="c">$ pip install -e .</i>
+
+<i class="k">import</i> torch
+<i class="k">from</i> odyssnet <i class="k">import</i> OdyssNet, OdyssNetTrainer, set_seed
+
+set_seed(<i class="n">42</i>)
+device = <i class="s">'cuda'</i> <i class="k">if</i> torch.cuda.is_available() <i class="k">else</i> <i class="s">'cpu'</i>
+model = OdyssNet(num_neurons=<i class="n">2</i>, input_ids=[<i class="n">0</i>], output_ids=[<i class="n">1</i>], device=device)
+trainer = OdyssNetTrainer(model, lr=<i class="n">1e-4</i>, device=device)
+
+inputs = torch.randn(<i class="n">100</i>, <i class="n">1</i>)
+trainer.fit(inputs, inputs, epochs=<i class="n">50</i>)</code></pre><figcaption class="mono">README'deki en küçük ağ: iki nöron, gizli katman yok.</figcaption></figure>
+    <p class="more rv">README çok daha ileri gidiyor: gerçek KV önbellekli zamansal dikkat, birebir kontrol için kapatılabilen Hebbian plastisite, uzun bağımlılıkları yine de öğrenen kesik eğitim ve model boyutları arasında beceri nakli.</p>
+    <div class="ctas rv"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">GitHub'da oku <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/tr/#contact">İletişim</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><span>© 2026 Cahit Karahan. Sade HTML, CSS ve tek bir canvas. Framework yok, takipçi yok, çerez yok.</span><a href="https://github.com/theomgdev/theomgdev.github.io" rel="noopener">Kaynak kodu</a></div>
+</footer>
+<script src="/assets/site.js?v=91a85513" defer></script>
+</body>
+</html>

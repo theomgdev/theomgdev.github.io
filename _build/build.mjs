@@ -1,8 +1,9 @@
-// node _build/build.mjs  ->  writes index.html, tr/index.html, 404.html, sitemap.xml, robots.txt
+// node _build/build.mjs  ->  writes index.html, tr/index.html, odyssnet/, tr/odyssnet/, 404.html, sitemap.xml, robots.txt
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { ODYSS, ODYSS_CODE } from './odyssnet.mjs';
 import { SITE, RESEARCH_FEATURE, RESEARCH, PAPERS, LIVE, TOOLS, OLDER, PATH, PRINCIPLES, STACK, T } from './content.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,7 +24,7 @@ const ART = {
   map: `<svg class="art" viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><g opacity=".22"><path d="M0 30h320M0 60h320M0 90h320M40 0v120M100 0v120M160 0v120M220 0v120M280 0v120"/></g><path d="M20 104c40-10 60-40 110-44s70-30 100-46 60-6 90-10" opacity=".45"/><path class="e draw" d="M118 36l58-12 40 34-22 40-62 6-26-30z" stroke-width="1.6"/><g class="e" fill="currentColor"><circle cx="118" cy="36" r="2.6"/><circle cx="176" cy="24" r="2.6"/><circle cx="216" cy="58" r="2.6"/><circle cx="194" cy="98" r="2.6"/><circle cx="132" cy="104" r="2.6"/><circle cx="106" cy="74" r="2.6"/></g></svg>`,
 };
 
-function head(L, { title, description, path, noindex = false }) {
+function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile' }) {
   const url = SITE.origin + path;
   const og = `${SITE.origin}/assets/og-${L.htmlLang}.png`;
   return `<!doctype html>
@@ -35,13 +36,13 @@ function head(L, { title, description, path, noindex = false }) {
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <link rel="canonical" href="${url}">
-${noindex ? '' : `<link rel="alternate" hreflang="en" href="${SITE.origin}/">
-<link rel="alternate" hreflang="tr" href="${SITE.origin}/tr/">
-<link rel="alternate" hreflang="x-default" href="${SITE.origin}/">`}
+${noindex ? '' : `<link rel="alternate" hreflang="en" href="${SITE.origin}${alt.en}">
+<link rel="alternate" hreflang="tr" href="${SITE.origin}${alt.tr}">
+<link rel="alternate" hreflang="x-default" href="${SITE.origin}${alt.en}">`}
 <meta name="author" content="${SITE.name}">
 <link rel="me" href="${SITE.github}">
 <meta name="theme-color" content="#0b0b0a">
-<meta property="og:type" content="profile">
+<meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -52,9 +53,9 @@ ${noindex ? '' : `<link rel="alternate" hreflang="en" href="${SITE.origin}/">
 <meta property="og:image:alt" content="${esc(L.ogAlt)}">
 <meta property="og:locale" content="${L.locale}">
 <meta property="og:locale:alternate" content="${L.htmlLang === 'en' ? 'tr_TR' : 'en_US'}">
-<meta property="profile:first_name" content="Cahit">
+${ogType === 'profile' ? `<meta property="profile:first_name" content="Cahit">
 <meta property="profile:last_name" content="Karahan">
-<meta property="profile:username" content="${SITE.handle}">
+<meta property="profile:username" content="${SITE.handle}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -99,7 +100,7 @@ function jsonld(L) {
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 }
 
-function header(L, home = true) {
+function header(L, home = true, sw = L.switchHref) {
   const h = (id) => (home ? '' : L.path) + '#' + id;
   return `<a class="skip" href="#main">${L.skip}</a>
 <header class="top">
@@ -108,8 +109,8 @@ function header(L, home = true) {
     <nav class="nav" aria-label="Primary">
       <a href="${h('research')}">${L.nav.research}</a><a href="${h('live')}">${L.nav.live}</a><a href="${h('tools')}">${L.nav.tools}</a><a href="${h('path')}">${L.nav.path}</a><a href="${h('principles')}">${L.nav.principles}</a><a href="${h('contact')}">${L.nav.contact}</a>
     </nav>
-    <span class="tick" aria-hidden="true">t = <b id="tick">000000</b></span>
-    <a class="lang" href="${L.switchHref}" hreflang="${L.switchLang}" lang="${L.switchLang}">${L.switchLabel}</a>
+    ${home ? '<span class="tick" aria-hidden="true">t = <b id="tick">000000</b></span>' : ''}
+    <a class="lang" href="${sw}" hreflang="${L.switchLang}" lang="${L.switchLang}">${L.switchLabel}</a>
   </div>
 </header>`;
 }
@@ -156,7 +157,7 @@ ${header(L)}
         <div class="meta mono"><span>${F.lang}</span><span>${F.license}</span><span>v3.x</span></div>
         <h3>${F.name}</h3>
         <p>${L.featureP}</p>
-        <a class="btn pri" href="${F.url}" rel="noopener">${L.featureCta} ${ARROW}</a>
+        <div class="ctas"><a class="btn pri" href="${ODYSS[lang].path}">${L.featureMore} ${ARROW}</a><a class="btn" href="${F.url}" rel="noopener">GitHub</a></div>
       </div>
       <figure><img src="${vimg(F.img)}" width="${F.imgW}" height="${F.imgH}" alt="${esc(L.imgAltOdyss)}" loading="lazy" decoding="async"><figcaption class="mono">${L.imgCapOdyss}</figcaption></figure>
       <div class="stats">
@@ -243,6 +244,110 @@ ${header(L)}
 `;
 }
 
+function depthFig(O) {
+  const layer = (x, y, c, t) => `<rect x="${x}" y="${y}" width="150" height="30" rx="6" class="${c}"/><text x="${x + 75}" y="${y + 20}" text-anchor="middle">${t}</text>`;
+  const L = [0, 1, 2, 3].map((i) => layer(40, 40 + i * 44, 'ly l' + i, 'W' + (i + 1))).join('');
+  const T = [0, 1, 2, 3].map((i) => `<g transform="translate(${300 + i * 78},0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t${i + 1}</text>${i < 3 ? '<path d="M58 123h18" class="ar"/>' : ''}</g>`).join('');
+  return `<figure class="depth" role="img" aria-label="${esc(O.figAlt)}"><svg viewBox="0 0 640 250" aria-hidden="true">
+  <text x="115" y="22" text-anchor="middle" class="hd">${O.figSpatial}</text>${L}<text x="115" y="232" text-anchor="middle" class="tt">${O.figSpatialSub}</text>
+  <path d="M245 30v190" class="div"/>
+  <text x="446" y="22" text-anchor="middle" class="hd">${O.figTemporal}</text>${T}<path d="M328 90c0-34 236-34 236 0" class="ar loop"/><text x="446" y="232" text-anchor="middle" class="tt">${O.figTemporalSub}</text>
+</svg></figure>`;
+}
+
+function hl(code) {
+  return esc(code).split('\n').map((ln) => ln.startsWith('$ ') ? `<i class="c">${ln}</i>` : ln
+    .replace(/(&#39;|')(.*?)\1/g, '<i class="s">\'$2\'</i>')
+    .replace(/\b(import|from|if|else)\b/g, '<i class="k">$1</i>')
+    .replace(/\b(\d+(?:e-\d+)?)\b/g, '<i class="n">$1</i>')).join('\n');
+}
+
+function odyssPage(lang) {
+  LC = lang;
+  const L = T[lang], O = ODYSS[lang], F = RESEARCH_FEATURE;
+  const home = L.path, other = ODYSS[lang === 'en' ? 'tr' : 'en'].path;
+  const pct = (v) => (lang === 'tr' ? '%' + (v * 100).toFixed(1).replace('.', ',') : (v * 100).toFixed(1) + '%').replace(/[.,]0(%?)$/, '$1');
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'SoftwareSourceCode', '@id': SITE.origin + '/odyssnet/#code', name: 'OdyssNet', codeRepository: F.url, programmingLanguage: 'Python', runtimePlatform: 'PyTorch', license: 'https://opensource.org/licenses/MIT', description: ODYSS.en.description, author: { '@id': SITE.origin + '/#person' }, url: SITE.origin + '/odyssnet/' },
+    { '@type': 'WebPage', '@id': SITE.origin + O.path + '#page', url: SITE.origin + O.path, name: O.title, inLanguage: lang, isPartOf: { '@id': SITE.origin + '/#website' }, about: { '@id': SITE.origin + '/odyssnet/#code' }, dateModified: TODAY },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: SITE.origin + home },
+      { '@type': 'ListItem', position: 2, name: O.crumb, item: SITE.origin + home + '#research' },
+      { '@type': 'ListItem', position: 3, name: 'OdyssNet', item: SITE.origin + O.path } ] },
+  ] };
+  const s = (id, no, label, title, p) => sec(id, no, label, title, p);
+  return `${head(L, { title: O.title, description: O.description, path: O.path, alt: { en: ODYSS.en.path, tr: ODYSS.tr.path }, ogType: 'article' })}
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body class="sub">
+${header(L, false, other)}
+<main id="main">
+<section class="phero" aria-labelledby="p-h">
+  <div class="wrap">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="${home}">${SITE.name}</a> / <a href="${home}#research">${lc(O.crumb)}</a> / <span aria-current="page">odyssnet</span></nav>
+    <p class="eyebrow mono">${lc(O.eyebrow)}</p>
+    <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
+    <p class="lead">${O.lede}</p>
+    <blockquote class="pq"><p>${O.quote}</p></blockquote>
+    <div class="ctas"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}">${O.ctaHome}</a></div>
+    <div class="stats kpi rv">${O.kpis.map((x) => `<div class="stat"><div class="n" data-count="${x.n}">${x.n}</div><div class="k mono">${lc(x.k)}</div><p>${x.v}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="s" id="idea" aria-labelledby="idea-h">
+  <div class="wrap">
+    ${s('idea', '01', O.s1, O.s1h)}
+    <div class="prose rv">${O.s1p.map((p) => `<p>${p}</p>`).join('')}</div>
+    <div class="rv">${depthFig(O)}</div>
+  </div>
+</section>
+
+<section class="s" id="bench" aria-labelledby="bench-h">
+  <div class="wrap">
+    ${s('bench', '02', O.s2, O.s2h, O.s2p)}
+    <div class="tbl rv"><table><thead><tr>${O.th.map((t) => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>
+    ${O.rows.map((r) => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td class="res">${r[3]}</td></tr>`).join('\n    ')}
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="s" id="hive" aria-labelledby="hive-h">
+  <div class="wrap">
+    ${s('hive', '03', O.s3, O.s3h, O.s3p)}
+    <div class="hive rv">
+      <table><caption class="sr">${O.s3h}</caption><thead><tr><th scope="col"><span class="sr">${O.s3}</span></th>${[1, 2, 3].map((n) => `<th scope="col" class="mono">${lc(O.hop)} ${n}</th>`).join('')}</tr></thead><tbody>
+      ${O.hiveRows.map((r, i) => `<tr class="${i ? '' : 'on'}"><th scope="row">${r.k}</th>${r.v.map((v) => `<td><span class="bar" style="--v:${v}"><i></i></span><span class="mono">${pct(v)}</span></td>`).join('')}</tr>`).join('\n      ')}
+      </tbody></table>
+      <p class="mono hnote"><span class="cl"></span>${lc(O.chance)} ${pct(0.125)}. ${O.hiveNote}</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="gen" aria-labelledby="gen-h">
+  <div class="wrap">
+    ${s('gen', '04', O.s4, O.s4h, O.s4p)}
+    <figure class="gen rv"><img src="${vimg(F.img)}" width="${F.imgW}" height="${F.imgH}" alt="${esc(O.imgAlt)}" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="s use" id="use" aria-labelledby="use-h">
+  <div class="wrap">
+    ${s('use', '05', O.s5, O.s5h, O.s5p)}
+    <figure class="code rv"><pre><code>${hl(ODYSS_CODE)}</code></pre><figcaption class="mono">${O.codeCap}</figcaption></figure>
+    <p class="more rv">${O.more}</p>
+    <div class="ctas rv"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}#contact">${L.nav.contact}</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><span>© ${new Date().getFullYear()} ${SITE.name}. ${L.foot}</span><a href="${SITE.repo}" rel="noopener">${L.footSrc}</a></div>
+</footer>
+<script src="/assets/site.js?v=${V.js}" defer></script>
+</body>
+</html>
+`;
+}
+
 function notFound() {
   const L = T.en, R = T.tr;
   return `${head(L, { title: L.notFoundT, description: L.notFoundP, path: '/404.html', noindex: true })}
@@ -264,15 +369,17 @@ function notFound() {
 
 out('index.html', page('en'));
 out('tr/index.html', page('tr'));
+out('odyssnet/index.html', odyssPage('en'));
+out('tr/odyssnet/index.html', odyssPage('tr'));
 out('404.html', notFound());
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['/', '/tr/'].map((p) => `  <url>
+${[['/', '/', '/tr/'], ['/tr/', '/', '/tr/'], ['/odyssnet/', '/odyssnet/', '/tr/odyssnet/'], ['/tr/odyssnet/', '/odyssnet/', '/tr/odyssnet/']].map(([p, en, tr]) => `  <url>
     <loc>${SITE.origin}${p}</loc>
     <lastmod>${TODAY}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.origin}/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="${SITE.origin}/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.origin}/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE.origin}${en}"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="${SITE.origin}${tr}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.origin}${en}"/>
   </url>`).join('\n')}
 </urlset>
 `);

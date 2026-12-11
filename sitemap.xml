@@ -14,4 +14,18 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/"/>
   </url>
+  <url>
+    <loc>https://theomgdev.github.io/odyssnet/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/odyssnet/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/odyssnet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/odyssnet/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/odyssnet/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/odyssnet/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/odyssnet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/odyssnet/"/>
+  </url>
 </urlset>

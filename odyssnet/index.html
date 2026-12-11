@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OdyssNet · zero-hidden-layer neural networks · Cahit Karahan</title>
+<meta name="description" content="OdyssNet is a PyTorch library for neural networks with no hidden layers: one N×N matrix that thinks for several steps. 634 parameters, 89.89% on MNIST.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://theomgdev.github.io/odyssnet/">
+<link rel="alternate" hreflang="en" href="https://theomgdev.github.io/odyssnet/">
+<link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/odyssnet/">
+<link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/odyssnet/">
+<meta name="author" content="Cahit Karahan">
+<link rel="me" href="https://github.com/theomgdev">
+<meta name="theme-color" content="#0b0b0a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cahit Karahan">
+<meta property="og:title" content="OdyssNet · zero-hidden-layer neural networks · Cahit Karahan">
+<meta property="og:description" content="OdyssNet is a PyTorch library for neural networks with no hidden layers: one N×N matrix that thinks for several steps. 634 parameters, 89.89% on MNIST.">
+<meta property="og:url" content="https://theomgdev.github.io/odyssnet/">
+<meta property="og:image" content="https://theomgdev.github.io/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cahit Karahan. Time is the ultimate hidden layer.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OdyssNet · zero-hidden-layer neural networks · Cahit Karahan">
+<meta name="twitter:description" content="OdyssNet is a PyTorch library for neural networks with no hidden layers: one N×N matrix that thinks for several steps. 634 parameters, 89.89% on MNIST.">
+<meta name="twitter:image" content="https://theomgdev.github.io/assets/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/instrumentserif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b4234005">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://theomgdev.github.io/odyssnet/#code","name":"OdyssNet","codeRepository":"https://github.com/theomgdev/OdyssNet","programmingLanguage":"Python","runtimePlatform":"PyTorch","license":"https://opensource.org/licenses/MIT","description":"OdyssNet is a PyTorch library for neural networks with no hidden layers: one N×N matrix that thinks for several steps. 634 parameters, 89.89% on MNIST.","author":{"@id":"https://theomgdev.github.io/#person"},"url":"https://theomgdev.github.io/odyssnet/"},{"@type":"WebPage","@id":"https://theomgdev.github.io/odyssnet/#page","url":"https://theomgdev.github.io/odyssnet/","name":"OdyssNet · zero-hidden-layer neural networks · Cahit Karahan","inLanguage":"en","isPartOf":{"@id":"https://theomgdev.github.io/#website"},"about":{"@id":"https://theomgdev.github.io/odyssnet/#code"},"dateModified":"2026-12-11"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cahit Karahan","item":"https://theomgdev.github.io/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://theomgdev.github.io/#research"},{"@type":"ListItem","position":3,"name":"OdyssNet","item":"https://theomgdev.github.io/odyssnet/"}]}]}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Cahit Karahan"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="16" cy="19" r="5.2" fill="#ff5a28"/><path d="M11.4 16.4C8.6 12.6 10.6 6.5 16 6.5s7.4 6.1 4.6 9.9" stroke="#ece6da" stroke-width="1.8" stroke-linecap="round"/><path d="M18.1 14.2l2.6 2.3 1-3.3" stroke="#ece6da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cahit Karahan</span><span class="h">@theomgdev</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#research">Research</a><a href="/#live">Live</a><a href="/#tools">Tools</a><a href="/#path">Path</a><a href="/#principles">Principles</a><a href="/#contact">Contact</a>
+    </nav>
+    
+    <a class="lang" href="/tr/odyssnet/" hreflang="tr" lang="tr">Türkçe</a>
+  </div>
+</header>
+<main id="main">
+<section class="phero" aria-labelledby="p-h">
+  <div class="wrap">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Cahit Karahan</a> / <a href="/#research">research</a> / <span aria-current="page">odyssnet</span></nav>
+    <p class="eyebrow mono">research · open source · mit</p>
+    <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
+    <p class="lead">A neural network with no hidden layers. One N×N matrix that runs for more steps instead of stacking deeper.</p>
+    <blockquote class="pq"><p>Time is the ultimate hidden layer.</p></blockquote>
+    <div class="ctas"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">Read it on GitHub <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/">Back to everything else</a></div>
+    <div class="stats kpi rv"><div class="stat"><div class="n" data-count="634">634</div><div class="k mono">parameters</div><p>89.89% on MNIST. Small enough to print on a business card.</p></div><div class="stat"><div class="n" data-count="0">0</div><div class="k mono">hidden layers</div><p>98.71% on full 28×28 MNIST, input wired straight to output.</p></div><div class="stat"><div class="n" data-count="3">3</div><div class="k mono">neurons</div><p>Enough to solve XOR, the problem that needed a hidden layer in 1969.</p></div><div class="stat"><div class="n" data-count="8">8</div><div class="k mono">bodies, one memory</div><p>100% recall of facts no single body saw. Chance is 12.5%.</p></div></div>
+  </div>
+</section>
+
+<section class="s" id="idea" aria-labelledby="idea-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>01</b> / the idea</div><div><h2 id="idea-h">Stop stacking. Start waiting.</h2></div></div>
+    <div class="prose rv"><p>In 1969 Minsky and Papert showed that a network with no hidden layer cannot solve XOR. The fix everyone took was to stack layers, and deep learning has been stacking ever since.</p><p>OdyssNet takes the other road. The input neurons talk to each other through a single N×N matrix, and the same matrix runs again and again. After the first step the input neurons are already doing the work of hidden ones. Step one mixes raw signals, step two mixes the mixtures, and by step fifteen the features are as abstract as a fifteen-layer network would make them.</p><p>Depth comes from time, not from new weights. StepNorm and tanh keep the chaos trainable.</p></div>
+    <div class="rv"><figure class="depth" role="img" aria-label="Diagram: four different layers stacked on the left, one matrix W unrolled over four time steps on the right."><svg viewBox="0 0 640 250" aria-hidden="true">
+  <text x="115" y="22" text-anchor="middle" class="hd">Spatial depth</text><rect x="40" y="40" width="150" height="30" rx="6" class="ly l0"/><text x="115" y="60" text-anchor="middle">W1</text><rect x="40" y="84" width="150" height="30" rx="6" class="ly l1"/><text x="115" y="104" text-anchor="middle">W2</text><rect x="40" y="128" width="150" height="30" rx="6" class="ly l2"/><text x="115" y="148" text-anchor="middle">W3</text><rect x="40" y="172" width="150" height="30" rx="6" class="ly l3"/><text x="115" y="192" text-anchor="middle">W4</text><text x="115" y="232" text-anchor="middle" class="tt">a new weight matrix per layer</text>
+  <path d="M245 30v190" class="div"/>
+  <text x="446" y="22" text-anchor="middle" class="hd">Temporal depth</text><g transform="translate(300,0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t1</text><path d="M58 123h18" class="ar"/></g><g transform="translate(378,0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t2</text><path d="M58 123h18" class="ar"/></g><g transform="translate(456,0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t3</text><path d="M58 123h18" class="ar"/></g><g transform="translate(534,0)"><rect x="0" y="95" width="56" height="56" rx="8" class="ly w"/><text x="28" y="128" text-anchor="middle">W</text><text x="28" y="178" text-anchor="middle" class="tt">t4</text></g><path d="M328 90c0-34 236-34 236 0" class="ar loop"/><text x="446" y="232" text-anchor="middle" class="tt">one matrix, reused every step</text>
+</svg></figure></div>
+  </div>
+</section>
+
+<section class="s" id="bench" aria-labelledby="bench-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>02</b> / benchmarks</div><div><h2 id="bench-h">Things that should need a hidden layer.</h2><p>Every row has a script in the repository. The numbers are the ones the README reports.</p></div></div>
+    <div class="tbl rv"><table><thead><tr><th scope="col">Task</th><th scope="col">Usually needs</th><th scope="col">OdyssNet</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr><th scope="row">XOR</th><td>A hidden layer</td><td>Chaos gate, folded in time</td><td class="res">Solved with 3 neurons</td></tr>
+    <tr><th scope="row">MNIST</th><td>A hidden layer</td><td>Zero hidden, 10 thinking steps</td><td class="res">98.71%</td></tr>
+    <tr><th scope="row">MNIST record</th><td>A hidden layer</td><td>634-parameter core with attention</td><td class="res">89.89%</td></tr>
+    <tr><th scope="row">MNIST 7×7</th><td>A hidden layer</td><td>4,669 parameters</td><td class="res">96.05%</td></tr>
+    <tr><th scope="row">Latch</th><td>An LSTM</td><td>Attractor basin</td><td class="res">Holds indefinitely</td></tr>
+    <tr><th scope="row">Stopwatch</th><td>A clock</td><td>Internal rhythm</td><td class="res">Error 0</td></tr>
+    <tr><th scope="row">Skill transfer</th><td>Retraining</td><td>Add → multiply transplant</td><td class="res">1.7× lower final loss</td></tr>
+    <tr><th scope="row">Image diffusion</th><td>A UNet and a VAE</td><td>573k-parameter denoiser</td><td class="res">~86% class fidelity in 15 min</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="s" id="hive" aria-labelledby="hive-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>03</b> / hive</div><div><h2 id="hive-h">One memory, many bodies.</h2><p>Eight bodies run the same 21,280-parameter core with separate states, separate caches and separate inputs. They share only the Hebbian trace they leave on the core. Each is shown one edge of a ring drawn fresh every episode, then asked to walk the ring. Nothing is trained at run time, and the ring did not exist before the episode, so the answer cannot be in the weights.</p></div></div>
+    <div class="hive rv">
+      <table><caption class="sr">One memory, many bodies.</caption><thead><tr><th scope="col"><span class="sr">Hive</span></th><th scope="col" class="mono">hop 1</th><th scope="col" class="mono">hop 2</th><th scope="col" class="mono">hop 3</th></tr></thead><tbody>
+      <tr class="on"><th scope="row">Together, one shared memory</th><td><span class="bar" style="--v:1"><i></i></span><span class="mono">100%</span></td><td><span class="bar" style="--v:1"><i></i></span><span class="mono">100%</span></td><td><span class="bar" style="--v:1"><i></i></span><span class="mono">100%</span></td></tr>
+      <tr class=""><th scope="row">Apart, one body alone</th><td><span class="bar" style="--v:0.297"><i></i></span><span class="mono">29.7%</span></td><td><span class="bar" style="--v:0.134"><i></i></span><span class="mono">13.4%</span></td><td><span class="bar" style="--v:0.094"><i></i></span><span class="mono">9.4%</span></td></tr>
+      <tr class=""><th scope="row">Together, memory blank</th><td><span class="bar" style="--v:0.147"><i></i></span><span class="mono">14.7%</span></td><td><span class="bar" style="--v:0.141"><i></i></span><span class="mono">14.1%</span></td><td><span class="bar" style="--v:0.112"><i></i></span><span class="mono">11.2%</span></td></tr>
+      </tbody></table>
+      <p class="mono hnote"><span class="cl"></span>chance 12.5%. Hop 1 is an edge another body saw. Hops 2 and 3 chain edges held by different bodies, which no body could answer from its own inputs. 320 queries per column.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="gen" aria-labelledby="gen-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>04</b> / generation</div><div><h2 id="gen-h">Diffusion with no UNet.</h2><p>A 573,376-parameter OdyssNet denoiser, trained for about fifteen minutes. One row per sample, one column per digit.</p></div></div>
+    <figure class="gen rv"><img src="/assets/img/odyssnet-diffusion.webp?v=857ddcbd" width="700" height="696" alt="A grid of handwritten digits 0 to 9, ten samples each, generated by an OdyssNet denoiser" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="s use" id="use" aria-labelledby="use-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="no mono"><b>05</b> / use it</div><div><h2 id="use-h">It is a library, not a paper.</h2><p>Install it, build a network with the neurons you need, mark which ones are inputs and outputs, and train it like any PyTorch model.</p></div></div>
+    <figure class="code rv"><pre><code><i class="c">$ pip install -e .</i>
+
+<i class="k">import</i> torch
+<i class="k">from</i> odyssnet <i class="k">import</i> OdyssNet, OdyssNetTrainer, set_seed
+
+set_seed(<i class="n">42</i>)
+device = <i class="s">'cuda'</i> <i class="k">if</i> torch.cuda.is_available() <i class="k">else</i> <i class="s">'cpu'</i>
+model = OdyssNet(num_neurons=<i class="n">2</i>, input_ids=[<i class="n">0</i>], output_ids=[<i class="n">1</i>], device=device)
+trainer = OdyssNetTrainer(model, lr=<i class="n">1e-4</i>, device=device)
+
+inputs = torch.randn(<i class="n">100</i>, <i class="n">1</i>)
+trainer.fit(inputs, inputs, epochs=<i class="n">50</i>)</code></pre><figcaption class="mono">The smallest network in the README: two neurons, no hidden layer.</figcaption></figure>
+    <p class="more rv">The README goes much further: temporal attention with a real KV cache, Hebbian plasticity you can switch off for an exact control, truncated training that still learns long dependencies, and skill transplants between model sizes.</p>
+    <div class="ctas rv"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">Read it on GitHub <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/#contact">Contact</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><span>© 2026 Cahit Karahan. Plain HTML, CSS and one canvas. No framework, no tracker, no cookies.</span><a href="https://github.com/theomgdev/theomgdev.github.io" rel="noopener">Source</a></div>
+</footer>
+<script src="/assets/site.js?v=91a85513" defer></script>
+</body>
+</html>

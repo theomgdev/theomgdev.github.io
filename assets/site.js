@@ -25,7 +25,7 @@
     requestAnimationFrame(f);
   }
 
-  const links = [...document.querySelectorAll('.nav a')];
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
   const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const nio = new IntersectionObserver((es) => {
     for (const e of es) if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
