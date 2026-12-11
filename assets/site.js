@@ -85,7 +85,7 @@
     // input: the cursor, or a slow ghost when nobody is touching it
     let gx, gy, amp;
     const idle = !ptr.on || performance.now() - ptr.t > 2500;
-    if (idle) { const t = step * .006; gx = .62 + .28 * Math.sin(t * 1.3); gy = .42 + .3 * Math.sin(t * 2.1 + 1); amp = .9; }
+    if (idle) { const t = step * .006; gx = .62 + .28 * Math.sin(t * 1.3); gy = .42 + .3 * Math.sin(t * 2.1 + 1); amp = .9 + .7 * Math.sin(step * .07); }
     else { gx = ptr.x; gy = ptr.y; amp = 2.2; }
     for (let i = 0; i < N; i++) { const d = Math.hypot((px[i] - gx) * (W / H), py[i] - gy); inp[i] = d < .16 ? amp * (1 - d / .16) : 0; }
 

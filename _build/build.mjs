@@ -323,7 +323,7 @@ ${header(L, false, other)}
       <table><caption class="sr">${O.s3h}</caption><thead><tr><th scope="col"><span class="sr">${O.s3}</span></th>${[1, 2, 3].map((n) => `<th scope="col" class="mono">${lc(O.hop)} ${n}</th>`).join('')}</tr></thead><tbody>
       ${O.hiveRows.map((r, i) => `<tr class="${i ? '' : 'on'}"><th scope="row">${r.k}</th>${r.v.map((v) => `<td><span class="bar" style="--v:${v}"><i></i></span><span class="mono">${pct(v)}</span></td>`).join('')}</tr>`).join('\n      ')}
       </tbody></table>
-      <p class="mono hnote"><span class="cl"></span>${lc(O.chance)} ${pct(0.125)}. ${O.hiveNote}</p>
+      <p class="hnote"><span class="cl"></span>${O.chance} ${pct(0.125)}. ${O.hiveNote}</p>
     </div>
   </div>
 </section>

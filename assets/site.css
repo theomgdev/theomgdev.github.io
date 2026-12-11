@@ -317,3 +317,7 @@ section.s.use{padding-bottom:clamp(4.5rem,9vw,7rem)}
 .pcore canvas{display:block;width:100%;aspect-ratio:5/4;border-radius:20px;border:1px solid var(--line);background:var(--ink);cursor:crosshair;touch-action:pan-y;box-shadow:0 40px 120px -40px rgba(255,90,40,.25)}
 .pcore figcaption{color:var(--mute);margin-top:.9rem;line-height:1.6}
 @media (max-width:860px){.pgrid{grid-template-columns:1fr}.pcore canvas{aspect-ratio:4/3}}
+.gen,.code,.more,.use .ctas{margin-left:calc(12rem + 2rem)}
+.gen{max-width:38rem}
+.hnote{font-size:.92rem;color:var(--paper-2)}
+@media (max-width:860px){.gen,.code,.more,.use .ctas{margin-left:0}}
