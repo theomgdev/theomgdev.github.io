@@ -1,2 +1,5 @@
 User-agent: *
+Allow: /
 Disallow: /hermes/
+
+Sitemap: https://theomgdev.github.io/sitemap.xml

@@ -1,0 +1,20 @@
+{
+  "name": "Cahit Karahan",
+  "short_name": "Cahit",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b0b0a",
+  "theme_color": "#0b0b0a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
