@@ -111,8 +111,7 @@ h3{font-weight:500;font-size:1.25rem;letter-spacing:-.01em;margin:0 0 .5rem;line
 .feature h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);letter-spacing:-.02em;line-height:1;margin-bottom:1rem}
 .feature p{color:var(--paper-2);margin:0 0 1.6rem}
 .feature figure{margin:0;align-self:start}
-.feature figure img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#000;filter:sepia(.35) saturate(1.4) hue-rotate(-12deg) brightness(.92);transition:filter .6s}
-.feature:hover figure img{filter:none}
+.feature figure img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--ink)}
 .feature figcaption{font-size:.72rem;line-height:1.55;color:var(--mute);margin-top:.8rem;max-width:44ch}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;grid-column:1/-1}
 .stat{background:var(--ink);padding:1.4rem 1.3rem 1.5rem}
@@ -220,7 +219,7 @@ h3{font-weight:500;font-size:1.25rem;letter-spacing:-.01em;margin:0 0 .5rem;line
 @media (max-width:860px){.stack{grid-template-columns:1fr;gap:1rem}.stack dl{grid-template-columns:1fr}}
 
 /* contact */
-.contact{padding-bottom:clamp(4rem,8vw,6rem)}
+section.s.contact{padding-bottom:clamp(4.5rem,9vw,7rem)}
 .mail{display:inline-block;font-family:var(--serif);font-size:clamp(1.9rem,6.2vw,5.4rem);line-height:1.05;letter-spacing:-.02em;margin:1rem 0 2rem;position:relative;word-break:break-word}
 .mail::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:2px;background:var(--ember);transform:scaleX(.18);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .mail:hover::after{transform:scaleX(1)}
