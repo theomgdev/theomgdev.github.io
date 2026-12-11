@@ -113,9 +113,12 @@ function header(L, home = true) {
 </header>`;
 }
 
-const sec = (id, no, label, title, p) => `<div class="sh rv"><div class="no mono"><b>${no}</b> / ${label}</div><div><h2 id="${id}-h">${title}</h2>${p ? `<p>${p}</p>` : ''}</div></div>`;
+let LC = 'en';
+const lc = (s) => String(s).toLocaleLowerCase(LC);
+const sec = (id, no, label, title, p) => `<div class="sh rv"><div class="no mono"><b>${no}</b> / ${lc(label)}</div><div><h2 id="${id}-h">${title}</h2>${p ? `<p>${p}</p>` : ''}</div></div>`;
 
 function page(lang) {
+  LC = lang;
   const L = T[lang];
   const F = RESEARCH_FEATURE;
   const fmtN = (n) => n.toLocaleString(lang);
@@ -129,7 +132,7 @@ ${header(L)}
   <canvas id="core" role="img" aria-label="${esc(L.canvasLabel)}"></canvas>
   <div class="wrap">
     <div>
-      <p class="eyebrow mono">${L.eyebrow}</p>
+      <p class="eyebrow mono">${lc(L.eyebrow)}</p>
       <h1 id="name"><span class="ln"><span>Cahit</span></span> <span class="ln"><span>Karahan</span></span></h1>
       <p class="lead">${L.lead}</p>
       <p class="lead2">${L.lead2}</p>
@@ -146,7 +149,7 @@ ${header(L)}
 
 <section class="s" id="research" aria-labelledby="research-h">
   <div class="wrap">
-    ${sec('research', '01', L.s1.toLowerCase(), L.s1h, L.s1p)}
+    ${sec('research', '01', L.s1, L.s1h, L.s1p)}
     <article class="feature rv">
       <div>
         <div class="meta mono"><span>${F.lang}</span><span>${F.license}</span><span>v3.x</span></div>
@@ -156,27 +159,27 @@ ${header(L)}
       </div>
       <figure><img src="${F.img}" width="${F.imgW}" height="${F.imgH}" alt="${esc(L.imgAltOdyss)}" loading="lazy" decoding="async"><figcaption class="mono">${L.imgCapOdyss}</figcaption></figure>
       <div class="stats">
-        ${F.stats.map((x) => `<div class="stat"><div class="n" data-count="${x.n}">${fmtN(x.n)}</div><div class="k mono">${x.k[lang]}</div><p>${x.v[lang]}</p></div>`).join('')}
+        ${F.stats.map((x) => `<div class="stat"><div class="n" data-count="${x.n}">${fmtN(x.n)}</div><div class="k mono">${lc(x.k[lang])}</div><p>${x.v[lang]}</p></div>`).join('')}
       </div>
     </article>
     <div class="grid rv">
-      ${RESEARCH.map((r) => `<article class="card"><div class="tg mono"><span>${r.tag[lang]}</span>${ARROW}</div><h3>${r.name}</h3><p>${r.d[lang]}</p><a class="cover" href="${r.url}" rel="noopener"><span class="sr">${r.name} · GitHub</span></a></article>`).join('\n      ')}
+      ${RESEARCH.map((r) => `<article class="card"><div class="tg mono"><span>${lc(r.tag[lang])}</span>${ARROW}</div><h3>${r.name}</h3><p>${r.d[lang]}</p><a class="cover" href="${r.url}" rel="noopener"><span class="sr">${r.name} · GitHub</span></a></article>`).join('\n      ')}
     </div>
     <div class="papers rv">
-      <div class="mono" style="color:var(--mute);padding-top:1.3rem">${L.papers}</div>
-      <ol>${PAPERS.map((p) => `<li><a href="${p.url}" rel="noopener"><span class="pt">${p.name}</span><span class="pd mono">${p.date[lang]}</span><span class="pp">${p.d[lang]}</span></a></li>`).join('')}</ol>
+      <div class="mono" style="color:var(--mute);padding-top:1.3rem">${lc(L.papers)}</div>
+      <ol>${PAPERS.map((p) => `<li><a href="${p.url}" rel="noopener"><span class="pt">${p.name}</span><span class="pd mono">${lc(p.date[lang])}</span><span class="pp">${p.d[lang]}</span></a></li>`).join('')}</ol>
     </div>
   </div>
 </section>
 
 <section class="s" id="live" aria-labelledby="live-h">
   <div class="wrap">
-    ${sec('live', '02', L.s2.toLowerCase(), L.s2h, L.s2p)}
+    ${sec('live', '02', L.s2, L.s2h, L.s2p)}
     <div class="live">
       ${LIVE.map((x, i) => {
         const cls = x.big ? 'tile big' : (x.img ? 'tile' : 'tile small');
         const shot = x.img ? `<a class="shot" href="${x.url}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${x.img}" width="${x.imgW}" height="${x.imgH}" alt="" loading="lazy" decoding="async"></a>` : (x.art ? `<div class="artbox">${ART[x.art]}</div>` : '');
-        return `<article class="${cls} rv">${shot}<div class="body"><div class="tg mono livedot">${x.tag[lang]}</div><h3>${x.name}</h3><p>${x.d[lang]}</p><div class="acts"><a class="btn pri" href="${x.url}" rel="noopener">${L.open} ${ARROW}</a><a class="btn" href="${x.src}" rel="noopener">${L.source}</a></div></div></article>`;
+        return `<article class="${cls} rv">${shot}<div class="body"><div class="tg mono livedot">${lc(x.tag[lang])}</div><h3>${x.name}</h3><p>${x.d[lang]}</p><div class="acts"><a class="btn pri" href="${x.url}" rel="noopener">${L.open} ${ARROW}</a><a class="btn" href="${x.src}" rel="noopener">${L.source}</a></div></div></article>`;
       }).join('\n      ')}
     </div>
   </div>
@@ -184,24 +187,24 @@ ${header(L)}
 
 <section class="s" id="tools" aria-labelledby="tools-h">
   <div class="wrap">
-    ${sec('tools', '03', L.s3.toLowerCase(), L.s3h, '')}
+    ${sec('tools', '03', L.s3, L.s3h, '')}
     <div class="list rv">
       ${TOOLS.map((t) => `<a class="row" href="${t.url}" rel="noopener"><h3>${t.name}</h3><p>${t.d[lang]}</p>${ARROW}</a>`).join('\n      ')}
     </div>
-    <div class="older rv"><span class="mono">${L.older}:</span>${OLDER.map((o) => `<a href="${o.url}" rel="noopener">${o.name}<small>${o.note}</small></a>`).join('')}</div>
+    <div class="older rv"><span class="mono">${lc(L.older)}:</span>${OLDER.map((o) => `<a href="${o.url}" rel="noopener">${o.name}<small>${o.note}</small></a>`).join('')}</div>
   </div>
 </section>
 
 <section class="s" id="path" aria-labelledby="path-h">
   <div class="wrap">
-    ${sec('path', '04', L.s4.toLowerCase(), L.s4h, L.s4p)}
+    ${sec('path', '04', L.s4, L.s4h, L.s4p)}
     <div class="path">
       <div></div>
-      <ol class="tl">${PATH.map((p) => `<li><span class="w mono">${p.when[lang]}</span><span class="x">${p.what[lang]}</span></li>`).join('')}</ol>
+      <ol class="tl">${PATH.map((p) => `<li><span class="w mono">${lc(p.when[lang])}</span><span class="x">${p.what[lang]}</span></li>`).join('')}</ol>
     </div>
     <div class="stack rv">
-      <div class="mono" style="color:var(--mute)">${L.stack}</div>
-      <dl>${STACK.map((x) => `<div><dt class="mono">${x.k[lang]}</dt><dd>${x.v}</dd></div>`).join('')}</dl>
+      <div class="mono" style="color:var(--mute)">${lc(L.stack)}</div>
+      <dl>${STACK.map((x) => `<div><dt class="mono">${lc(x.k[lang])}</dt><dd>${x.v}</dd></div>`).join('')}</dl>
     </div>
   </div>
 </section>
@@ -219,7 +222,7 @@ ${header(L)}
 
 <section class="s contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    ${sec('contact', '06', L.s5.toLowerCase(), L.s5h, L.s5p)}
+    ${sec('contact', '06', L.s5, L.s5h, L.s5p)}
     <div class="rv">
       <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a>
       <div class="socials">
