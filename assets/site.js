@@ -161,7 +161,8 @@
       for (let k = 0; k < trace.length; k++) {
         ctx.strokeStyle = k === 0 ? 'rgba(255,90,40,.8)' : `rgba(236,230,218,${.12 + k * .04})`;
         ctx.beginPath();
-        for (let n = 0; n < TRACE; n++) { const v = trace[k][(tpos + n) % TRACE]; const x = bx + n / (TRACE - 1) * bw, y = by - v * bh / 2; n ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        let m = 0, sd = 0; if (panel) { for (let n = 0; n < TRACE; n++) m += trace[k][n]; m /= TRACE; for (let n = 0; n < TRACE; n++) sd += (trace[k][n] - m) ** 2; sd = Math.sqrt(sd / TRACE) * 3 + .05; }
+        for (let n = 0; n < TRACE; n++) { let v = trace[k][(tpos + n) % TRACE]; if (panel) v = Math.max(-1, Math.min(1, (v - m) / sd)); const x = bx + n / (TRACE - 1) * bw, y = by - v * bh / 2; n ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
         ctx.stroke();
       }
     }
@@ -182,7 +183,7 @@
     raf = requestAnimationFrame(loop);
   }
   const start = () => { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-  new IntersectionObserver((es) => { visible = es[0].isIntersecting; start(); }).observe(cv);
+  new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; start(); }).observe(cv);
   document.addEventListener('visibilitychange', start);
   start();
 })();
