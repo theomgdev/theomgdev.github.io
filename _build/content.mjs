@@ -27,7 +27,7 @@ export const RESEARCH_FEATURE = {
   stats: [
     { n: 634, suffix: '', k: { en: 'parameters', tr: 'parametre' }, v: { en: '89.89% on MNIST. Small enough to print on a business card.', tr: "MNIST'te %89,89. Kartvizite basılacak kadar küçük." } },
     { n: 0, suffix: '', k: { en: 'hidden layers', tr: 'gizli katman' }, v: { en: '98.71% on MNIST, and XOR solved with three neurons.', tr: "MNIST'te %98,71; XOR üç nöronla çözüldü." } },
-    { n: 8, suffix: '', k: { en: 'bodies, one memory', tr: 'beden, tek hafıza' }, v: { en: 'Recall of facts no single body saw: 1.000 against 0.125 chance.', tr: 'Hiçbir bedenin tek başına görmediği bilgiyi hatırlama: 1,000 (şans 0,125).' } },
+    { n: 8, suffix: '', k: { en: 'bodies, one memory', tr: 'beden, tek hafıza' }, v: { en: 'Recall of facts no single body saw: 100%, where chance is 12.5%.', tr: 'Hiçbir bedenin tek başına görmediği bilgiyi hatırlama: %100. Şans eseri olsa %12,5.' } },
   ],
 };
 
