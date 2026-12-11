@@ -10,7 +10,7 @@
   /* ---------- header, nav, reveal ---------- */
   // the header sits on the print, then turns to paper once the print has scrolled past
   const top = document.querySelector('.top'), hero = document.querySelector('.hero');
-  const onScroll = () => top && top.classList.toggle('solid', !hero || scrollY > hero.offsetHeight - top.offsetHeight - 8);
+  const onScroll = () => { if (!top) return; const past = !hero || scrollY > hero.offsetHeight - top.offsetHeight - 8; top.classList.toggle('solid', past); top.classList.toggle('over', !past && scrollY > 24); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   const io = new IntersectionObserver((es) => {

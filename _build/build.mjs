@@ -251,7 +251,7 @@ ${header(L)}
   <div class="wrap">
     ${sec('contact', '06', L.s5, L.s5h, L.s5p)}
     <div class="reach">
-      <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a>
+      <a class="mail" href="mailto:${SITE.email}">${SITE.email.replace('@', '<wbr>@')}</a>
       <div class="socials">
         <a class="btn" href="${SITE.github}" rel="me noopener">GitHub</a>
         <a class="btn" href="${SITE.linkedin}" rel="me noopener">LinkedIn</a>
