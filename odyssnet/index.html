@@ -35,7 +35,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/instrumentserif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=b4234005">
+<link rel="stylesheet" href="/assets/site.css?v=c491a37f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://theomgdev.github.io/odyssnet/#code","name":"OdyssNet","codeRepository":"https://github.com/theomgdev/OdyssNet","programmingLanguage":"Python","runtimePlatform":"PyTorch","license":"https://opensource.org/licenses/MIT","description":"OdyssNet is a PyTorch library for neural networks with no hidden layers: one N×N matrix that thinks for several steps. 634 parameters, 89.89% on MNIST.","author":{"@id":"https://theomgdev.github.io/#person"},"url":"https://theomgdev.github.io/odyssnet/"},{"@type":"WebPage","@id":"https://theomgdev.github.io/odyssnet/#page","url":"https://theomgdev.github.io/odyssnet/","name":"OdyssNet · zero-hidden-layer neural networks · Cahit Karahan","inLanguage":"en","isPartOf":{"@id":"https://theomgdev.github.io/#website"},"about":{"@id":"https://theomgdev.github.io/odyssnet/#code"},"dateModified":"2026-12-11"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cahit Karahan","item":"https://theomgdev.github.io/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://theomgdev.github.io/#research"},{"@type":"ListItem","position":3,"name":"OdyssNet","item":"https://theomgdev.github.io/odyssnet/"}]}]}</script>
 </head>
 <body class="sub">
@@ -54,11 +54,16 @@
 <section class="phero" aria-labelledby="p-h">
   <div class="wrap">
     <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Cahit Karahan</a> / <a href="/#research">research</a> / <span aria-current="page">odyssnet</span></nav>
-    <p class="eyebrow mono">research · open source · mit</p>
-    <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
-    <p class="lead">A neural network with no hidden layers. One N×N matrix that runs for more steps instead of stacking deeper.</p>
-    <blockquote class="pq"><p>Time is the ultimate hidden layer.</p></blockquote>
-    <div class="ctas"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">Read it on GitHub <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/">Back to everything else</a></div>
+    <div class="pgrid">
+      <div>
+        <p class="eyebrow mono">research · open source · MIT</p>
+        <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
+        <p class="lead">A neural network with no hidden layers. One N×N matrix that runs for more steps instead of stacking deeper.</p>
+        <blockquote class="pq"><p>Time is the ultimate hidden layer.</p></blockquote>
+        <div class="ctas"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">Read it on GitHub <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/">Back to everything else</a></div>
+      </div>
+      <figure class="pcore"><canvas id="core" data-panel role="img" aria-label="A small recurrent network running live in your browser. One weight matrix, no hidden layers, a Hebbian trace that strengthens whatever fires together."></canvas><figcaption class="mono">A toy core running live: 56 neurons, one matrix, a Hebbian trace. Move the cursor over it.</figcaption></figure>
+    </div>
     <div class="stats kpi rv"><div class="stat"><div class="n" data-count="634">634</div><div class="k mono">parameters</div><p>89.89% on MNIST. Small enough to print on a business card.</p></div><div class="stat"><div class="n" data-count="0">0</div><div class="k mono">hidden layers</div><p>98.71% on full 28×28 MNIST, input wired straight to output.</p></div><div class="stat"><div class="n" data-count="3">3</div><div class="k mono">neurons</div><p>Enough to solve XOR, the problem that needed a hidden layer in 1969.</p></div><div class="stat"><div class="n" data-count="8">8</div><div class="k mono">bodies, one memory</div><p>100% recall of facts no single body saw. Chance is 12.5%.</p></div></div>
   </div>
 </section>
@@ -135,6 +140,6 @@ trainer.fit(inputs, inputs, epochs=<i class="n">50</i>)</code></pre><figcaption 
 <footer>
   <div class="wrap"><span>© 2026 Cahit Karahan. Plain HTML, CSS and one canvas. No framework, no tracker, no cookies.</span><a href="https://github.com/theomgdev/theomgdev.github.io" rel="noopener">Source</a></div>
 </footer>
-<script src="/assets/site.js?v=91a85513" defer></script>
+<script src="/assets/site.js?v=5afda7ae" defer></script>
 </body>
 </html>

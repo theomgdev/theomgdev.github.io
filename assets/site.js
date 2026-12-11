@@ -36,6 +36,7 @@
   const cv = document.getElementById('core');
   if (!cv) return;
   const ctx = cv.getContext('2d', { alpha: false });
+  const panel = cv.hasAttribute('data-panel');   // framed copy on project pages: no text to keep clear
   const tickEl = document.getElementById('tick');
   const N = 56, K = 5, LONG = 2;
   let W = 0, H = 0, dpr = 1, wide = true, shade = null;
@@ -57,8 +58,8 @@
     // lay neurons out with a bias to the right/top so the text stays readable
     for (let i = 0; i < N; i++) {
       let x, y, tries = 0;
-      do { x = .04 + rnd() * .92; y = .06 + rnd() * .82; tries++; }
-      while (tries < 40 && (rnd() > .25 && (wide ? x < .45 && y > .48 : y > .38) || near(x, y, i)));
+      do { x = .04 + rnd() * .92; y = .06 + rnd() * (panel ? .6 : .82); tries++; }
+      while (tries < 40 && ((!panel && rnd() > .25 && (wide ? x < .45 && y > .48 : y > .38)) || near(x, y, i)));
       ax[i] = px[i] = x; ay[i] = py[i] = y;
       b[i] = gauss() * .05; h[i] = gauss() * .3;
     }
@@ -114,6 +115,7 @@
     dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; wide = W > 900;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (panel) { shade = null; return; }
     shade = wide ? ctx.createLinearGradient(0, 0, W * .62, 0) : ctx.createLinearGradient(0, H * .2, 0, H);
     shade.addColorStop(0, wide ? 'rgba(11,11,10,.78)' : 'rgba(11,11,10,.1)');
     shade.addColorStop(wide ? .55 : .3, wide ? 'rgba(11,11,10,.5)' : 'rgba(11,11,10,.7)');
@@ -149,10 +151,10 @@
       ctx.beginPath(); ctx.arc(x, y, 1.6 + m * 3.4, 0, 6.2832); ctx.fill();
     }
     // keep the words readable: the field fades under the text column
-    ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H);
+    if (shade) { ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H); }
     // h(t): a few neurons over time. The depth lives here.
-    if (wide) {
-      const bx = W - Math.min(380, W * .3) - 40, bw = Math.min(380, W * .3), by = H * .16, bh = 70;
+    if (wide || panel) {
+      const bw = panel ? W - 48 : Math.min(380, W * .3), bx = panel ? 24 : W - bw - 40, bh = panel ? 56 : 70, by = panel ? H - bh / 2 - 26 : H * .16;
       ctx.fillStyle = 'rgba(11,11,10,.82)'; ctx.fillRect(bx, by - bh / 2 - 8, bw, bh + 16);
       ctx.strokeStyle = 'rgba(236,230,218,.1)'; ctx.strokeRect(bx, by - bh / 2 - 8, bw, bh + 16);
       ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(236,230,218,.45)'; ctx.fillText('h(t)', bx, by - bh / 2 - 16);

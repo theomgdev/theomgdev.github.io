@@ -245,7 +245,7 @@ export const T = {
     s5: 'İletişim',
     s6h: 'Dönüp dolaşıp vardığım yerler.',
     s5h: 'Tuhaf bir şey mi inşa ediyorsun? Duymak isterim.',
-    s5p: 'Mühendislik işi, araştırma sohbeti ya da yakınsamayı reddeden bir model. En hızlısı e-posta.',
+    s5p: 'Mühendislik işi, araştırma sohbeti ya da yakınsamayı reddeden bir model. En hızlısı <span class="nw">e-posta</span>.',
     foot: 'Sade HTML, CSS ve tek bir canvas. Framework yok, takipçi yok, çerez yok.',
     footSrc: 'Kaynak kodu',
     notFoundT: 'Sayfa bulunamadı · Cahit Karahan',

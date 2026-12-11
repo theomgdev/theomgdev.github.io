@@ -35,7 +35,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/instrumentserif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=b4234005">
+<link rel="stylesheet" href="/assets/site.css?v=c491a37f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://theomgdev.github.io/odyssnet/#code","name":"OdyssNet","codeRepository":"https://github.com/theomgdev/OdyssNet","programmingLanguage":"Python","runtimePlatform":"PyTorch","license":"https://opensource.org/licenses/MIT","description":"OdyssNet is a PyTorch library for neural networks with no hidden layers: one N×N matrix that thinks for several steps. 634 parameters, 89.89% on MNIST.","author":{"@id":"https://theomgdev.github.io/#person"},"url":"https://theomgdev.github.io/odyssnet/"},{"@type":"WebPage","@id":"https://theomgdev.github.io/tr/odyssnet/#page","url":"https://theomgdev.github.io/tr/odyssnet/","name":"OdyssNet · gizli katmansız sinir ağları · Cahit Karahan","inLanguage":"tr","isPartOf":{"@id":"https://theomgdev.github.io/#website"},"about":{"@id":"https://theomgdev.github.io/odyssnet/#code"},"dateModified":"2026-12-11"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cahit Karahan","item":"https://theomgdev.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Araştırma","item":"https://theomgdev.github.io/tr/#research"},{"@type":"ListItem","position":3,"name":"OdyssNet","item":"https://theomgdev.github.io/tr/odyssnet/"}]}]}</script>
 </head>
 <body class="sub">
@@ -54,11 +54,16 @@
 <section class="phero" aria-labelledby="p-h">
   <div class="wrap">
     <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/tr/">Cahit Karahan</a> / <a href="/tr/#research">araştırma</a> / <span aria-current="page">odyssnet</span></nav>
-    <p class="eyebrow mono">araştırma · açık kaynak · mıt</p>
-    <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
-    <p class="lead">Gizli katmanı olmayan bir sinir ağı. Daha derine yığmak yerine daha çok adım çalışan tek bir N×N matris.</p>
-    <blockquote class="pq"><p>Zaman, nihai gizli katmandır.</p></blockquote>
-    <div class="ctas"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">GitHub'da oku <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/tr/">Diğer her şeye dön</a></div>
+    <div class="pgrid">
+      <div>
+        <p class="eyebrow mono">araştırma · açık kaynak · MIT</p>
+        <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
+        <p class="lead">Gizli katmanı olmayan bir sinir ağı. Daha derine yığmak yerine daha çok adım çalışan tek bir N×N matris.</p>
+        <blockquote class="pq"><p>Zaman, nihai gizli katmandır.</p></blockquote>
+        <div class="ctas"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">GitHub'da oku <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/tr/">Diğer her şeye dön</a></div>
+      </div>
+      <figure class="pcore"><canvas id="core" data-panel role="img" aria-label="Tarayıcında canlı çalışan küçük bir tekrarlayan ağ. Tek ağırlık matrisi, gizli katman yok; birlikte ateşleyenleri güçlendiren bir Hebbian iz."></canvas><figcaption class="mono">Canlı çalışan küçük bir çekirdek: 56 nöron, tek matris, bir Hebbian iz. İmleci üstünde gezdir.</figcaption></figure>
+    </div>
     <div class="stats kpi rv"><div class="stat"><div class="n" data-count="634">634</div><div class="k mono">parametre</div><p>MNIST'te %89,89. Kartvizite basılacak kadar küçük.</p></div><div class="stat"><div class="n" data-count="0">0</div><div class="k mono">gizli katman</div><p>Tam 28×28 MNIST'te %98,71; giriş doğrudan çıkışa bağlı.</p></div><div class="stat"><div class="n" data-count="3">3</div><div class="k mono">nöron</div><p>XOR'u çözmeye yetiyor; 1969'da gizli katman isteyen problem.</p></div><div class="stat"><div class="n" data-count="8">8</div><div class="k mono">beden, tek hafıza</div><p>Hiçbir bedenin tek başına görmediği bilgiyi %100 hatırlıyor. Şans %12,5.</p></div></div>
   </div>
 </section>
@@ -135,6 +140,6 @@ trainer.fit(inputs, inputs, epochs=<i class="n">50</i>)</code></pre><figcaption 
 <footer>
   <div class="wrap"><span>© 2026 Cahit Karahan. Sade HTML, CSS ve tek bir canvas. Framework yok, takipçi yok, çerez yok.</span><a href="https://github.com/theomgdev/theomgdev.github.io" rel="noopener">Kaynak kodu</a></div>
 </footer>
-<script src="/assets/site.js?v=91a85513" defer></script>
+<script src="/assets/site.js?v=5afda7ae" defer></script>
 </body>
 </html>

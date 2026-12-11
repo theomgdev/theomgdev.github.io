@@ -285,11 +285,16 @@ ${header(L, false, other)}
 <section class="phero" aria-labelledby="p-h">
   <div class="wrap">
     <nav class="crumbs mono" aria-label="Breadcrumb"><a href="${home}">${SITE.name}</a> / <a href="${home}#research">${lc(O.crumb)}</a> / <span aria-current="page">odyssnet</span></nav>
-    <p class="eyebrow mono">${lc(O.eyebrow)}</p>
-    <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
-    <p class="lead">${O.lede}</p>
-    <blockquote class="pq"><p>${O.quote}</p></blockquote>
-    <div class="ctas"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}">${O.ctaHome}</a></div>
+    <div class="pgrid">
+      <div>
+        <p class="eyebrow mono">${O.eyebrow}</p>
+        <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
+        <p class="lead">${O.lede}</p>
+        <blockquote class="pq"><p>${O.quote}</p></blockquote>
+        <div class="ctas"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}">${O.ctaHome}</a></div>
+      </div>
+      <figure class="pcore"><canvas id="core" data-panel role="img" aria-label="${esc(L.canvasLabel)}"></canvas><figcaption class="mono">${O.panelCap}</figcaption></figure>
+    </div>
     <div class="stats kpi rv">${O.kpis.map((x) => `<div class="stat"><div class="n" data-count="${x.n}">${x.n}</div><div class="k mono">${lc(x.k)}</div><p>${x.v}</p></div>`).join('')}</div>
   </div>
 </section>
