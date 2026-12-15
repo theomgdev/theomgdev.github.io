@@ -3,6 +3,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { gameURL, gameRepo, paths, gameCopy } from './sancak.mjs';
 import { ODYSS, ODYSS_CODE } from './odyssnet.mjs';
 import { SITE, RESEARCH_FEATURE, RESEARCH, PAPERS, LIVE, TOOLS, OLDER, PATH, PRINCIPLES, STACK, T } from './content.mjs';
 
@@ -47,9 +48,9 @@ function edge() {
   return `<svg class="edge" viewBox="0 0 ${W} 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="${d}" fill="currentColor"/>${st}</svg>`;
 }
 
-function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile' }) {
+function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile', gameImage = false }) {
   const url = SITE.origin + path;
-  const og = `${SITE.origin}/assets/og-${L.htmlLang}.png`;
+  const og = gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${L.htmlLang}.png`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
 <head>
@@ -71,9 +72,9 @@ ${noindex ? '' : `<link rel="alternate" hreflang="en" href="${SITE.origin}${alt.
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${og}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(L.ogAlt)}">
+<meta property="og:image:width" content="${gameImage ? 1600 : 1200}">
+<meta property="og:image:height" content="${gameImage ? 900 : 630}">
+<meta property="og:image:alt" content="${esc(gameImage ? gameCopy[L.htmlLang].river : L.ogAlt)}">
 <meta property="og:locale" content="${L.locale}">
 <meta property="og:locale:alternate" content="${L.htmlLang === 'en' ? 'tr_TR' : 'en_US'}">
 ${ogType === 'profile' ? `<meta property="profile:first_name" content="Cahit">
@@ -108,6 +109,11 @@ function jsonld(L) {
       knowsLanguage: ['tr', 'en'],
       sameAs: [SITE.github, SITE.linkedin],
     },
+    {
+      '@type': 'VideoGame', '@id': gameURL+'#game', name:'Sancak', url:gameURL,
+      author:{'@id':id}, inLanguage:['tr','en'], description:gameCopy[L.htmlLang].card,
+      mainEntityOfPage:SITE.origin+paths[L.htmlLang], image:SITE.origin+'/assets/img/sancak/river.jpg'
+    },
     { '@type': 'WebSite', '@id': SITE.origin + '/#website', url: SITE.origin + '/', name: SITE.name, inLanguage: ['en', 'tr'], publisher: { '@id': id } },
     { '@type': 'ProfilePage', '@id': SITE.origin + L.path + '#page', url: SITE.origin + L.path, name: L.title, inLanguage: L.htmlLang, isPartOf: { '@id': SITE.origin + '/#website' }, mainEntity: { '@id': id }, dateModified: TODAY },
     {
@@ -132,7 +138,7 @@ function header(L, home = true, sw = L.switchHref) {
     <nav class="nav" aria-label="Primary">
       <a href="${h('research')}">${L.nav.research}</a><a href="${h('live')}">${L.nav.live}</a><a href="${h('tools')}">${L.nav.tools}</a><a href="${h('path')}">${L.nav.path}</a><a href="${h('principles')}">${L.nav.principles}</a><a href="${h('contact')}">${L.nav.contact}</a>
     </nav>
-    ${home ? '<span class="tick" aria-hidden="true">t = <b id="tick">000000</b></span>' : ''}
+${home ? '    <span class="tick" aria-hidden="true">t = <b id="tick">000000</b></span>' : ''}
     <a class="lang" href="${sw}" hreflang="${L.switchLang}" lang="${L.switchLang}">${L.switchLabel}</a>
   </div>
 </header>`;
@@ -164,6 +170,7 @@ ${header(L)}
       <p class="lead2">${L.lead2}</p>
       <div class="ctas">
         <a class="btn pri" href="#research">${L.cta1}</a>
+        <a class="btn" href="${paths[lang]}">Sancak ${ARROW}</a>
         <a class="btn" href="#contact">${L.cta2}</a>
       </div>
     </div>
@@ -203,6 +210,7 @@ ${header(L)}
   <div class="wrap">
     ${sec('live', '02', L.s2, L.s2h, L.s2p)}
     <div class="live">
+      ${gameFeature(lang)}
       ${LIVE.map((x, i) => {
         const cls = x.big ? 'tile big' : (x.img ? 'tile' : 'tile small');
         const shot = x.img ? `<a class="shot cy" href="${x.url}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${vimg(x.img)}" width="${x.imgW}" height="${x.imgH}" alt="" loading="lazy" decoding="async"></a>` : (x.art ? `<div class="artbox print">${ART[x.art]}</div>` : '');
@@ -387,6 +395,71 @@ ${header(L, false, other)}
 `;
 }
 
+function gameFeature(lang) {
+  const C = gameCopy[lang];
+  return `<article id="sancak" class="tile big rv">
+        <a class="shot cy" href="${paths[lang]}"><img src="${vimg('/assets/img/sancak/river.jpg')}" width="1600" height="900" alt="${C.river}" loading="lazy"></a>
+        <div class="body"><div class="tg livedot">${C.tag}</div>
+          <h3><a href="${paths[lang]}">Sancak</a></h3><p>${C.card}</p>
+          <div class="acts"><a class="btn pri" href="${gameURL}">${C.play} ${ARROW}</a><a class="btn" href="${paths[lang]}">${C.about}</a></div>
+        </div>
+      </article>`;
+}
+
+function gamePage(lang) {
+  LC=lang;
+  const L=T[lang], C=gameCopy[lang], path=paths[lang], other=paths[L.switchLang];
+  const gameId=gameURL+'#game';
+  const ld={'@context':'https://schema.org','@graph':[
+    {'@type':'VideoGame','@id':gameId,name:'Sancak',url:gameURL,inLanguage:['tr','en'],gamePlatform:'Web browser',genre:['RPG','Strategy'],description:C.card,
+      author:{'@type':'Person','@id':SITE.origin+'/#person',name:SITE.name},image:SITE.origin+'/assets/img/sancak/river.jpg',isAccessibleForFree:true,sameAs:gameRepo},
+    {'@type':'WebPage',url:SITE.origin+path,name:C.title,inLanguage:lang,mainEntity:{'@id':gameId},isPartOf:{'@id':SITE.origin+'/#website'}},
+    {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:SITE.name,item:SITE.origin+L.path},{'@type':'ListItem',position:2,name:'Sancak',item:SITE.origin+path}]}
+  ]};
+  const shot=(key,alt,loading='lazy')=>`<img width="1600" height="900" src="${vimg('/assets/img/sancak/'+key+'.jpg')}" loading="${loading}" alt="${esc(alt)}">`;
+  const play=`<a class="btn pri" href="${gameURL}">${C.play} ${ARROW}</a>`;
+  return `${head(L,{title:C.title,description:C.description,path,alt:paths,ogType:'article',gameImage:true})}
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
+</head>
+<body class="sub">
+${header(L,false,other)}
+<main id="main" class="sk-project">
+  <section class="phero"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${L.path}">${SITE.name}</a> / <a href="${L.path}#live">${L.s2}</a> / <span aria-current="page">Sancak</span></nav>
+    <div class="pgrid">
+      <div><p class="eyebrow">${C.tag}</p>
+        <h1><span class="ln"><span>Sancak</span></span></h1>
+        <p class="lead">${C.intro}</p>
+        <div class="ctas">${play}<a class="btn" href="${gameRepo}">GitHub ${ARROW}</a></div>
+        <p class="sk-access">${C.access}</p>
+      </div>
+      <figure>
+        <div class="sk-split">
+          ${shot('night',C.light+' · '+C.night,'eager')}
+          ${shot('day',C.light+' · '+C.day,'eager')}
+          <span>${C.day}</span><span>${C.night}</span>
+          <i aria-hidden="true"></i>
+          <input type="range" min="0" max="100" value="48" aria-label="${C.light}">
+        </div>
+        <figcaption>${C.drag}</figcaption>
+      </figure>
+    </div>
+  </div></section>
+  <section class="s" aria-labelledby="world-h"><div class="wrap">
+    ${sec('world','01',C.chapter,C.heading,'')}
+    ${C.chapters.slice(0,2).map(([h,p],i)=>`<article class="sk-scene"><figure class="cy">${i?shot('forest',C.grove):shot('river',C.river)}</figure><div><h3>${h}</h3><p>${p}</p></div></article>`).join('')}
+    <article class="sk-close"><h3>${C.chapters[2][0]}</h3><p>${C.chapters[2][1]}</p><p>${C.note}</p>
+      <div class="ctas">${play}<a class="btn" href="${L.path}#live">${C.back}</a></div>
+    </article>
+  </div></section>
+</main>
+<footer class="site"><div class="wrap"><span>© ${new Date().getFullYear()} ${SITE.name}. ${L.foot}</span><a href="${SITE.repo}">${L.footSrc}</a></div></footer>
+<script src="/assets/site.js?v=${V.js}" defer></script>
+</body>
+</html>
+`;
+}
+
 function notFound() {
   const L = T.en, R = T.tr;
   return `${head(L, { title: L.notFoundT, description: L.notFoundP, path: '/404.html', noindex: true })}
@@ -410,10 +483,11 @@ out('index.html', page('en'));
 out('tr/index.html', page('tr'));
 out('odyssnet/index.html', odyssPage('en'));
 out('tr/odyssnet/index.html', odyssPage('tr'));
+for (const lang of ['en','tr']) out(paths[lang].slice(1)+'index.html',gamePage(lang));
 out('404.html', notFound());
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[['/', '/', '/tr/'], ['/tr/', '/', '/tr/'], ['/odyssnet/', '/odyssnet/', '/tr/odyssnet/'], ['/tr/odyssnet/', '/odyssnet/', '/tr/odyssnet/']].map(([p, en, tr]) => `  <url>
+${[['/', '/', '/tr/'], ['/tr/', '/', '/tr/'], ['/odyssnet/', '/odyssnet/', '/tr/odyssnet/'], ['/tr/odyssnet/', '/odyssnet/', '/tr/odyssnet/'], ...Object.values(paths).map(p=>[p,paths.en,paths.tr])].map(([p, en, tr]) => `  <url>
     <loc>${SITE.origin}${p}</loc>
     <lastmod>${TODAY}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE.origin}${en}"/>

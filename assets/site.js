@@ -25,6 +25,20 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach((s) => nio.observe(s));
 
+  const split = document.querySelector('.sk-split input');
+  if (split) {
+    const update = () => {
+      const frame = split.parentElement;
+      const pixels = split.valueAsNumber * frame.clientWidth / 100;
+      frame.style.setProperty('--sunlit', split.value + '%');
+      frame.style.setProperty('--morning', (pixels - 81) / 18);
+      frame.style.setProperty('--evening', (frame.clientWidth - pixels - 81) / 18);
+    };
+    addEventListener('resize', update);
+    split.addEventListener('input', update);
+    update();
+  }
+
   /* ---------- the core ---------- */
   const cv = document.getElementById('core');
   if (!cv) return;
