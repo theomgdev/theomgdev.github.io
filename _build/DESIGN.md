@@ -1,13 +1,9 @@
-# Design direction: cyanotype
+# Design direction
 
-A sun print. The page is the paper; the hero is the print, Prussian blue, with the live network exposed onto it in white. The brushed, ragged edge at the bottom of the hero is where the emulsion ran out. Screenshots are shown as cyanotypes and get their own colour back on hover.
+A detailed ink engraving anchors the portfolio. A fortress drawn from the world of Sancak rises above a stack of circuits. Orange on the flags and sun repeats in the monogram, punctuation and primary actions. The illustration is a portfolio artwork. The work section uses actual product captures and a live network.
 
-**Colour.** Paper `#eef0ec`, ink `#0f1a2b`, Prussian `#173f72` / deep `#0d2a4e`, pale `#a9c4e4` for the inhibitory side of the network. Green `#1c7b65` only as the "live" status dot. No other hues.
+Keep the background warm white, text near black and lines restrained. The monochrome illustration blends with the paper through multiplication. Keep the paper colour on its isolated parent. Use the local Mona Sans for headings and controls, Literata for longer passages and JetBrains Mono for labels and code. Check Turkish glyphs and line breaks at 320px and tablet widths.
 
-**Type.** Mona Sans (variable width and weight) for names, headings and interface; wide and heavy for display, narrow and light for quotes. Literata for reading. JetBrains Mono only for code and live numbers.
+The page should remain readable without animation. Respect reduced-motion preferences. Offscreen neural simulations should stop. Never delay text or navigation for an entrance effect.
 
-**Mark.** The {8/3} star polygon: the eight-pointed Seljuk star, drawn as one closed loop through eight nodes (recurrence). One node is larger: the input. On hover a dot runs the loop.
-
-**Motion.** One moment: the hero develops from unexposed yellow-green to blue while the name rises. Nothing else fades in on scroll.
-
-**Do not bring back** (all common AI-generated tells): near-black with one neon or orange accent; cream with a serif and terracotta; Instrument Serif, Fraunces, Inter, Inter Tight, Space Grotesk, Geist; one italic word in a headline; mono lowercase eyebrows and `01 / label` numbering; pill buttons and an arrow on every link; identical card grids with 1px gaps; big-number stat tiles that count up; glass headers; radial glows; one-sided accent borders; animated grain; marquees; fade-and-slide on every section.
+Project visitors should reach a demo or source from the first project section. Hiring managers can open the résumé directly from navigation. Project owners can open a short, editable email brief. Keep evidence close to claims and label experimental work, estimates and contributions.

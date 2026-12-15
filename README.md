@@ -1,13 +1,20 @@
-# theomgdev.github.io
+# Cahit Karahan
 
-Source of [theomgdev.github.io](https://theomgdev.github.io/), in English at `/` and Turkish at `/tr/`.
+Bilingual, statically rendered portfolio. [English](https://theomgdev.github.io/) and [Türkçe](https://theomgdev.github.io/tr/). GitHub Pages serves the repository root. The playable Sancak game at /sancak/ comes from its own repository.
 
-[Sancak](https://theomgdev.github.io/projects/sancak/) has a project page in English and [Turkish](https://theomgdev.github.io/tr/projeler/sancak/). Copy lives in `_build/sancak.mjs`. The separate game repository serves the playable version at `/sancak/`.
+## Build and check
 
-No framework. Copy lives in `_build/content.mjs`; `node _build/build.mjs` writes `index.html`, `tr/index.html`, `404.html`, `sitemap.xml`, `robots.txt` and the manifest. Commit the output; Pages serves the repo root.
+1. Run `node _build/build.mjs`. Commit the generated pages as well as the source.
+2. When the résumé or homepage artwork changes, run `python _build/export.py`. This prints the same HTML CV to A4, preserving public links, and renders the two 1200 × 630 social previews. It needs Python, Playwright and Chrome.
+3. Start `python -m http.server 4173 --bind 127.0.0.1`. In another terminal run `python _build/check.py`. The optional argument is the site origin for a post-deployment check.
+4. Review the two PDFs for page breaks. Check the hero, case studies and reduced-motion mode on a phone and desktop.
 
-The hero is a real recurrent network (`assets/site.js`): 56 neurons, one sparse weight matrix, tanh with a step-wise RMS norm and a Hebbian trace per edge. The cursor is its input.
+## Content
 
-The look is a cyanotype; `_build/DESIGN.md` says what that means and what not to bring back.
+- `_build/build.mjs` contains layout, navigation, bilingual homepage, structured data and sitemap. Review the experience and public repository counts when updating the profile. Public repositories include forks.
+- `_build/content.mjs` and `_build/projects.mjs` hold identity, project links, filters and project descriptions. Keep fork contributions attributed.
+- `_build/story.mjs` contains the timeline and service pages. `_build/example.mjs` and `assets/site.js` implement a local two-attempt JSON evaluation that sends no data to a model.
+- `_build/odyssnet.mjs` and `_build/sancak.mjs` contain the detailed project stories. The neural network in `assets/core.js` is an illustrative browser simulation. The game comparison uses two screenshots.
+- The contact links open email drafts. There is no form backend, analytics or credential requirement.
 
-`hermes/` and the Search Console file are unrelated to the portfolio and stay as they are. The previous site is on the `legacy-site` branch.
+Leave `hermes/` and the Search Console ownership file in place.

@@ -2,42 +2,84 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://theomgdev.github.io/</loc>
-    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/</loc>
-    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/"/>
   </url>
   <url>
+    <loc>https://theomgdev.github.io/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/projeler/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/project-rescue/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/project-rescue/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/proje-kurtarma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/project-rescue/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/proje-kurtarma/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/project-rescue/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/proje-kurtarma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/project-rescue/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/ai-engineering/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/ai-engineering/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/yapay-zeka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/ai-engineering/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/yapay-zeka/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/ai-engineering/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/yapay-zeka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/ai-engineering/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/cv/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/ozgecmis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/cv/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/ozgecmis/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/cv/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/ozgecmis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/cv/"/>
+  </url>
+  <url>
     <loc>https://theomgdev.github.io/odyssnet/</loc>
-    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/odyssnet/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/odyssnet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/odyssnet/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/odyssnet/</loc>
-    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/odyssnet/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/odyssnet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/odyssnet/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/projects/sancak/</loc>
-    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/sancak/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/sancak/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/sancak/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/projeler/sancak/</loc>
-    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/sancak/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/sancak/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/sancak/"/>

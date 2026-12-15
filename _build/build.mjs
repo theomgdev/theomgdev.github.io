@@ -1,11 +1,14 @@
-// node _build/build.mjs  ->  writes index.html, tr/index.html, odyssnet/, tr/odyssnet/, 404.html, sitemap.xml, robots.txt
+// node _build/build.mjs writes the bilingual portfolio to the Pages root.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { gameURL, gameRepo, paths, gameCopy } from './sancak.mjs';
 import { ODYSS, ODYSS_CODE } from './odyssnet.mjs';
-import { SITE, RESEARCH_FEATURE, RESEARCH, PAPERS, LIVE, TOOLS, OLDER, PATH, PRINCIPLES, STACK, T } from './content.mjs';
+import { projects, categories, routes, horror } from './projects.mjs';
+import { offerCopy, timeline } from './story.mjs';
+import { example } from './example.mjs';
+import { SITE, RESEARCH_FEATURE, LIVE, STACK } from './content.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s); };
@@ -16,38 +19,6 @@ const V = { css: ver('assets/site.css'), js: ver('assets/site.js') };
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>';
-// The mark: an eight-pointed Seljuk star, the {8/3} star polygon. Drawn as one unbroken loop through
-// eight nodes, so it is also the smallest picture of recurrence: state goes round and comes back changed.
-export const STAR = 'M20.44 5.28L20.44 26.72L5.28 11.56L26.72 11.56L11.56 26.72L11.56 5.28L26.72 20.44L5.28 20.44Z';
-const NODES = [[20.44,5.28],[26.72,11.56],[26.72,20.44],[20.44,26.72],[11.56,26.72],[5.28,20.44],[5.28,11.56],[11.56,5.28]];
-export const markBody = (c = 'currentColor') => `<path d="${STAR}" stroke="${c}" stroke-width="1.35" stroke-linejoin="round"/><g fill="${c}">${NODES.slice(1).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.45"/>`).join('')}<circle cx="20.44" cy="5.28" r="2.55"/></g>`;
-export const MARK = `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none">${markBody()}<circle class="mk-run" r="1.9" fill="currentColor"/></svg>`;
-
-
-const ART = {
-  blocks: `<svg class="art" viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 22h56l6 5h14l6-5h70v20H24z"/><path class="e" d="M40 48h56l6 5h14l6-5h50v20H40z"/><path d="M40 74h56l6 5h14l6-5h30v20H40z"/><path d="M24 100h56l6 5h14l6-5h70" opacity=".5"/><path class="e draw" d="M206 92l14-10 12 6 14-22 12 8 14-30 12 10 16-26" stroke-width="1.6"/><circle class="e" cx="300" cy="28" r="3" fill="currentColor"/></svg>`,
-  p2p: `<svg class="art" viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="30" y="18" width="52" height="88" rx="9"/><rect x="238" y="18" width="52" height="88" rx="9"/><path d="M44 46h10v10H44zM58 46h10v10H58zM44 60h10v10H44zM60 62h6v6h-6z"/><path d="M252 46h10v10h-10zM266 46h10v10h-10zM252 60h10v10h-10zM268 62h6v6h-6z"/><path id="arc" class="dash" d="M90 60C130 14 190 14 230 60"/><circle class="e" r="3.5" fill="currentColor"><animateMotion dur="2.6s" repeatCount="indefinite" path="M90 60C130 14 190 14 230 60"/></circle><circle r="3" fill="currentColor" opacity=".6"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M90 60C130 14 190 14 230 60"/></circle><path d="M150 92h20" opacity=".4"/><text x="160" y="110" text-anchor="middle" font-size="9" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none" opacity=".5">p2p</text></svg>`,
-  map: `<svg class="art" viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><g opacity=".22"><path d="M0 30h320M0 60h320M0 90h320M40 0v120M100 0v120M160 0v120M220 0v120M280 0v120"/></g><path d="M20 104c40-10 60-40 110-44s70-30 100-46 60-6 90-10" opacity=".45"/><path class="e draw" d="M118 36l58-12 40 34-22 40-62 6-26-30z" stroke-width="1.6"/><g class="e" fill="currentColor"><circle cx="118" cy="36" r="2.6"/><circle cx="176" cy="24" r="2.6"/><circle cx="216" cy="58" r="2.6"/><circle cx="194" cy="98" r="2.6"/><circle cx="132" cy="104" r="2.6"/><circle cx="106" cy="74" r="2.6"/></g></svg>`,
-};
-
-
-// The brushed edge of a cyanotype: emulsion stops where the brush ran out, with a few bristle streaks past it.
-function edge() {
-  let sd = 20251211; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  const W = 1600, ph = [r() * 6.28, r() * 6.28, r() * 6.28, r() * 6.28];
-  const yAt = (x) => 46 + 11 * Math.sin(x / 290 + ph[0]) + 6 * Math.sin(x / 113 + ph[1]) + 3.2 * Math.sin(x / 37 + ph[2]) + 1.6 * Math.sin(x / 9 + ph[3]);
-  let d = 'M0 120V' + yAt(0).toFixed(1);
-  for (let x = 6; x <= W; x += 6) d += `L${x} ${(yAt(x) + (r() - .5) * 2.4).toFixed(1)}`;
-  d += `V120Z`;
-  let st = '';
-  for (let k = 0; k < 34; k++) {
-    const x = r() * (W - 60), y0 = yAt(x) + 1 + r() * 3, len = 30 + r() * (r() < .25 ? 260 : 90), w = .5 + r() * 1.8, drop = (r() - .3) * 6;
-    st += `<path class="st" opacity="${(.35 + r() * .55).toFixed(2)}" d="M${x.toFixed(1)} ${(y0 - w).toFixed(1)}Q${(x + len * .5).toFixed(1)} ${(y0 + drop * .4 - w * .6).toFixed(1)} ${(x + len).toFixed(1)} ${(y0 + drop).toFixed(1)}Q${(x + len * .5).toFixed(1)} ${(y0 + drop * .4 + w * .6).toFixed(1)} ${x.toFixed(1)} ${(y0 + w).toFixed(1)}Z"/>`;
-  }
-  for (let k = 0; k < 40; k++) { const x = r() * W, y = yAt(x) + 6 + r() * 40; st += `<circle class="st" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.4 + r() * 1.3).toFixed(2)}" opacity="${(.25 + r() * .5).toFixed(2)}"/>`; }
-  return `<svg class="edge" viewBox="0 0 ${W} 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="${d}" fill="currentColor"/>${st}</svg>`;
-}
-
 function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile', gameImage = false }) {
   const url = SITE.origin + path;
   const og = gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${L.htmlLang}.png`;
@@ -65,7 +36,7 @@ ${noindex ? '' : `<link rel="alternate" hreflang="en" href="${SITE.origin}${alt.
 <link rel="alternate" hreflang="x-default" href="${SITE.origin}${alt.en}">`}
 <meta name="author" content="${SITE.name}">
 <link rel="me" href="${SITE.github}">
-<meta name="theme-color" content="#0d2a4e">
+<meta name="theme-color" content="#f8f7f2">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(title)}">
@@ -89,192 +60,7 @@ ${ogType === 'profile' ? `<meta property="profile:first_name" content="Cahit">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${V.css}">`;
-}
-
-function jsonld(L) {
-  const id = SITE.origin + '/#person';
-  const graph = [
-    {
-      '@type': 'Person', '@id': id, name: SITE.name, givenName: 'Cahit', familyName: 'Karahan',
-      alternateName: SITE.handle, url: SITE.origin + '/', image: `${SITE.origin}/assets/og-en.png`,
-      jobTitle: 'Senior Full-Stack Engineer',
-      worksFor: { '@type': 'Organization', name: 'Evlog Mimarlık' },
-      description: T[L.htmlLang].description,
-      email: 'mailto:' + SITE.email,
-      nationality: { '@type': 'Country', name: 'Türkiye' },
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Necmettin Erbakan University', sameAs: 'https://www.erbakan.edu.tr/' },
-      knowsAbout: ['Neural network architecture', 'Recurrent neural networks', 'Hebbian learning', 'Artificial life', 'PyTorch', 'CUDA', 'Large language models', 'Quantization', 'Full-stack web development', 'WordPress', 'WooCommerce', 'Google Ads', 'Unity', 'Game development'],
-      knowsLanguage: ['tr', 'en'],
-      sameAs: [SITE.github, SITE.linkedin],
-    },
-    {
-      '@type': 'VideoGame', '@id': gameURL+'#game', name:'Sancak', url:gameURL,
-      author:{'@id':id}, inLanguage:['tr','en'], description:gameCopy[L.htmlLang].card,
-      mainEntityOfPage:SITE.origin+paths[L.htmlLang], image:SITE.origin+'/assets/img/sancak/river.jpg'
-    },
-    { '@type': 'WebSite', '@id': SITE.origin + '/#website', url: SITE.origin + '/', name: SITE.name, inLanguage: ['en', 'tr'], publisher: { '@id': id } },
-    { '@type': 'ProfilePage', '@id': SITE.origin + L.path + '#page', url: SITE.origin + L.path, name: L.title, inLanguage: L.htmlLang, isPartOf: { '@id': SITE.origin + '/#website' }, mainEntity: { '@id': id }, dateModified: TODAY },
-    {
-      '@type': 'SoftwareSourceCode', name: 'OdyssNet', codeRepository: RESEARCH_FEATURE.url, programmingLanguage: 'Python', license: 'https://opensource.org/licenses/MIT',
-      description: 'Zero-hidden-layer neural networks that solve non-linear problems through temporal depth instead of spatial layers.', author: { '@id': id },
-    },
-    {
-      '@type': 'WebApplication', name: 'Alien Life Engine', url: LIVE[0].url, applicationCategory: 'SimulationApplication', operatingSystem: 'Any (web browser)',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@id': id },
-      description: 'A browser artificial-life simulation where organisms think with evolved recurrent brains that share half their state with their neighbours.',
-    },
-  ];
-  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
-}
-
-function header(L, home = true, sw = L.switchHref) {
-  const h = (id) => (home ? '' : L.path) + '#' + id;
-  return `<a class="skip" href="#main">${L.skip}</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="${L.path}" aria-label="${SITE.name}">${MARK}<span>Cahit Karahan</span><span class="h">@${SITE.handle}</span></a>
-    <nav class="nav" aria-label="Primary">
-      <a href="${h('research')}">${L.nav.research}</a><a href="${h('live')}">${L.nav.live}</a><a href="${h('tools')}">${L.nav.tools}</a><a href="${h('path')}">${L.nav.path}</a><a href="${h('principles')}">${L.nav.principles}</a><a href="${h('contact')}">${L.nav.contact}</a>
-    </nav>
-${home ? '    <span class="tick" aria-hidden="true">t = <b id="tick">000000</b></span>' : ''}
-    <a class="lang" href="${sw}" hreflang="${L.switchLang}" lang="${L.switchLang}">${L.switchLabel}</a>
-  </div>
-</header>`;
-}
-
-let LC = 'en';
-const lc = (s) => String(s);   // sentence case as written; no lower-cased label chrome
-const sec = (id, no, label, title, p) => `<div class="sh"><p class="sl">${cap1(label)}</p><div><h2 id="${id}-h">${title}</h2>${p ? `<p>${p}</p>` : ''}</div></div>`;
-const cap1 = (s) => s.charAt(0).toLocaleUpperCase(LC) + s.slice(1);
-
-function page(lang) {
-  LC = lang;
-  const L = T[lang];
-  const F = RESEARCH_FEATURE;
-  const fmtN = (n) => n.toLocaleString(lang);
-  return `${head(L, { title: L.title, description: L.description, path: L.path })}
-${jsonld(L)}
-</head>
-<body>
-${header(L)}
-<main id="main">
-<section class="hero" aria-labelledby="name">
-  <canvas id="core" role="img" aria-label="${esc(L.canvasLabel)}"></canvas>
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">${L.eyebrow}</p>
-      <h1 id="name"><span class="ln"><span>Cahit</span></span> <span class="ln"><span>Karahan</span></span></h1>
-      <p class="lead">${L.lead}</p>
-      <p class="lead2">${L.lead2}</p>
-      <div class="ctas">
-        <a class="btn pri" href="#research">${L.cta1}</a>
-        <a class="btn" href="${paths[lang]}">Sancak ${ARROW}</a>
-        <a class="btn" href="#contact">${L.cta2}</a>
-      </div>
-    </div>
-    <p class="cap" aria-hidden="true"><b>${L.canvasCap}</b><br>${L.canvasHint}</p>
-  </div>
-  ${edge()}
-</section>
-
-<div class="wrap"><figure class="band"><blockquote><p>“${L.quote}”</p></blockquote><figcaption>${cap1(L.quoteSrc)}</figcaption></figure></div>
-
-<section class="s" id="research" aria-labelledby="research-h">
-  <div class="wrap">
-    ${sec('research', '01', L.s1, L.s1h, L.s1p)}
-    <article class="feature">
-      <div>
-        <div class="meta"><span>${F.lang}</span><span>${F.license}</span><span>v3.x</span></div>
-        <h3>${F.name}</h3>
-        <p>${L.featureP}</p>
-        <div class="ctas"><a class="btn pri" href="${ODYSS[lang].path}">${L.featureMore}</a><a class="btn" href="${F.url}" rel="noopener"><span class="sr">OdyssNet · </span>GitHub</a></div>
-      </div>
-      <figure><span class="cy"><img src="${vimg(F.img)}" width="${F.imgW}" height="${F.imgH}" alt="${esc(L.imgAltOdyss)}" loading="lazy" decoding="async"></span><figcaption>${L.imgCapOdyss}</figcaption></figure>
-      <div class="stats">
-        ${F.stats.map((x) => `<div class="stat"><div class="n">${fmtN(x.n)}</div><div class="k">${cap1(x.k[lang])}</div><p>${x.v[lang]}</p></div>`).join('')}
-      </div>
-    </article>
-    <ul class="idx">
-      ${RESEARCH.map((r) => `<li><a href="${r.url}" rel="noopener"><h3><span class="nm">${r.name}</span><small>${r.tag[lang]}</small></h3><p>${r.d[lang]}</p><span class="sr"> · GitHub</span></a></li>`).join('\n      ')}
-    </ul>
-    <div class="papers">
-      <div class="lbl">${L.papers}</div>
-      <ol>${PAPERS.map((p) => `<li><a href="${p.url}" rel="noopener"><span class="pt">${p.name}</span><span class="pd">${p.date[lang]}</span><span class="pp">${p.d[lang]}</span></a></li>`).join('')}</ol>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="live" aria-labelledby="live-h">
-  <div class="wrap">
-    ${sec('live', '02', L.s2, L.s2h, L.s2p)}
-    <div class="live">
-      ${gameFeature(lang)}
-      ${LIVE.map((x, i) => {
-        const cls = x.big ? 'tile big' : (x.img ? 'tile' : 'tile small');
-        const shot = x.img ? `<a class="shot cy" href="${x.url}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${vimg(x.img)}" width="${x.imgW}" height="${x.imgH}" alt="" loading="lazy" decoding="async"></a>` : (x.art ? `<div class="artbox print">${ART[x.art]}</div>` : '');
-        return `<article class="${cls} rv">${shot}<div class="body"><div class="tg livedot">${x.tag[lang]}</div><h3>${x.name}</h3><p>${x.d[lang]}</p><div class="acts"><a class="btn pri" href="${x.url}" rel="noopener">${lang==='tr'?`<span class="sr">${x.name}: </span>${L.open}`:`${L.open}<span class="sr"> ${x.name}</span>`} ${ARROW}</a><a class="btn" href="${x.src}" rel="noopener">${lang==='tr'?`<span class="sr">${x.name}: </span>${L.source}`:`${L.source}<span class="sr"> ${x.name}</span>`}</a></div></div></article>`;
-      }).join('\n      ')}
-    </div>
-  </div>
-</section>
-
-<section class="s" id="tools" aria-labelledby="tools-h">
-  <div class="wrap">
-    ${sec('tools', '03', L.s3, L.s3h, '')}
-    <div class="list">
-      ${TOOLS.map((t) => `<a class="row" href="${t.url}" rel="noopener"><h3>${t.name}</h3><p>${t.d[lang]}</p></a>`).join('\n      ')}
-    </div>
-    <div class="older"><span>${L.older}:</span>${OLDER.map((o) => `<a href="${o.url}" rel="noopener">${o.name}<small>${o.note}</small></a>`).join('')}</div>
-  </div>
-</section>
-
-<section class="s" id="path" aria-labelledby="path-h">
-  <div class="wrap">
-    ${sec('path', '04', L.s4, L.s4h, L.s4p)}
-    <div class="path">
-      <div></div>
-      <ol class="tl">${PATH.map((p) => `<li><span class="w">${p.when[lang]}</span><span class="x">${p.what[lang]}</span></li>`).join('')}</ol>
-    </div>
-    <div class="stack">
-      <div class="lbl">${L.stack}</div>
-      <dl>${STACK.map((x) => `<div><dt>${x.k[lang]}</dt><dd>${x.v}</dd></div>`).join('')}</dl>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="principles" aria-labelledby="principles-h">
-  <div class="wrap">
-    ${sec('principles', '05', L.s6p, L.s6h, '')}
-    <ol class="pr">${PRINCIPLES.map((p, i) => {
-      const src = typeof p.src === 'string' ? p.src : p.src[lang];
-      const cite = p.url ? `<a href="${p.url}" rel="noopener">${src}</a>` : src;
-      return `<li><blockquote><p>${p.q[lang]}</p><footer>${cite}</footer></blockquote></li>`;
-    }).join('')}</ol>
-  </div>
-</section>
-
-<section class="s contact" id="contact" aria-labelledby="contact-h">
-  <div class="wrap">
-    ${sec('contact', '06', L.s5, L.s5h, L.s5p)}
-    <div class="reach">
-      <a class="mail" href="mailto:${SITE.email}">${SITE.email.replace('@', '<wbr>@')}</a>
-      <div class="socials">
-        <a class="btn" href="${SITE.github}" rel="me noopener">GitHub</a>
-        <a class="btn" href="${SITE.linkedin}" rel="me noopener">LinkedIn</a>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-<footer class="site">
-  <div class="wrap"><span>© ${new Date().getFullYear()} ${SITE.name}. ${L.foot}</span><a href="${SITE.repo}" rel="noopener">${L.footSrc}</a></div>
-</footer>
-<script src="/assets/site.js?v=${V.js}" defer></script>
-</body>
-</html>
-`;
 }
 
 function depthFig(O) {
@@ -305,16 +91,16 @@ function hl(code) {
 }
 
 function odyssPage(lang) {
-  LC = lang;
+
   const L = T[lang], O = ODYSS[lang], F = RESEARCH_FEATURE;
   const home = L.path, other = ODYSS[lang === 'en' ? 'tr' : 'en'].path;
   const pct = (v) => (lang === 'tr' ? '%' + (v * 100).toFixed(1).replace('.', ',') : (v * 100).toFixed(1) + '%').replace(/[.,]0(%?)$/, '$1');
-  const ld = { '@context': 'https://schema.org', '@graph': [
+  const ld = { '@context': 'https://schema.org', '@graph': [site,person,
     { '@type': 'SoftwareSourceCode', '@id': SITE.origin + '/odyssnet/#code', name: 'OdyssNet', codeRepository: F.url, programmingLanguage: 'Python', runtimePlatform: 'PyTorch', license: 'https://opensource.org/licenses/MIT', description: ODYSS.en.description, author: { '@id': SITE.origin + '/#person' }, url: SITE.origin + '/odyssnet/' },
     { '@type': 'WebPage', '@id': SITE.origin + O.path + '#page', url: SITE.origin + O.path, name: O.title, inLanguage: lang, isPartOf: { '@id': SITE.origin + '/#website' }, about: { '@id': SITE.origin + '/odyssnet/#code' }, dateModified: TODAY },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE.name, item: SITE.origin + home },
-      { '@type': 'ListItem', position: 2, name: O.crumb, item: SITE.origin + home + '#research' },
+      { '@type': 'ListItem', position: 2, name: O.crumb, item: SITE.origin + home + '#work' },
       { '@type': 'ListItem', position: 3, name: 'OdyssNet', item: SITE.origin + O.path } ] },
   ] };
   const s = (id, no, label, title, p) => sec(id, no, label, title, p);
@@ -322,37 +108,38 @@ function odyssPage(lang) {
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="sub">
+<script defer src="/assets/core.js?v=${ver('assets/core.js')}"></script>
 ${header(L, false, other)}
 <main id="main">
 <section class="phero" aria-labelledby="p-h">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">${SITE.name}</a> / <a href="${home}#research">${cap1(O.crumb)}</a> / <span aria-current="page">OdyssNet</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">${SITE.name}</a> / <a href="${home}#work">${String(O.crumb)}</a> / <span aria-current="page">OdyssNet</span></nav>
     <div class="pgrid">
       <div>
-        <p class="eyebrow">${cap1(O.eyebrow)}</p>
+        <p class="eyebrow">${String(O.eyebrow)}</p>
         <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
         <p class="lead">${O.lede}</p>
         <blockquote class="pq"><p>“${O.quote}”</p></blockquote>
         <div class="ctas"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}">${O.ctaHome}</a></div>
       </div>
-      <figure class="pcore"><canvas id="core" class="print" data-panel role="img" aria-label="${esc(L.canvasLabel)}"></canvas><figcaption>${O.panelCap}</figcaption></figure>
+      <figure class="pcore"><canvas id="core" class="print" role="img" aria-label="${esc(L.canvasLabel)}"></canvas><figcaption>${O.panelCap}</figcaption></figure>
     </div>
-    <div class="stats kpi">${O.kpis.map((x) => `<div class="stat"><div class="n">${x.n}</div><div class="k">${cap1(x.k)}</div><p>${x.v}</p></div>`).join('')}</div>
+    <div class="stats kpi">${O.kpis.map((x) => `<div class="stat"><div class="n">${x.n}</div><div class="k">${String(x.k)}</div><p>${x.v}</p></div>`).join('')}</div>
   </div>
 </section>
 
 <section class="s" id="idea" aria-labelledby="idea-h">
   <div class="wrap">
     ${s('idea', '01', O.s1, O.s1h)}
-    <div class="prose rv">${O.s1p.map((p) => `<p>${p}</p>`).join('')}</div>
-    <div class="rv">${depthFig(O)}</div>
+    <div class="prose">${O.s1p.map((p) => `<p>${p}</p>`).join('')}</div>
+    <div>${depthFig(O)}</div>
   </div>
 </section>
 
 <section class="s" id="bench" aria-labelledby="bench-h">
   <div class="wrap">
     ${s('bench', '02', O.s2, O.s2h, O.s2p)}
-    <div class="tbl rv"><table><thead><tr>${O.th.map((t) => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>
+    <div class="tbl"><table><thead><tr>${O.th.map((t) => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>
     ${O.rows.map((r) => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td class="res">${r[3]}</td></tr>`).join('\n    ')}
     </tbody></table></div>
   </div>
@@ -361,8 +148,8 @@ ${header(L, false, other)}
 <section class="s" id="hive" aria-labelledby="hive-h">
   <div class="wrap">
     ${s('hive', '03', O.s3, O.s3h, O.s3p)}
-    <div class="hive rv">
-      <table><caption class="sr">${O.s3h}</caption><thead><tr><th scope="col"><span class="sr">${O.s3}</span></th>${[1, 2, 3].map((n) => `<th scope="col">${cap1(O.hop)} ${n}</th>`).join('')}</tr></thead><tbody>
+    <div class="hive">
+      <table><caption class="sr">${O.s3h}</caption><thead><tr><th scope="col"><span class="sr">${O.s3}</span></th>${[1, 2, 3].map((n) => `<th scope="col">${String(O.hop)} ${n}</th>`).join('')}</tr></thead><tbody>
       ${O.hiveRows.map((r, i) => `<tr class="${i ? '' : 'on'}"><th scope="row">${r.k}</th>${r.v.map((v) => `<td><span class="bar" style="--v:${v}"><i></i></span><span class="mono">${pct(v)}</span></td>`).join('')}</tr>`).join('\n      ')}
       </tbody></table>
       <p class="hnote"><span class="cl"></span>${O.chance} ${pct(0.125)}. ${O.hiveNote}</p>
@@ -373,44 +160,28 @@ ${header(L, false, other)}
 <section class="s" id="gen" aria-labelledby="gen-h">
   <div class="wrap">
     ${s('gen', '04', O.s4, O.s4h, O.s4p)}
-    <figure class="gen rv"><span class="cy"><img src="${vimg(F.img)}" width="${F.imgW}" height="${F.imgH}" alt="${esc(O.imgAlt)}" loading="lazy" decoding="async"></span></figure>
+    <figure class="gen"><span class="cy"><img src="${vimg(F.img)}" width="${F.imgW}" height="${F.imgH}" alt="${esc(O.imgAlt)}" loading="lazy" decoding="async"></span></figure>
   </div>
 </section>
 
 <section class="s use" id="use" aria-labelledby="use-h">
   <div class="wrap">
     ${s('use', '05', O.s5, O.s5h, O.s5p)}
-    <figure class="code rv"><pre><code>${hl(ODYSS_CODE)}</code></pre><figcaption>${O.codeCap}</figcaption></figure>
-    <p class="more rv">${O.more}</p>
-    <div class="ctas rv"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}#contact">${L.nav.contact}</a></div>
+    <figure class="code"><pre><code>${hl(ODYSS_CODE)}</code></pre><figcaption>${O.codeCap}</figcaption></figure>
+    <p class="more">${O.more}</p>
+    <div class="ctas"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}#contact">${L.nav.contact}</a></div>
   </div>
 </section>
 </main>
-<footer class="site">
-  <div class="wrap"><span>© ${new Date().getFullYear()} ${SITE.name}. ${L.foot}</span><a href="${SITE.repo}" rel="noopener">${L.footSrc}</a></div>
-</footer>
-<script src="/assets/site.js?v=${V.js}" defer></script>
-</body>
-</html>
+${footer(L)}
 `;
 }
 
-function gameFeature(lang) {
-  const C = gameCopy[lang];
-  return `<article id="sancak" class="tile big rv">
-        <a class="shot cy" href="${paths[lang]}"><img src="${vimg('/assets/img/sancak/river.jpg')}" width="1600" height="900" alt="${C.river}" loading="lazy"></a>
-        <div class="body"><div class="tg livedot">${C.tag}</div>
-          <h3><a href="${paths[lang]}">Sancak</a></h3><p>${C.card}</p>
-          <div class="acts"><a class="btn pri" href="${gameURL}">${C.play} ${ARROW}</a><a class="btn" href="${paths[lang]}">${C.about}</a></div>
-        </div>
-      </article>`;
-}
-
 function gamePage(lang) {
-  LC=lang;
+
   const L=T[lang], C=gameCopy[lang], path=paths[lang], other=paths[L.switchLang];
   const gameId=gameURL+'#game';
-  const ld={'@context':'https://schema.org','@graph':[
+  const ld={'@context':'https://schema.org','@graph':[site,person,
     {'@type':'VideoGame','@id':gameId,name:'Sancak',url:gameURL,inLanguage:['tr','en'],gamePlatform:'Web browser',genre:['RPG','Strategy'],description:C.card,
       author:{'@type':'Person','@id':SITE.origin+'/#person',name:SITE.name},image:SITE.origin+'/assets/img/sancak/river.jpg',isAccessibleForFree:true,sameAs:gameRepo},
     {'@type':'WebPage',url:SITE.origin+path,name:C.title,inLanguage:lang,mainEntity:{'@id':gameId},isPartOf:{'@id':SITE.origin+'/#website'}},
@@ -425,7 +196,7 @@ function gamePage(lang) {
 ${header(L,false,other)}
 <main id="main" class="sk-project">
   <section class="phero"><div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="${L.path}">${SITE.name}</a> / <a href="${L.path}#live">${L.s2}</a> / <span aria-current="page">Sancak</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${L.path}">${SITE.name}</a> / <a href="${routes.projects[lang]}">${L.s2}</a> / <span aria-current="page">Sancak</span></nav>
     <div class="pgrid">
       <div><p class="eyebrow">${C.tag}</p>
         <h1><span class="ln"><span>Sancak</span></span></h1>
@@ -449,59 +220,226 @@ ${header(L,false,other)}
     ${sec('world','01',C.chapter,C.heading,'')}
     ${C.chapters.slice(0,2).map(([h,p],i)=>`<article class="sk-scene"><figure class="cy">${i?shot('forest',C.grove):shot('river',C.river)}</figure><div><h3>${h}</h3><p>${p}</p></div></article>`).join('')}
     <article class="sk-close"><h3>${C.chapters[2][0]}</h3><p>${C.chapters[2][1]}</p><p>${C.note}</p>
-      <div class="ctas">${play}<a class="btn" href="${L.path}#live">${C.back}</a></div>
+      <div class="ctas">${play}<a class="btn" href="${L.path}#work">${C.back}</a></div>
     </article>
   </div></section>
 </main>
-<footer class="site"><div class="wrap"><span>© ${new Date().getFullYear()} ${SITE.name}. ${L.foot}</span><a href="${SITE.repo}">${L.footSrc}</a></div></footer>
-<script src="/assets/site.js?v=${V.js}" defer></script>
-</body>
-</html>
+${footer(L)}
 `;
 }
 
-function notFound() {
-  const L = T.en, R = T.tr;
-  return `${head(L, { title: L.notFoundT, description: L.notFoundP, path: '/404.html', noindex: true })}
-</head>
-<body class="hero-page">
-<main class="nf print" id="main">
-  <div>
-    <p class="code404">404 · h(t) → NaN</p>
-    <h1>${L.notFoundH}</h1>
-    <p>${L.notFoundP}<br><span lang="tr">${R.notFoundP}</span></p>
-    <div class="ctas"><a class="btn pri" href="/">${L.notFoundCta}</a>
-    <a class="btn" href="/tr/" lang="tr">${R.notFoundCta}</a></div>
-  </div>
-</main>
-</body>
-</html>
-`;
+
+
+
+const homes = {en:'/',tr:'/tr/'};
+function locale(lang) {
+  const tr = lang === 'tr', t = (en,turkish) => tr ? turkish : en;
+  return {htmlLang:lang, locale:t('en_US','tr_TR'),path:homes[lang],switchLang:t('tr','en'),t,
+    role:t('Senior Full-Stack Engineer & AI Researcher','Kıdemli Yazılım Mühendisi ve Yapay Zekâ Araştırmacısı'),
+    nav:{work:t('Work','Projeler'),services:t('Services','Hizmetler'),about:t('About','Hakkımda'),cv:t('Résumé','Özgeçmiş'),contact:t('Let’s talk','İletişim')},
+    s2:t('Projects','Projeler'), ogAlt:t('Cahit Karahan, software and AI engineer','Cahit Karahan, yazılım ve yapay zekâ mühendisi'),
+    canvasLabel:t('Interactive recurrent network of 56 neurons','56 nöronlu etkileşimli tekrarlayan ağ')};
+}
+const T={en:locale('en'),tr:locale('tr')};
+const glyph = d => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const arrow = glyph('<path d="M5 12h14m-6-6 6 6-6 6"/>');
+const down = glyph('<path d="M12 4v16m-7-7 7 7 7-7"/>');
+const copy = glyph('<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/>');
+const mark = `<path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/>`;
+const logo = `<svg viewBox="0 0 75 42" aria-hidden="true">${mark}</svg>`;
+const social = {
+  GitHub: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.18c-3.24.7-3.92-1.37-3.92-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.39.97.1-.75.4-1.26.73-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.79.11 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>',
+  LinkedIn:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.6 8.3h3.1v10H4.6zm1.55-5a1.82 1.82 0 1 0 0 3.64 1.82 1.82 0 0 0 0-3.64zm3.62 5h3v1.38h.04c.42-.8 1.44-1.65 2.97-1.65 3.16 0 3.75 2.08 3.75 4.8v5.47h-3.12v-4.85c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.26-1.87 2.56v4.94H9.77z"/></svg>'
+};
+const socials = Object.entries(social).map(([k,v])=>`<a rel="me" href="${SITE[k.toLowerCase()]}" aria-label="${k}" title="${k}">${v}</a>`).join('');
+function header(L,home,other) {
+  const {nav:n,t,path,htmlLang:lang}=L, root=home?'':path;
+  return `<a class="skip" href="#main">${t('Skip to content','İçeriğe geç')}</a>
+<header class="mast wrap">
+  <a href="${path}" class="logo" aria-label="Cahit Karahan">${logo}</a>
+  <nav id="menu" aria-label="${t('Main','Ana menü')}">
+    ${['work','services','about'].map(id=>`<a href="${root}#${id}">${n[id]}</a>`).join('')}
+    <a href="${routes.cv[lang]}">${n.cv} ${ARROW}</a>
+  </nav>
+  <div class="actions"><div class="lang">${['en','tr'].map(k=>k===lang?`<b aria-current="true">${k}</b>`:`<a lang="${k}" hreflang="${k}" href="${other}" aria-label="${k==='en'?'English':'Türkçe'}">${k}</a>`).join('<span>/</span>')}</div>
+  <a href="${root}#contact" class="btn pri">${n.contact} ${ARROW}</a>
+  <button id="hamburger" aria-expanded="false" aria-controls="menu" aria-label="${t('Menu','Menü')}"><i></i><i></i></button></div>
+</header>`;
+}
+function footer({t,path}) {
+  return `<footer class="wrap site"><div>© ${TODAY.slice(0,4)} Cahit Karahan</div><a href="${SITE.repo}">${t('Site source','Kaynak kodu')} ${ARROW}</a><a href="${path}">${t('Home','Ana sayfa')}</a></footer>
+<script src="/assets/site.js?v=${V.js}" defer></script></body></html>`;
+}
+const sec = (id,no,label,title,p) => `<div class="sh"><span class="kicker">${label}</span><h2 id="${id}-h">${title}</h2>${p?`<p>${p}</p>`:''}</div>`;
+const person={'@type':'Person','@id':SITE.origin+'/#person',name:SITE.name,url:SITE.origin+'/',alternateName:SITE.handle,jobTitle:'Senior Full-Stack Engineer',sameAs:[SITE.github,SITE.linkedin],knowsAbout:['AI agents','LLM evaluation','PyTorch','CUDA','React','WebGL','Node.js','Prompt engineering']};
+const site={'@type':'WebSite','@id':SITE.origin+'/#website',url:SITE.origin+'/',name:SITE.name,inLanguage:['en','tr'],author:{'@id':person['@id']}};
+function layout(L,key,title,description,body,entity) {
+  const {htmlLang:lang,switchLang}=L,home=key==='home',alt=home?homes:routes[key],path=alt[lang];
+  const profile=home||key==='cv',url=SITE.origin+path;
+  const page = {'@type':profile?'ProfilePage':key==='projects'?'CollectionPage':'WebPage',url,name:title,description,inLanguage:lang,isPartOf:{'@id':site['@id']},mainEntity:entity||{'@id':person['@id']}};
+  const graph=[site,person,page];
+  if(!home) graph.push({'@type':'BreadcrumbList',itemListElement:[SITE.name,title].map((name,i)=>({'@type':'ListItem',position:i+1,name,item:i?url:SITE.origin+L.path}))});
+  return `${head(L,{path,title,description,alt,ogType:profile?'profile':'website'})}
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>
+</head><body class="${key}">${header(L,home,alt[switchLang])}
+<main id="main">${body}</main>${footer(L)}`;
+}
+const link = (href,label,cls='textlink',icon=arrow)=>`<a href="${href}" class="${cls}">${label} ${icon}</a>`;
+const mail=(subject,body='')=>`mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}`;
+
+function contact(L) {
+  const {t}=L;
+  return `<section class="dark" id="contact"><div class="wrap">
+    <div><div class="status">${t('Open to work','Yeni işlere açığım')}</div>
+    <h2>${t('Let’s talk','Konuşalım')}<em>.</em></h2>
+    <p>${t('Tell me what you’re building, where you’re stuck and what a good outcome looks like. A few lines will do.','Ne geliştirdiğini, nerede takıldığını ve neyi başarmak istediğini anlat. Birkaç satır yeter.')}</p>
+    <div class="email"><a href="mailto:${SITE.email}">cksoftwaresystems<wbr>@gmail.com</a><button data-copy="${SITE.email}" aria-label="${t('Copy email','E-postayı kopyala')}">${copy}</button><span role="status"></span></div></div>
+    <div class="brief"><h3>${t('Start an email','E-posta taslağı aç')}</h3>
+    ${[[t('Rescue a project','Yarım kalan projem var'),t('I need help shipping','Projemi yayına almak istiyorum'),t('What works so far…\nWhat is blocked…\nTarget launch…','Şu an çalışan kısım…\nTakıldığım nokta…\nHedef tarih…')],[t('Build an AI system','Yapay zekâ sistemi kuralım'),t('AI engineering project','Yapay zekâ projesi'),t('Task to automate…\nWhat I’ve tried…\nHow we’ll measure success…','Otomatikleştirmek istediğim iş…\nDenediklerim…\nBaşarı ölçütü…')],[t('Discuss a role','İş teklifi hakkında görüşelim'),t('Role at our company','Ekibimizde açık pozisyon'),t('Team and product…\nRole and scope…\nLocation and compensation…','Ekip ve ürün…\nPozisyon ve sorumluluklar…\nÇalışma şekli ve ücret…')]].map(([label,subject,body])=>link(mail(subject,t('Hi Cahit,','Merhaba Cahit,')+'\n\n'+body),label,'route',ARROW)).join('')}
+    <div class="socials">${socials}</div></div>
+  </div></section>`;
 }
 
-out('index.html', page('en'));
-out('tr/index.html', page('tr'));
-out('odyssnet/index.html', odyssPage('en'));
-out('tr/odyssnet/index.html', odyssPage('tr'));
-for (const lang of ['en','tr']) out(paths[lang].slice(1)+'index.html',gamePage(lang));
-out('404.html', notFound());
-out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+function homePage(L) {
+  const {t,htmlLang:lang}=L;
+  const hero=`<section class="wrap hero">
+    <div class="intro">
+      <div class="status">${t('Available for work','Yeni işlere açığım')}</div>
+      <h1>Cahit<br>Karahan<em>.</em></h1>
+      <h2>${L.role}</h2>
+      <p>${t('I’ve been writing code since I was 12. I build AI agents, launch web products and help teams finish projects that got stuck.','12 yaşımdan beri kod yazıyorum. Yapay zekâ ajanları ve web uygulamaları geliştiriyor, yarım kalan projeleri yayına alıyorum.')}</p>
+      <div class="hero-actions">${link('#work',t('View projects','Projeleri incele'),'btn hot',down)}<div class="socials">${socials}</div></div>
+    </div>
+    <figure class="island">
+      <img src="/assets/img/island.webp" srcset="/assets/img/island-sm.webp 640w, /assets/img/island.webp 1254w" sizes="(max-width:760px) 92vw, (max-width:1440px) 45vw, 650px" width="1254" height="1254" fetchpriority="high" alt="${t('An Anatolian hilltop fortress growing out of circuit boards and cables','Devre kartları ve kabloların üstünde yükselen bir Anadolu kalesi')}">
+      <button class="zoom" data-zoom aria-label="${t('Enlarge illustration','Çizimi büyüt')}">${glyph('<path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/>')}</button>
+    </figure>
+    <dialog id="art"><button class="zoom" autofocus aria-label="${t('Close','Kapat')}">×</button><img loading="lazy" src="/assets/img/island.webp" width="1254" height="1254" alt="${t('Castle above the circuits','Devrelerin üzerindeki kale')}"></dialog>
+  </section>
+  <div class="wrap facts">
+  ${[['17',t('Years coding','Yıldır kod yazıyorum'),'#about'],['47',t('Public repos','Herkese açık depo'),SITE.github+'?tab=repositories'],[String(projects.length),t('Selected projects','Seçili çalışma'),routes.projects[lang]],['7',t('Live demos','Canlı demo'),routes.projects[lang]+'?filter=demo']].map(([n,label,url])=>`<a href="${url}"><strong>${n}</strong><span>${label}</span></a>`).join('')}
+  </div>`;
+  const features=`<section class="wrap section" id="work"><span id="live"></span><span id="research"></span>
+    <div class="section-head"><h2>${t('Selected work','Öne çıkan işler')}<em>.</em></h2>${link(routes.projects[lang],t('All projects','Tüm projeler')+` (${projects.length})`)}</div>
+    <div class="features">${[1,0,2,3].map(i=>{
+      const p=projects[i],href=p.page?routes[p.page][lang]:p.demo;
+      const img=['llm-edge-bench.webp','sancak/river.jpg','','dollarbars.webp'][i];
+      const tag=['AI · LLM Evals','WebGL · JavaScript','PyTorch · CUDA','Data · JavaScript'][i];
+      return `<article id="${i===1?'sancak':i===2?'odyssnet':'case-'+i}">
+        <a class="visual" href="${href}" aria-label="${p.name}">${img?`<img width="1200" height="675" src="/assets/img/${img}" alt="" loading="lazy">`:`<canvas id="core" aria-hidden="true"></canvas>`}</a>
+        <div class="tag">${tag}</div><h3>${link(href,p.name,'project-title',ARROW)}</h3><p>${p.d[lang]}</p>
+        <div class="links">${p.page?link(href,t('Read the story','Detayları oku')):''}${p.demo?link(p.demo,i===1?t('Play','Oyna'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${link(p.url,'GitHub','textlink',ARROW)}</div>
+      </article>`;
+    }).join('')}</div>
+    <script defer src="/assets/core.js?v=${ver('assets/core.js')}"></script>
+    <div class="more-projects">${link(routes.projects[lang],t('Explore all projects','Tüm projeleri keşfet'),'btn')}</div>
+  </section>`;
+  const services=`<section id="services" class="section tint"><div class="wrap split">
+    <h2>${t('How I can help','Birlikte çalışalım')}<em>.</em></h2>
+    <div>${[[t('Get a stalled project live','Yarım kalan projeyi yayına alalım'),t('Send me the last thing that worked. I’ll trace the failure, agree a release scope with you and leave your team with tests and a repeatable deployment.','Son çalışan sürümden başlayalım. Sorunun kaynağını bulup ilk sürümün kapsamını birlikte belirleyelim. Ekibine testleri ve tekrar kullanılabilir bir dağıtım sürecini teslim edeyim.'),routes.rescue[lang]],
+    [t('Make AI agents reliable','Güvenilir yapay zekâ ajanları kuralım'),t('I design prompts, tools, memory and fallback rules. Together we build tests from the mistakes your agents actually make.','Promptları, araçları, hafızayı ve yedek model kurallarını tasarlıyorum. Ajanlarının gerçek hatalarından test senaryoları çıkarıyoruz.'),routes.agents[lang]],
+    [t('Bring in a senior engineer','Ekibine kıdemli bir mühendis kat'),t('I can own a feature from the first database migration to the customer’s screen and help your team decide what to ship first.','Veritabanı değişikliğinden kullanıcının gördüğü ekrana kadar bir özelliğin sorumluluğunu üstlenebilirim. Öncelikleri ekibinle birlikte belirleriz.'),routes.cv[lang]]].map(([title,text,href])=>`<a class="offer" href="${href}"><h3>${title} ${arrow}</h3><p>${text}</p></a>`).join('')}</div>
+  </div></section>`;
+  const about=`<section class="wrap split section" id="about">
+    <div><h2>${t('About me','Hakkımda')}<em>.</em></h2>
+      <div class="place">${glyph('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>')} Ankara, Türkiye <time></time></div>
+    </div><div class="story">
+      <p>${t('I was 12 when I made a game in Scratch. I called it “8 scrolling full”. I still remember how good it felt to make a world move.','12 yaşımda Scratch’te bir oyun yaptım. Adını “8 scrolling full” koydum. O dünyanın ilk kez hareket ettiği anı hâlâ hatırlıyorum.')}</p>
+      <p>${t('That curiosity took me from modelling every object in my first Android game to building an entire medieval landscape in a browser. In between, I built websites, commerce tools and business software.','O merakla önce Android oyunumdaki nesneleri tek tek modelledim. Yıllar sonra tarayıcıda koca bir Orta Çağ dünyası kurdum. Bu arada web siteleri, e-ticaret araçları ve şirket içi yazılımlar geliştirdim.')}</p>
+      <p>${t('Today I split my time between full-stack engineering at Evlog Mimarlık and independent AI research. The question that keeps me up lately is how much a tiny neural network can learn if you give it more time.','Bugün Evlog Mimarlık’ta full-stack yazılım geliştiriyor, bir yandan da bağımsız yapay zekâ araştırmaları yapıyorum. Son zamanlarda küçük bir sinir ağına daha çok zaman verdiğimizde ne kadar öğrenebildiğini araştırıyorum.')}</p>
+      <div class="ctas">${link(routes.cv[lang],t('Read my résumé','Özgeçmişimi incele'),'btn pri') }${link(pdf(lang),t('Download PDF','PDF indir'),'textlink',down)}</div>
+    </div></section>`;
+  return layout(L,'home',`Cahit Karahan | ${L.role}`,t('Senior full-stack engineer in Türkiye with 17 years of coding experience. I rescue stalled software, build AI agents and take web products to production.','17 yıldır kod yazan kıdemli yazılım mühendisi Cahit Karahan. Yarım kalan projeleri yayına alıyor, yapay zekâ ajanları ve web uygulamaları geliştiriyorum.'),hero+features+services+about+contact(L));
+}
+
+function archive(L){
+  const {t,htmlLang:lang}=L;
+  const filters = {all:['All','Tümü'],...categories,demo:['Live demos','Canlı demolar']};
+  const list=projects.map((p,i)=>{
+    const href=p.page?routes[p.page][lang]:p.url;
+    return `<article class="record" data-group="${p.group}${p.demo?' demo':''}">
+      <div class="tag">${t(...categories[p.group])}</div>
+      <div><h2><a href="${href}">${p.name}</a></h2><p>${p.d[lang]}</p></div>
+      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.demo,t('Live demo','Canlı demo'),'textlink',ARROW):''}${link(p.url,p.url===horror?'AppBrain':'GitHub','textlink',ARROW)}</div>
+    </article>`;
+  }).join('');
+  const body=`<section class="wrap section">
+    <div class="kicker">${t('Project archive','Proje arşivi')}</div>
+    <h1>${L.s2}<em>.</em></h1>
+    <div class="filter" hidden>
+      <input type="search" aria-label="${t('Search projects','Proje ara')}" placeholder="${t('Search projects…','Proje ara…')}">
+      <div>${Object.entries(filters).map(([k,v])=>`<button data-filter="${k}" aria-pressed="${k==='all'}">${t(...v)}</button>`).join('')}</div>
+      <output aria-live="polite"></output>
+    </div>
+    <p id="empty" hidden>${t('No matches. Try another category or search term.','Sonuç bulunamadı. Kategoriyi veya arama terimini değiştir.')}</p>${list}
+  </section>`;
+  return layout(L,'projects',t('Software, AI projects and open source contributions','Yazılım, yapay zekâ projeleri ve açık kaynak katkıları')+' | Cahit Karahan',t('Browse my AI experiments, browser games, open source contributions and live software demos.','Yapay zekâ deneylerimi, tarayıcı oyunlarımı, açık kaynak katkılarımı ve canlı demoları incele.'),body,{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',name:p.name,position:i+1,url:p.page?SITE.origin+routes[p.page][lang]:p.url}))});
+}
+
+function service(L,key){
+  const {t,htmlLang:lang}=L, c=offerCopy(t,key),ai=key==='agents';
+  const cta=link(mail(c.title,t('Hi Cahit,','Merhaba Cahit,')+'\n\n'+c.body),c.cta,'btn hot',ARROW);
+  const body=`<div class="wrap section">
+    <a class="kicker" href="${L.path}#services">${L.nav.services}</a>
+    <h1>${c.heading}</h1><p class="lead">${c.intro}</p>${cta}
+    <div class="section split">
+      <h2>${t('How I work','Nasıl çalışıyorum')}<em>.</em></h2>
+      <div>${c.steps.map(([name,text,repo])=>`<article class="offer"><h3>${repo?link(SITE.github+'/'+repo,name,'',ARROW):name}</h3><p>${text}</p></article>`).join('')}</div>
+    </div>
+    <div class="example split">
+      <img src="/assets/img/${ai?'llm-edge-bench.webp':'sancak/forest.jpg'}" width="1200" height="675" alt="${c.example}" loading="lazy">
+      <div><h2>${c.example}</h2><p>${c.text}</p>
+        <div class="links">${ai?link(LIVE[2].url,t('Open editor','Editörü aç'),'textlink',ARROW):link(gameRepo+'/blob/main/tests/trade-save.test.mjs',t('Read the tests','Testleri incele'),'textlink',ARROW)}
+        ${link(ai?LIVE[2].src:paths[lang],ai?'GitHub':'Sancak')}</div></div>
+    </div>
+${ai?example(t):""}
+  </div>${contact(L)}`;
+  return layout(L,key,c.title+' | Cahit Karahan',c.description,body,{'@type':'Service',name:c.title,description:c.description,provider:{'@id':person['@id']},availableChannel:{'@type':'ServiceChannel',serviceUrl:SITE.origin+routes[key][lang]}});
+}
+const pdf=lang=>`/assets/cahit-karahan-${lang}.pdf`;
+function resume(L){
+  const {t,htmlLang:lang,path}=L;
+  const description=t('Senior full-stack engineer and independent AI researcher in Ankara. 17 years writing code, from browser games to agent infrastructure.','Ankara’da kıdemli yazılım mühendisi ve bağımsız yapay zekâ araştırmacısı. Tarayıcı oyunlarından ajan altyapılarına uzanan 17 yıllık kodlama deneyimi.');
+  const body=`<section class="wrap section resume"><div class="section-head"><h1>Cahit Karahan<em>.</em></h1>
+    <a class="btn hot" download href="${pdf(lang)}">${t('Download PDF','PDF indir')} ${down}</a></div>
+    <h2>${L.role}</h2>
+    <div class="details"><span>Ankara, Türkiye</span><a href="mailto:${SITE.email}">${SITE.email}</a><a href="${SITE.github}">github.com/theomgdev</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.origin+path}">theomgdev.github.io${path}</a></div>
+    <p>${t('17 years writing code. I take over stalled projects, design tools for developers and build web products from database to deployment. I work in English and Turkish.','17 yıldır kod yazıyorum. Yarım kalmış projeleri devralıyor, geliştiriciler için araçlar tasarlıyor ve web ürünlerinin veritabanından yayına kadar sorumluluğunu üstleniyorum. Türkçe ve İngilizce çalışıyorum.')}</p>
+    <h2>${t('Experience & contributions','Deneyim ve katkılar')}</h2>
+    ${timeline(t).map(([year,name,text,url,extra])=>`<article><span>${year}</span><div><h3>${url?link(url,name,'',ARROW):name}${extra?link(extra,'PR #33','',ARROW):''}</h3><p>${text}</p></div></article>`).join('')}
+    <h2>${t('Selected projects','Seçili projeler')}</h2>
+    ${projects.slice(0,3).map(p=>`<article><a href="${routes[p.page][lang]}">${p.name}</a><p>${p.d[lang]}</p></article>`).join('')}
+    <h2>${t('Technical skills','Teknik beceriler')}</h2>
+    ${STACK.map(({k,v})=>`<article><span>${k[lang]}</span><p>${v}</p></article>`).join('')}
+    <h2>${t('Education','Eğitim')}</h2><p>${t('Computer Engineering studies, Necmettin Erbakan University','Bilgisayar Mühendisliği eğitimi, Necmettin Erbakan Üniversitesi')}</p>
+  </section>`;
+  return layout(L,'cv','Cahit Karahan | '+L.nav.cv+' · '+L.role,description,body);
+}
+
+const pairs=[homes,...Object.values(routes)];
+for(const [lang,L] of Object.entries(T)){
+  const renderers={home:homePage,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
+  for(const [key,render] of Object.entries(renderers)){
+    const path=(key==='home'?homes:routes[key])[lang];
+    out(path.slice(1)+'index.html',render(L,key));
+  }
+}
+out('404.html',`${head(T.en,{path:'/404.html',title:'404 | Cahit Karahan',description:'Page not found',noindex:true,ogType:'website'})}</head>
+<body><main class="wrap section"><a class="logo" href="/">${logo}</a><h1>404<em>.</em></h1><p>Page not found. <span lang="tr">Sayfa bulunamadı.</span></p>
+<div class="ctas">${link('/','Home','btn pri')}${link('/tr/','Ana sayfa','btn')}</div></main></body></html>`);
+out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[['/', '/', '/tr/'], ['/tr/', '/', '/tr/'], ['/odyssnet/', '/odyssnet/', '/tr/odyssnet/'], ['/tr/odyssnet/', '/odyssnet/', '/tr/odyssnet/'], ...Object.values(paths).map(p=>[p,paths.en,paths.tr])].map(([p, en, tr]) => `  <url>
-    <loc>${SITE.origin}${p}</loc>
-    <lastmod>${TODAY}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.origin}${en}"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="${SITE.origin}${tr}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.origin}${en}"/>
-  </url>`).join('\n')}
-</urlset>
-`);
-out('robots.txt', `User-agent: *
+${pairs.flatMap(pair=>Object.values(pair).map(path=>`  <url>
+    <loc>${SITE.origin}${path}</loc>
+${Object.entries({...pair,'x-default':pair.en}).map(([lang,p])=>`    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE.origin}${p}"/>`).join('\n')}
+  </url>`)).join('\n')}
+</urlset>`);
+out('robots.txt',`User-agent: *
 Allow: /
 Disallow: /hermes/
 
 Sitemap: ${SITE.origin}/sitemap.xml
 `);
-out('site.webmanifest', JSON.stringify({ name: SITE.name, short_name: 'Cahit', start_url: '/', display: 'browser', background_color: '#eef0ec', theme_color: '#0d2a4e', icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2) + '\n');
-out('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="5" fill="#0d2a4e"/><g transform="translate(16 16) scale(.86) translate(-16 -16)">${markBody('#eef0ec')}</g></svg>\n`);
-console.log('built', V);
+out('site.webmanifest', JSON.stringify({name:SITE.name,short_name:'Cahit',start_url:'/',display:'browser',background_color:'#f8f7f2',theme_color:'#f8f7f2',icons:[{src:'/favicon.svg',sizes:'any',type:'image/svg+xml'},{src:'/icon-512.png',sizes:'512x512',type:'image/png'}]},null,2));
+out('favicon.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-5 -21 84 84"><rect x="-5" y="-21" width="84" height="84" rx="16" fill="#f8f7f2"/><g color="#141414">${mark}</g></svg>`);
+console.log('Built',pairs.length*2,'pages and 404.',V);

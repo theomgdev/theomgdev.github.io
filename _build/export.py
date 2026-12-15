@@ -1,0 +1,41 @@
+"""Print the web CV and render social previews using local assets and Chrome.
+Run after node _build/build.mjs. Requires Python with playwright and Chrome.
+"""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from urllib.parse import urlparse
+import mimetypes
+
+ROOT = Path(__file__).resolve().parent.parent
+ORIGIN = 'https://theomgdev.github.io'
+
+def local(route):
+    path = (ROOT / urlparse(route.request.url).path.lstrip('/')).resolve()
+    if not path.is_relative_to(ROOT):
+        return route.abort()
+    if path.is_dir():
+        path /= 'index.html'
+    route.fulfill(path=path, content_type=mimetypes.guess_type(path)[0] or 'application/octet-stream')
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel='chrome')
+    page = browser.new_page(viewport={'width': 1200,'height': 630}, reduced_motion='reduce')
+    page.route(ORIGIN+'/**',local)
+    for lang, cv, home in [('en','/cv/','/'),('tr','/tr/ozgecmis/','/tr/')]:
+        page.emulate_media(media='print')
+        page.goto(ORIGIN+cv)
+        page.evaluate('document.fonts.ready')
+        page.pdf(path=ROOT/f'assets/cahit-karahan-{lang}.pdf',print_background=True,
+                 prefer_css_page_size=True, tagged=True)
+        page.emulate_media(media='screen')
+        page.goto(ORIGIN+home)
+        page.add_style_tag(content="""
+          .mast,.hero-actions,.zoom,.status,.intro p,body:before{display:none}
+          .hero{width:1100px;padding:0;height:630px}
+          .hero h1{font-size:118px}
+          .hero h2{font-size:28px;max-width:24ch;text-wrap:balance}
+          .intro:after{display:block;content:"theomgdev.github.io";font:500 20px var(--mono);margin-top:40px}
+        """)
+        page.evaluate('document.fonts.ready')
+        page.screenshot(path=ROOT/f'assets/og-{lang}.png')
+    browser.close()
