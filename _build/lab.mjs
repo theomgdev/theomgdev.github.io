@@ -1,13 +1,49 @@
 import {readFileSync} from 'node:fs';
 
 function work(fragment,name,group,year,stack,en,tr) {
-  return {fragment,name,group,year,stack,d:{en,tr},page:'lab',wip:true,localized:fragment==='jev-order'?'Jev · Seçenek sırası':name};
+  return {fragment,name,group,year,stack,d:{en,tr},page:'lab',wip:true,localized:({'jev-order':'Jev · Seçenek sırası',catalogue:'Mobil fiyat kataloğu',marine:'Denizcilik hizmetleri yönetim paneli'})[fragment] || name};
 }
 
 export const prototypes = [
   work('retiarius','Retiarius','lab','2026','PyTorch · MNIST',
     'I tested whether a network of 16 small modules could keep reading handwritten digits when parts failed. The answer depended on what failed.',
     '16 küçük modülden oluşan bir ağın, bazı parçaları devre dışı kaldığında el yazısı rakamları okuyup okuyamadığını ölçtüm. Sonuç, hangi parçanın bozulduğuna göre değişti.'),
+  work('neural-dreams','Neural Dreams','play','2026','WebGL2 · GLSL · CPPN',
+    'I put a neural network inside a fragment shader. Up to 262,144 particles trace its contours. Dragging bends the flow, and a click gives the network a new set of weights. These are four frames I saved from the simulation.',
+    'Piksel rengini hesaplayan küçük bir sinir ağını doğrudan ekran kartında çalıştırdım. Ağın ürettiği alanın çizgilerini 262.144’e kadar parçacık izliyor. Sürükleyince akış bükülüyor, tıklayınca ağırlıklar değişiyor. Aşağıda simülasyondan kaydettiğim dört kare var.'),
+  work('causalforge','CausalForge','ai','2026','Next.js · TypeScript',
+    'How do you keep an AI narrator from giving back an item the player used three turns ago? I separated story generation from the game state that tracks inventory, character stats and relationships.',
+    'Oyuncunun üç tur önce tükettiği bir eşyayı yapay zekâ anlatıcısı nasıl hatırlar? Envanteri, karakter özelliklerini ve ilişkileri tutan oyun durumunu metin üretiminden ayırdım.'),
+  work('catalogue','Mobile price catalogue','apps','2026','React · Capacitor · Android · XLSX',
+    'I built an Android tool for working with price lists in spreadsheets. It identifies product columns, imports stock updates and calculates unit costs after discounts and bonus quantities.',
+    'Excel fiyat listeleriyle çalışan bir Android aracı geliştirdim. Ürün sütunlarını buluyor, stok güncellemelerini içeri alıyor ve iskonto ile bedelsiz ürünleri hesaba katarak birim maliyeti çıkarıyor.'),
+  work('marine','Marine services CMS','apps','2026','PHP · JavaScript',
+    'I built a site and admin panel for a marine services business. Staff can update equipment, project references and galleries, and review incoming enquiries in the same panel.',
+    'Denizcilik hizmetleri için web sitesi ve yönetim paneli hazırladım. Ekip aynı panelden ekipman listesini, referansları ve galerileri güncelleyip gelen talepleri inceleyebiliyor.'),
+  work('evograd','EvoGrad','lab','2026','CUDA C++ · cuRAND',
+    'I wrote CUDA kernels to perturb model weights in parallel and estimate a gradient from the resulting losses. A two-layer XOR example exercises the training loop without automatic differentiation.',
+    'Model ağırlıklarını paralel olarak değiştirip kayıp değerlerinden gradyan tahmin eden CUDA çekirdekleri yazdım. Eğitim döngüsünü otomatik türev kullanmadan iki katmanlı bir XOR örneğine uyguladım.'),
+  work('particle-sim','ParticleSim','play','2026','Python · PyTorch',
+    'I gave particle groups different rules for attraction and repulsion. I split pairwise calculations into blocks to limit peak memory on the GPU.',
+    'Farklı parçacık gruplarına farklı çekim ve itme kuralları verdim. Ekran kartının anlık bellek ihtiyacını düşürmek için parçacık çiftleri arasındaki hesapları bloklara böldüm.'),
+  work('ubits','Ubits','play','2026','PyTorch · Artificial life',
+    'I adapted OdyssNet into a nine-neuron controller for each creature in a simulated ecosystem. I use it to explore how foraging and individual learning interact across generations.',
+    'Sanal bir ekosistemde her canlı için OdyssNet’ten dokuz nöronlu bir denetleyici türettim. Besin arama davranışıyla bireysel öğrenmenin nesiller boyunca nasıl etkileştiğini inceliyorum.'),
+  work('ingeny','Ingeny','lab','2026','Python · PyTorch',
+    'Can an optimiser decide when a model needs more capacity? I paired a simple gradient step with a mechanism for growing the network, then wrote tests for the optimiser and its changing structure.',
+    'Bir optimizasyon algoritması modelin ne zaman daha fazla kapasiteye ihtiyaç duyduğunu belirleyebilir mi? Basit bir gradyan adımına ağı genişleten bir mekanizma ekledim. İkisi için de test yazdım.'),
+  work('hebbnet','HebbNet','lab','2026','PyTorch · RMSNorm',
+    'I experimented with short-lived connection strengths that change as inputs arrive. Separate decay parameters let me test how long the effect of an earlier signal lasts.',
+    'Girdi geldikçe değişen geçici bağlantı ağırlıklarıyla deney yaptım. Ayrı sönüm parametreleriyle önceki bir sinyalin etkisinin ne kadar sürdüğünü sınadım.'),
+  work('easyoptim','EasyOptim','lab',null,'Python · Optimisation',
+    'I built a prototype that infers update sizes from the history of gradients. It tracks how consistently gradients point in the same direction and how their magnitude changes.',
+    'Güncelleme büyüklüğünü gradyanların geçmişinden çıkaran bir prototip geliştirdim. Gradyanların yönlerini ne kadar koruduğunu ve büyüklüklerinin nasıl değiştiğini izliyor.'),
+  work('realnet-core','RealNet 2.0','lab','2025','Python · PyTorch',
+    'I explored depth in time by repeatedly updating a network with no hidden layers. I wrote a trainer and used XOR and handwritten digit recognition as test cases.',
+    'Gizli katmanı olmayan bir ağı art arda güncelleyerek zaman içinde derinlik fikrini araştırdım. Bir eğitim aracı yazıp XOR ve el yazısı rakam tanıma örnekleri üzerinde çalıştım.'),
+  work('quantum-text','Quantum Text Collapse','ai','2025','JavaScript · Alpine.js',
+    'A browser text generator that learns which words follow one another. I made the n-gram size adjustable and added a way to continue training an existing model with new text.',
+    'Hangi sözcüklerin birbirini izlediğini öğrenen bir tarayıcı uygulaması yazdım. N-gram boyutunu ayarlanabilir yaptım ve mevcut modeli yeni metinlerle eğitmeye devam etme özelliği ekledim.'),
   work('jev-ish','Jev-ISH','ai','2026','TypeScript · Next.js · Vitest',
     'I split long inputs across requests and limited concurrency per provider. In a 30-case historical forecast test I excluded live news to avoid leaking future information. The model still lost to a simple baseline.',
     'Uzun girdileri birden fazla isteğe bölüp her sağlayıcının eşzamanlı istek sayısını ayrı sınırladım. 30 tahminlik geriye dönük testte geleceğin bilgisini sızdırmamak için güncel haberleri çıkardım. Model basit bir referansın gerisinde kaldı.'),
@@ -79,17 +115,26 @@ function experiment(t) {
   </section>`;
 }
 
+function dreams(t,arrow) {
+  const views=['a','b','c','d'].map((key,i)=>({url:'/assets/img/dreams/'+key+'.webp',label:t('Frame ','Kare ')+(i+1)}));
+  return `<figure class="dreams" data-gallery>
+    <img loading="lazy" src="${views[0].url}" width="1264" height="625" alt="Neural Dreams · ${views[0].label}">
+    <figcaption><div class="angles" role="group" aria-label="Neural Dreams">${views.map(({url,label},i)=>`<a href="${url}" data-alt="Neural Dreams · ${label}" ${i===0?'aria-current="true"':''}>${label}</a>`).join('')}</div>
+    <a class="full-view" href="${views[0].url}" aria-label="${t('Open image','Görseli aç')}">${arrow}</a></figcaption>
+  </figure>`;
+}
+
 export function notebook({t,htmlLang:lang},{mail,archive,link,arrow}) {
   const title=t('Prototypes & experiments','Prototipler ve deneyler');
-  const description=t('A selection of my private prototypes and unfinished experiments. Ask for a walkthrough of the parts that interest you.',
-    'Özel prototiplerimden ve henüz tamamlanmamış deneylerimden bir seçki. Merak ettiğin bir çalışmanın hangi aşamaya geldiğini birlikte inceleyebiliriz.');
+  const description=t('Explore private builds and unfinished experiments. The years mark when I worked on each idea. Ask for a walkthrough of any project.',
+    'Özel prototiplerimden ve tamamlanmamış deneylerimden bir seçki. Tarihler, her fikir üzerinde çalıştığım dönemi gösteriyor. Merak ettiğin projeyi birlikte inceleyebiliriz.');
   const name=p=>t(p.name,p.localized);
   const body=`<div class="wrap section notes"><a class="kicker" href="${archive}">${t('Project archive','Proje arşivi')} / WIP</a>
     <h1>${title}<em>.</em></h1><p class="lead">${description}</p>
     <nav class="note-index" aria-label="${t('Prototypes','Prototipler')}">${prototypes.map(p=>`<a href="#${p.fragment}">${name(p)}</a>`).join('')}</nav>
-    ${prototypes.map((p,i)=>`<article id="${p.fragment}"><div class="note-line"><div>
+    ${prototypes.map(p=>`<article id="${p.fragment}"><div class="note-line"><div>
       <span class="kicker">WIP${p.year?' · '+p.year:''}</span><h2>${name(p)}</h2><small>${p.stack}</small></div>
       <div><p>${p.d[lang]}</p><div class="links">${link(mail(t('Walkthrough request','Prototip inceleme talebi')+' · '+name(p),t('Hi Cahit, I’d like to see how you built ','Merhaba Cahit, ')+name(p)+t('. I’m especially interested in…',' çalışmanı görmek istiyorum. Özellikle merak ettiğim konu…')),t('Request a walkthrough','Sunum iste'),'textlink',arrow)}</div></div></div>
-      ${i===0?experiment(t):''}</article>`).join('')}</div>`;
+      ${p.fragment==='retiarius'?experiment(t):p.fragment==='neural-dreams'?dreams(t,arrow):''}</article>`).join('')}</div>`;
   return {title,description,body};
 }

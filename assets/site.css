@@ -496,3 +496,7 @@ html:not(.no-js) [data-results]>strong{display:none}
   .lab-switch button{padding-inline:14px}
   .ledger a{font-size:.94rem}
 }
+
+.dreams{max-width:1000px;margin:36px auto 0}
+.dreams img{border-radius:10px;background:#111}
+@media(max-width:480px){.dreams .angles{column-gap:9px}.dreams .angles a{font-size:.77rem}}

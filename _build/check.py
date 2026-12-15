@@ -50,7 +50,7 @@ with sync_playwright() as pw:
         print(path, 'checked')
     for url in sorted(links):
         u = urlparse(url)
-        if u.path.startswith('/assets/img/studio/') or u.path=='/assets/retiarius.csv':
+        if u.path.startswith(('/assets/img/studio/','/assets/img/dreams/')) or u.path=='/assets/retiarius.csv':
             assert (root/u.path.lstrip('/')).is_file(),url
         elif u.path.endswith('.pdf'):
             response=page.request.get(urljoin(base,u.path))
@@ -73,12 +73,12 @@ with sync_playwright() as pw:
         visit(archive+'?filter=demo')
         assert page.locator('.record:visible').count()==7
         page.click('[data-filter="all"]')
-        assert page.locator('.record:visible').count()==60
+        assert page.locator('.record:visible').count()==72
         page.click('[data-filter="wip"]')
-        assert page.locator('.record:visible').count()==12
+        assert page.locator('.record:visible').count()==24
         page.locator('.record:visible h2 a').first.click()
         assert page.url.endswith('#retiarius')
-        assert page.locator('.notes article a[href^="mailto:"]').count()==12
+        assert page.locator('.notes article a[href^="mailto:"]').count()==24
         assert page.locator('.lang a').get_attribute('href').endswith('#retiarius')
         assert '92.79' in page.locator('[data-results]:visible').inner_text().replace(',','.')
         for level in ['25','75','50']:
@@ -91,6 +91,10 @@ with sync_playwright() as pw:
         page.click('.retention summary')
         csv=page.request.get(urljoin(base,'/assets/retiarius.csv'))
         assert csv.ok and len(csv.text().splitlines())==151
+        for view in page.locator('.dreams [data-alt]').all():
+            view.click()
+            page.locator('.dreams img').evaluate('img=>img.decode()')
+            assert page.locator('.dreams img').get_attribute('alt')==view.get_attribute('data-alt')
         visit(archive)
         page.click('[data-filter="earlier"]')
         assert page.locator('.record:visible').count()==16
