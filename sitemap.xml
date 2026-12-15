@@ -13,6 +13,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/"/>
   </url>
   <url>
+    <loc>https://theomgdev.github.io/story/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/story/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/hikayem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/story/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/hikayem/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/story/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/hikayem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/story/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/projects/kentin-hikayeleri/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/kentin-hikayeleri/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/kentin-hikayeleri/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/kentin-hikayeleri/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/projeler/kentin-hikayeleri/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/kentin-hikayeleri/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/kentin-hikayeleri/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/kentin-hikayeleri/"/>
+  </url>
+  <url>
     <loc>https://theomgdev.github.io/projects/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/"/>

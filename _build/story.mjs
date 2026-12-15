@@ -1,17 +1,25 @@
-import { horror, life, extended } from './projects.mjs';
-import { SITE } from './content.mjs';
+import { routes } from './projects.mjs';
 
-export function timeline(t) {
+export function timeline({t,htmlLang:lang}) {
+  const history = routes.journey[lang];
   return [
-    [t('Current','Günümüz'),'Evlog Mimarlık',t('Senior full-stack engineer. My commercial work spans B2B software, WordPress, WooCommerce integrations and ad operations.','Kıdemli full-stack yazılım mühendisi. Ticari deneyimim B2B yazılım, WordPress, WooCommerce entegrasyonları ve reklam operasyonlarını kapsıyor.')],
-    ['2025–26',t('Independent AI research','Bağımsız yapay zekâ araştırmaları'),t('Built OdyssNet and Aleph to study recurrent neural architectures. Designed LLM Edge Bench for multi-turn evaluations, Keel for agent instructions and routing policies for my Hermes and OmniRoute setup.','Tekrarlayan sinir ağlarını araştırmak için OdyssNet ve Aleph’i geliştirdim. Çok turlu testler için LLM Edge Bench’i, ajan yönergeleri için Keel’i, kendi Hermes ve OmniRoute ortamım için model yönlendirme kurallarını tasarladım.')],
-    ['2024–25','Risy DAO',t('Worked on the initial Polygon deployment, smart contracts and tests.','Polygon üzerindeki ilk dağıtımda, akıllı sözleşmelerde ve testlerde çalıştım.'),SITE.github+'/Risy-DAO'],
-    ['2021–22','LifeEngine & LifeEngine Extended',t('Contributed procedural terrain and new world event controls to two artificial life simulators.','İki yapay yaşam simülasyonuna prosedürel arazi üretimi ve dünya olayları için yeni kontroller ekledim.'),life,extended],
-    ['2017','Halloween: Horror Well 3D',t('Built and published a Unity game for Android. I created the 3D assets, localised the game and integrated in-app purchases. AppBrain estimates 4,000 downloads before delisting.','Unity ile Android oyunu geliştirip yayımladım. 3B varlıkları ürettim, dil desteğini ve uygulama içi satın almayı ekledim. AppBrain’e göre mağazadan kalkana kadar yaklaşık 4.000 kez indirildi.'),horror],
-    [t('Early work','İlk işler'),t('Ütopya Media & freelance','Ütopya Medya ve serbest işler'),t('A year of part-time agency work building websites with PHP, MySQL and JavaScript, alongside graphic design and 3D modelling.','Bir yıl yarı zamanlı ajans çalışması. PHP, MySQL ve JavaScript ile web siteleri geliştirdim, grafik tasarım ve 3B modelleme yaptım.')],
-    ['2015',t('Accessible education','Erişilebilir eğitim'),t('Helped develop an accessible platform for Konevi School for Hearing-Impaired Children in Konya.','Konya’daki Konevi İşitme Engelliler Okulu için engelsiz platformun geliştirilmesine katkı verdim.')]
+    [t('Team lead','Ekip liderliği'),'Kentin Hikayeleri · 2019',
+      t('Led the intern team building a mobile city guide. I wrote 20 user scenarios and separated data access from the map interface. We shipped an Android build with offline story access.','Kent rehberini geliştiren stajyer ekibine liderlik ettim. 20 kullanım senaryosu yazdım. Veri erişimini harita arayüzünden ayırdım. Kayıtlı hikâyeleri çevrimdışı açabilen bir Android sürümü teslim ettik.'),routes.city[lang]],
+    [t('Client work','Müşteri işleri'),t('Corporate websites & automation','Kurumsal siteler ve otomasyon'),
+      t('Built responsive sites and custom PHP/MySQL admin panels for Birleşim TMGD and HD İnşaat Grup. My freelance work also covers e-commerce, WordPress, WooCommerce and Google Ads automation.','Birleşim TMGD ve HD İnşaat Grup için mobil uyumlu siteler ve PHP/MySQL yönetim panelleri geliştirdim. E-ticaret, WordPress, WooCommerce ve Google Ads otomasyonu üzerine çalıştım.'),history+'#freelance'],
+    [t('Android games','Android oyunları'),'Horror Well · 2017',
+      t('Created the 3D assets, wrote the Unity game and published it in multiple languages on Google Play. AppBrain estimates 4,000 installs.','3B modelleri ürettim, oyunu Unity ile yazdım ve Google Play’de çok dilli yayımladım. AppBrain’in tahmini yaklaşık 4.000 indirme.'),history+'#well'],
+    [t('Data design','Veri tasarımı'),'Altıgen · Kelime Patlatmaca',
+      t('Kept 109,000 Turkish words on the device in SQLite for instant lookup. Used Firebase for shared leaderboards.','109 bin kelimelik Türkçe sözlüğü hızlı arama için cihazda SQLite ile tuttum. Çevrimiçi skor tablolarını Firebase ile kurdum.'),history+'#altigen'],
+    [t('Applied AI','Yapay zekâ'),'Kaybolmuşlar & Gofth · 2020–22',
+      t('Co-created an online magazine with automated editorial selection. Extended that work to multilingual recommendations and author statistics.','İçerik seçimini otomatikleştirdiğimiz internet dergisinin kurucularından biriydim. Devamında çok dilli öneriler ve yazar istatistikleri geliştirdim.'),history+'#publishing'],
+    [t('Open source','Açık kaynak'),'LifeEngine · 2021',
+      t('Contributed procedural walls generated with Perlin noise. The project maintainer merged my implementation.','Perlin gürültüsüyle doğal görünümlü duvarlar üreten algoritmayı yazdım. Katkım ana projeye alındı.'),history+'#life'],
+    [t('Maintenance','Bakım'),'The Key · 2023',
+      t('Fixed an Android storage permission crash in my Java goal planner.','Java ile yazdığım hedef planlama uygulamasında Android depolama izninden kaynaklanan çökme hatasını giderdim.'),history+'#mobile'],
   ];
 }
+
 
 export function offerCopy(t,key) {
   return key==='rescue'?{

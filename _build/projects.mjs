@@ -1,7 +1,10 @@
 import { SITE, LIVE, RESEARCH, PAPERS, TOOLS } from './content.mjs';
 import { gameURL } from './sancak.mjs';
+import { earlierWork } from './early.mjs';
 
 export const routes = {
+  journey: { en: '/story/', tr: '/tr/hikayem/' },
+  city: { en: '/projects/kentin-hikayeleri/', tr: '/tr/projeler/kentin-hikayeleri/' },
   projects: { en: '/projects/', tr: '/tr/projeler/' },
   rescue: { en: '/project-rescue/', tr: '/tr/proje-kurtarma/' },
   agents: { en: '/ai-engineering/', tr: '/tr/yapay-zeka/' },
@@ -46,11 +49,12 @@ export const projects = [
     'A Python desktop automation library. Identify a control by describing it, then let a vision model find it on screen.',
     'Python ile masaüstü otomasyonu. Tıklanacak düğmeyi tarif ediyorsun, görsel model ekrandaki yerini buluyor.'),
   ...from([LIVE[0]],'play'),
+  ...earlierWork,
   ...from(RESEARCH.slice(0,5),'lab'),
   ...from(LIVE.slice(3),'apps'),
   ...from(PAPERS,'lab'),
   item('ai','Charlie7','Charlie7','An early text generator built around learned patterns in a sample corpus.','Örnek metinlerdeki örüntülerden yeni metin üreten ilk denemelerimden.'),
-  item('apps','The Key','The_Key','A goal planner that breaks personal goals into actionable tasks.','Kişisel hedefleri somut görevlere bölen bir planlama uygulaması.'),
+  item('apps','The Key','The_Key','A native Android goal planner written in Java. I fixed a crash related to storage permissions and updated the manifest for Android 12.','Java ile geliştirdiğim Android hedef planlayıcısı. Depolama izniyle ilgili çökme hatasını giderdim ve uygulama bildirim dosyasını Android 12 için güncelledim.'),
   item('apps','Risy DAO','Risy-DAO','Polygon smart contracts for token governance. My work included the initial deployment and tests.','Polygon üzerinde token tabanlı yönetişim sözleşmeleri. İlk dağıtımda ve testlerde çalıştım.'),
   item('apps','Engulf Indicator','Engulf-Indicator','A Pine Script indicator for spotting engulfing candles.','Yutan mum formasyonlarını işaretleyen Pine Script göstergesi.'),
   item('apps','Dynamic Non-Binary Grid Bot','DynamicNonBinaryGridBotStrategy','An experimental Solidity grid strategy for Uniswap V3.','Uniswap V3 için Solidity ile yazılmış deneysel bir ızgara stratejisi.'),
@@ -60,3 +64,8 @@ export const projects = [
   item('more','Paper Search MCP','paper-search-mcp/commit/dcb0f70','Fork patch. I fixed how the Zenodo and HAL connectors preserve author lists.','Çataldaki düzeltme. Zenodo ve HAL bağlayıcılarının yazar listelerini korumasını sağladım.'),
   ...from(TOOLS,'more')
 ];
+
+export function projectUrl(project,lang) {
+  if (!project.page) return project.url;
+  return routes[project.page][lang] + (project.fragment ? '#'+project.fragment : '');
+}

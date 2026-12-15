@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { gameURL, gameRepo, paths, gameCopy } from './sancak.mjs';
 import { ODYSS, ODYSS_CODE } from './odyssnet.mjs';
-import { projects, categories, routes, horror } from './projects.mjs';
+import { projects, categories, routes, horror, projectUrl } from './projects.mjs';
+import { chapters, atlas, desk } from './journey.mjs';
 import { offerCopy, timeline } from './story.mjs';
 import { example } from './example.mjs';
 import { SITE, RESEARCH_FEATURE, LIVE, STACK } from './content.mjs';
@@ -21,7 +22,8 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>';
 function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile', gameImage = false }) {
   const url = SITE.origin + path;
-  const og = gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${L.htmlLang}.png`;
+  const feature = ['journey','city'].find(k=>routes[k][L.htmlLang]===path);
+  const og = gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
 <head>
@@ -45,7 +47,7 @@ ${noindex ? '' : `<link rel="alternate" hreflang="en" href="${SITE.origin}${alt.
 <meta property="og:image" content="${og}">
 <meta property="og:image:width" content="${gameImage ? 1600 : 1200}">
 <meta property="og:image:height" content="${gameImage ? 900 : 630}">
-<meta property="og:image:alt" content="${esc(gameImage ? gameCopy[L.htmlLang].river : L.ogAlt)}">
+<meta property="og:image:alt" content="${esc(gameImage ? gameCopy[L.htmlLang].river : feature ? title : L.ogAlt)}">
 <meta property="og:locale" content="${L.locale}">
 <meta property="og:locale:alternate" content="${L.htmlLang === 'en' ? 'tr_TR' : 'en_US'}">
 ${ogType === 'profile' ? `<meta property="profile:first_name" content="Cahit">
@@ -236,7 +238,7 @@ function locale(lang) {
   const tr = lang === 'tr', t = (en,turkish) => tr ? turkish : en;
   return {htmlLang:lang, locale:t('en_US','tr_TR'),path:homes[lang],switchLang:t('tr','en'),t,
     role:t('Senior Full-Stack Engineer & AI Researcher','Kıdemli Yazılım Mühendisi ve Yapay Zekâ Araştırmacısı'),
-    nav:{work:t('Work','Projeler'),services:t('Services','Hizmetler'),about:t('About','Hakkımda'),cv:t('Résumé','Özgeçmiş'),contact:t('Let’s talk','İletişim')},
+    nav:{work:t('Work','Projeler'),services:t('Services','Hizmetler'),about:t('My story','Hikâyem'),cv:t('Résumé','Özgeçmiş'),contact:t('Let’s talk','İletişim')},
     s2:t('Projects','Projeler'), ogAlt:t('Cahit Karahan, software and AI engineer','Cahit Karahan, yazılım ve yapay zekâ mühendisi'),
     canvasLabel:t('Interactive recurrent network of 56 neurons','56 nöronlu etkileşimli tekrarlayan ağ')};
 }
@@ -258,7 +260,8 @@ function header(L,home,other) {
 <header class="mast wrap">
   <a href="${path}" class="logo" aria-label="Cahit Karahan">${logo}</a>
   <nav id="menu" aria-label="${t('Main','Ana menü')}">
-    ${['work','services','about'].map(id=>`<a href="${root}#${id}">${n[id]}</a>`).join('')}
+    ${['work','services'].map(id=>`<a href="${root}#${id}">${n[id]}</a>`).join('')}
+    <a href="${routes.journey[lang]}">${n.about}</a>
     <a href="${routes.cv[lang]}">${n.cv} ${ARROW}</a>
   </nav>
   <div class="actions"><div class="lang">${['en','tr'].map(k=>k===lang?`<b aria-current="true">${k}</b>`:`<a lang="${k}" hreflang="${k}" href="${other}" aria-label="${k==='en'?'English':'Türkçe'}">${k}</a>`).join('<span>/</span>')}</div>
@@ -307,7 +310,7 @@ function homePage(L) {
       <div class="status">${t('Available for work','Yeni işlere açığım')}</div>
       <h1>Cahit<br>Karahan<em>.</em></h1>
       <h2>${L.role}</h2>
-      <p>${t('I’ve been writing code since I was 12. I build AI agents, launch web products and help teams finish projects that got stuck.','12 yaşımdan beri kod yazıyorum. Yapay zekâ ajanları ve web uygulamaları geliştiriyor, yarım kalan projeleri yayına alıyorum.')}</p>
+      <p>${t('I taught myself to code at 12. As an independent engineer, I build AI agents, lead product development and get stalled projects live.','12 yaşımda kendi kendime kod yazmayı öğrendim. Bağımsız çalışıyorum. Yapay zekâ ajanları geliştiriyor, teknik ekiplere liderlik ediyor ve yarım kalan projeleri yayına alıyorum.')}</p>
       <div class="hero-actions">${link('#work',t('View projects','Projeleri incele'),'btn hot',down)}<div class="socials">${socials}</div></div>
     </div>
     <figure class="island">
@@ -317,7 +320,7 @@ function homePage(L) {
     <dialog id="art"><button class="zoom" autofocus aria-label="${t('Close','Kapat')}">×</button><img loading="lazy" src="/assets/img/island.webp" width="1254" height="1254" alt="${t('Castle above the circuits','Devrelerin üzerindeki kale')}"></dialog>
   </section>
   <div class="wrap facts">
-  ${[['17',t('Years coding','Yıldır kod yazıyorum'),'#about'],['47',t('Public repos','Herkese açık depo'),SITE.github+'?tab=repositories'],[String(projects.length),t('Selected projects','Seçili çalışma'),routes.projects[lang]],['7',t('Live demos','Canlı demo'),routes.projects[lang]+'?filter=demo']].map(([n,label,url])=>`<a href="${url}"><strong>${n}</strong><span>${label}</span></a>`).join('')}
+  ${[['17',t('Years coding','Yıldır kod yazıyorum'),'#about'],['2017',t('Android release','Android oyunu'),routes.journey[lang]+'#well'],[String(projects.length),t('Selected projects','Seçili çalışma'),routes.projects[lang]],['7',t('Live demos','Canlı demo'),routes.projects[lang]+'?filter=demo']].map(([n,label,url])=>`<a href="${url}"><strong>${n}</strong><span>${label}</span></a>`).join('')}
   </div>`;
   const features=`<section class="wrap section" id="work"><span id="live"></span><span id="research"></span>
     <div class="section-head"><h2>${t('Selected work','Öne çıkan işler')}<em>.</em></h2>${link(routes.projects[lang],t('All projects','Tüm projeler')+` (${projects.length})`)}</div>
@@ -336,31 +339,100 @@ function homePage(L) {
   </section>`;
   const services=`<section id="services" class="section tint"><div class="wrap split">
     <h2>${t('How I can help','Birlikte çalışalım')}<em>.</em></h2>
-    <div>${[[t('Get a stalled project live','Yarım kalan projeyi yayına alalım'),t('Send me the last thing that worked. I’ll trace the failure, agree a release scope with you and leave your team with tests and a repeatable deployment.','Son çalışan sürümden başlayalım. Sorunun kaynağını bulup ilk sürümün kapsamını birlikte belirleyelim. Ekibine testleri ve tekrar kullanılabilir bir dağıtım sürecini teslim edeyim.'),routes.rescue[lang]],
+    <div>${[[t('Get a stalled project live','Yarım kalan projeyi yayına alalım'),t('Send me the last thing that worked. I’ll review the code, trace the failure and agree on a release plan with you. Your team gets tests and a repeatable deployment.','Son çalışan sürümden başlayalım. Kodu inceleyip sorunun kaynağını bulayım. İlk sürümün kapsamını birlikte belirleyelim. Ekibine testleri ve tekrar kullanılabilir bir dağıtım sürecini teslim edeyim.'),routes.rescue[lang]],
     [t('Make AI agents reliable','Güvenilir yapay zekâ ajanları kuralım'),t('I design prompts, tools, memory and fallback rules. Together we build tests from the mistakes your agents actually make.','Promptları, araçları, hafızayı ve yedek model kurallarını tasarlıyorum. Ajanlarının gerçek hatalarından test senaryoları çıkarıyoruz.'),routes.agents[lang]],
     [t('Bring in a senior engineer','Ekibine kıdemli bir mühendis kat'),t('I can own a feature from the first database migration to the customer’s screen and help your team decide what to ship first.','Veritabanı değişikliğinden kullanıcının gördüğü ekrana kadar bir özelliğin sorumluluğunu üstlenebilirim. Öncelikleri ekibinle birlikte belirleriz.'),routes.cv[lang]]].map(([title,text,href])=>`<a class="offer" href="${href}"><h3>${title} ${arrow}</h3><p>${text}</p></a>`).join('')}</div>
   </div></section>`;
-  const about=`<section class="wrap split section" id="about">
-    <div><h2>${t('About me','Hakkımda')}<em>.</em></h2>
-      <div class="place">${glyph('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>')} Ankara, Türkiye <time></time></div>
-    </div><div class="story">
-      <p>${t('I was 12 when I made a game in Scratch. I called it “8 scrolling full”. I still remember how good it felt to make a world move.','12 yaşımda Scratch’te bir oyun yaptım. Adını “8 scrolling full” koydum. O dünyanın ilk kez hareket ettiği anı hâlâ hatırlıyorum.')}</p>
-      <p>${t('That curiosity took me from modelling every object in my first Android game to building an entire medieval landscape in a browser. In between, I built websites, commerce tools and business software.','O merakla önce Android oyunumdaki nesneleri tek tek modelledim. Yıllar sonra tarayıcıda koca bir Orta Çağ dünyası kurdum. Bu arada web siteleri, e-ticaret araçları ve şirket içi yazılımlar geliştirdim.')}</p>
-      <p>${t('Today I split my time between full-stack engineering at Evlog Mimarlık and independent AI research. The question that keeps me up lately is how much a tiny neural network can learn if you give it more time.','Bugün Evlog Mimarlık’ta full-stack yazılım geliştiriyor, bir yandan da bağımsız yapay zekâ araştırmaları yapıyorum. Son zamanlarda küçük bir sinir ağına daha çok zaman verdiğimizde ne kadar öğrenebildiğini araştırıyorum.')}</p>
-      <div class="ctas">${link(routes.cv[lang],t('Read my résumé','Özgeçmişimi incele'),'btn pri') }${link(pdf(lang),t('Download PDF','PDF indir'),'textlink',down)}</div>
-    </div></section>`;
-  return layout(L,'home',`Cahit Karahan | ${L.role}`,t('Senior full-stack engineer in Türkiye with 17 years of coding experience. I rescue stalled software, build AI agents and take web products to production.','17 yıldır kod yazan kıdemli yazılım mühendisi Cahit Karahan. Yarım kalan projeleri yayına alıyor, yapay zekâ ajanları ve web uygulamaları geliştiriyorum.'),hero+features+services+about+contact(L));
+  const about=portrait(L);
+  return layout(L,'home',`Cahit Karahan | ${L.role}`,t('Independent full-stack engineer in Türkiye with 17 years of coding experience. I rescue stalled software, build AI agents and take web products to production.','17 yıldır kod yazan bağımsız yazılım mühendisi Cahit Karahan. Yarım kalan projeleri yayına alıyor, yapay zekâ ajanları ve web uygulamaları geliştiriyorum.'),hero+features+services+about+contact(L));
 }
+
+function portrait(L) {
+  const {t,htmlLang:lang}=L;
+  return `<section class="wrap section" id="about">
+    <div class="split biography">
+      <div><span class="kicker">${t('Independent since the beginning','Bağımsız bir yol')}</span>
+        <h2>${t('17 years in projects','Projelerle 17 yıl')}<em>.</em></h2>
+        <div class="place">${glyph('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>')} Ankara, Türkiye <time></time></div>
+      </div>
+      <div class="story">
+        <p>${t('At 12, I taught myself to make a game in Scratch. I called it “8 scrolling full”. A few years later, I was making a living building software for other people.','12 yaşımda Scratch’te kendi kendime oyun yapmayı öğrendim. İlk oyunuma “8 scrolling full” adını verdim. Birkaç yıl sonra geçimimi başkaları için yazılım geliştirerek sağlıyordum.')}</p>
+        <p>${t('Most of my early work went straight to a client. I’d build the site, write the admin panel and hand over the keys. My own games taught me the rest, from modelling the first object to dealing with a crash on someone else’s phone.','İlk işlerimin çoğunu doğrudan müşteriye teslim ettim. Siteyi kuruyor, yönetim panelini yazıyor, müşterinin içeriği kendi başına güncelleyebildiğinden emin oluyordum. Kendi oyunlarımsa bana 3B modellemeden başkasının telefonunda çıkan hatayı çözmeye kadar bambaşka işler öğretti.')}</p>
+      </div>
+    </div>
+    <ol class="milestones">${[
+      ['2017','Horror Well',t('Published on Google Play','Google Play’de yayımladım'),routes.journey[lang]+'#well'],
+      ['2019','Kentin Hikayeleri',t('Led the mobile app team','Mobil uygulama ekibini yönettim'),routes.city[lang]],
+      ['2020','Kaybolmuşlar',t('Automated editorial work','Yayın akışını otomatikleştirdim'),routes.journey[lang]+'#publishing'],
+      ['2021','LifeEngine',t('Merged terrain algorithm','Arazi algoritmam kabul edildi'),routes.journey[lang]+'#life'],
+      [t('Today','Bugün'),'LLM Edge Bench',t('Testing AI recovery','Ajanların hatadan dönüşünü ölçüyorum'),routes.agents[lang]]
+    ].map(([date,name,caption,url])=>`<li><a href="${url}"><span>${date}</span><strong>${name}</strong><small>${caption}</small></a></li>`).join('')}</ol>
+    <div class="ctas">${link(routes.journey[lang],t('Explore my story','Hikâyemi keşfet'),'btn pri') }${link(pdf(lang),t('Résumé PDF','Özgeçmiş PDF'),'textlink',down)}</div>
+  </section>`;
+}
+
+function journey(L) {
+  const {t,htmlLang:lang}=L;
+  const entries=chapters(L);
+  const title=t('17 years in software, told through projects','Bağımsız bir yazılımcının projelerle geçen 17 yılı');
+  const excerpt=t('I taught myself to code at 12. This is the story of the games, client work, teams and experiments that taught me how to ship.','12 yaşımda kendi kendime kod yazmayı öğrendim. Bir işi başından sonuna götürmeyi ise oyunlardan, müşteri projelerinden ve birlikte çalıştığım ekiplerden öğrendim.');
+  const body=`<div class="wrap section">
+    <header class="history-head"><div><a class="kicker" href="${L.path}#about">Cahit Karahan</a>
+      <h1>${t('17 years in projects','Projelerle 17 yıl')}<em>.</em></h1><p class="lead">${excerpt}</p>
+      ${link(routes.cv[lang],t('One-page résumé','Tek sayfalık özgeçmiş'))}</div>${desk(t)}</header>
+    <div class="history">
+      <nav aria-label="${t('Chapters','Bölümler')}">${entries.map(([id,date,name])=>`<a href="#${id}">${name.split(' · ')[0]}</a>`).join('')}</nav>
+      <div>${entries.map(([id,date,name,a,b,links])=>`<article id="${id}">
+        <span class="kicker">${date}</span><h2>${name}</h2><p>${a}</p>${b?`<p>${b}</p>`:''}
+        ${links.length?`<div class="links">${links.map(([url,label])=>link(url,label,'textlink',url.startsWith('/')?arrow:ARROW)).join('')}</div>`:''}</article>`).join('')}
+      <div class="ctas">${link(routes.projects[lang],t('All projects','Tüm projeler'),'btn pri')}${link(pdf(lang),t('Download CV','Özgeçmiş indir'),'textlink',down)}</div></div>
+    </div></div>${contact(L)}`;
+  return layout(L,'journey',title+' | Cahit Karahan',excerpt,body);
+}
+
+function city(L) {
+  const {t,htmlLang:lang}=L;
+  const summary=t('I led an intern team at JeoIT in Bilkent, Ankara. We built an Angular city guide that could still tell a place’s story when the phone lost its signal.','Ankara Bilkent’teki JeoIT stajımda stajyer ekibine liderlik ettim. Angular ile geliştirdiğimiz kent rehberi, telefonun bağlantısı kesilse bile kayıtlı hikâyeleri anlatabiliyordu.');
+  const log=[
+    ['09',t('Write the walkthrough','Önce yürüyüşü yazdım'),t('I wrote 20 user scenarios. Some were small, like opening a picture. Others asked how much storage a visitor could spare and what would happen if the phone ran out of space.','20 kullanım senaryosu yazdım. Bazısı bir fotoğrafı büyütmek kadar basitti. Bazısında ise kullanıcının telefonda ne kadar alan ayırabileceğini ve yer kalmazsa ne yapacağımızı düşündüm.')],
+    ['23–24',t('Separate the map from the stories','Haritayla içeriği ayırdık'),t('We connected a content management system to a Leaflet map. I moved data handling out of the screen controller into services. The screen could ask for a story without having to know where it came from.','Leaflet haritasını içerik yönetim sistemine bağladık. Veriyi işleyen kodu ekran denetleyicisinden alıp servislere taşıdım. Böylece ekran, hikâyenin nereden geldiğini bilmeden onu isteyebildi.')],
+    ['25–26',t('Handle a disappearing signal','Yükleme sırasında bağlantı kesilirse'),t('A network check at startup only tells you about that instant. We also had to handle timeouts and losing the connection while the loading screen was already open.','Başlangıçta yapılan bağlantı kontrolü yalnızca o anı gösteriyor. Yükleme ekranı açıkken bağlantı koptuğunda veya sunucu zamanında cevap vermediğinde de uygulamanın ne yapacağını belirledik.')],
+    ['30–31',t('Read from the device','Telefondaki kopyayı açtık'),t('I added local storage and a path for reading saved content after a disconnect. By July 30 we had a working offline Android build. The following day I fixed scrolling and offline behaviour.','İçeriği telefona kaydeden ve bağlantı kesildiğinde kayıtlı kopyayı okuyan kodu ekledim. 30 Temmuz’da çevrimdışı çalışan bir Android sürümümüz vardı. Ertesi gün kaydırma ve çevrimdışı kullanım hatalarını giderdim.')]
+  ];
+  const body=`<div class="wrap section">
+    <header class="history-head"><div><a href="${routes.journey[lang]}#city" class="kicker">${t('July 2019 · Mobile engineering','Temmuz 2019 · Mobil uygulama')}</a>
+    <h1>Kentin Hikayeleri<em>.</em></h1><p class="lead">${summary}</p>
+    <div class="links">${link('#log',t('Build log','Geliştirme günlüğü'),'textlink',down)}${link(SITE.linkedin,t('Project credit','Proje künyesi'),'textlink',ARROW)}</div></div>${atlas(t)}</header>
+    <section class="walkthrough" id="log"><h2>${t('What if the signal drops?','Ya bağlantı koparsa?')}</h2>
+      <p>${t('A visitor taps a pin on the map, walks into a passage and loses reception. Here’s how that ordinary moment shaped our release.','Ziyaretçi haritadaki bir noktaya dokunuyor. Bir geçide girince telefon çekmemeye başlıyor. Bu sıradan an, teslim ettiğimiz sürümü şekillendirdi.')}</p>
+      ${log.map(([day,name,desc])=>`<article><span>${t('Jul '+day,day+' Tem')}</span><div><h3>${name}</h3><p>${desc}</p></div></article>`).join('')}
+    </section>
+    <section class="lab-notes" hidden>
+      <div><span class="kicker">${t('Interactive example','Etkileşimli örnek')}</span><h2>${t('Try the handoff','Bağlantıyı kes')}</h2>
+      <p>${t('Open one story while connected. Go offline and try both places. Only the story you opened should remain available.','Bağlantı varken bir hikâye aç. Ardından çevrimdışına geç ve iki yeri de dene. Yalnızca açtığın hikâyeye erişebilmelisin.')}</p>
+      <small>${t('A new illustration of the data flow with fictional places. It changes only this example, never your network settings.','Bu sayfa için hazırladığım örnek, kurgusal mekânlarla veri akışını gösteriyor. Cihazının bağlantı ayarlarına dokunmuyor.')}</small></div>
+      <div class="reader"><div class="lab-bar"><button data-signal role="switch" aria-checked="true">${t('Connection','Bağlantı')}</button><span data-state></span></div>
+      <div class="stops">${[[t('Clock tower','Saat kulesi'),t('Every Friday the watchmaker would climb 84 steps to wind the clock before the market opened.','Saatçi her cuma pazar kurulmadan 84 basamak çıkar, kulenin saatini kurardı.')],[t('Stone bridge','Taş köprü'),t('The last stone on the bridge bears a small tulip, the mark of the youngest apprentice.','Köprünün son taşında küçük bir lale var. Bu, en genç çırağın imzası.')]].map(([name,story])=>`<button data-story="${esc(story)}">${name}</button>`).join('')}</div>
+      <output aria-live="polite"></output><button data-clear class="textlink">${t('Start over','Baştan dene')}</button></div>
+    </section>
+    <div class="walkthrough takeaway"><h2>${t('What I took with me','Bugüne taşıdığım ders')}</h2>
+      <p>${t('I ask teams to describe the moment a user could lose something. In this app it was access to a story. Years later, in Sancak, it was a player’s progress when two save requests arrived together. A specific failure gives us a specific release test.','Ekipten, kullanıcının bir şey kaybedebileceği anı tarif etmesini istiyorum. Burada bir hikâyeye erişim söz konusuydu. Yıllar sonra Sancak’ta ise üst üste iki kayıt isteği geldiğinde oyuncunun ilerlemesiydi. O anı tarif edebildiğimizde yayına çıkmadan önce neyi sınayacağımızı da biliyoruz.')}</p>
+      <div class="ctas">${link(routes.rescue[lang],t('How I rescue projects','Projeleri nasıl devralıyorum'),'btn pri')}${link(routes.journey[lang],t('My story','Hikâyem'))}</div>
+    </div></div>${contact(L)}`;
+  return layout(L,'city',t('Kentin Hikayeleri | Building an offline city guide | Cahit Karahan','Kentin Hikayeleri | Çevrimdışı kent rehberi | Cahit Karahan'),summary,body,
+    {'@type':'Article',headline:'Kentin Hikayeleri',author:{'@id':person['@id']},inLanguage:lang,image:SITE.origin+'/assets/img/atlas.webp',description:summary});
+}
+
 
 function archive(L){
   const {t,htmlLang:lang}=L;
-  const filters = {all:['All','Tümü'],...categories,demo:['Live demos','Canlı demolar']};
+  const filters = {all:['All','Tümü'],earlier:['Earlier work','Eski işler'],...categories,demo:['Live demos','Canlı demolar']};
   const list=projects.map((p,i)=>{
-    const href=p.page?routes[p.page][lang]:p.url;
-    return `<article class="record" data-group="${p.group}${p.demo?' demo':''}">
-      <div class="tag">${t(...categories[p.group])}</div>
+    const href=projectUrl(p,lang);
+    return `<article class="record" data-group="${p.group}${p.fragment||p.page==='city'?' earlier':''}${p.demo?' demo':''}">
+      <div class="tag">${t(...categories[p.group])}${p.year?' · '+p.year:''}</div>
       <div><h2><a href="${href}">${p.name}</a></h2><p>${p.d[lang]}</p></div>
-      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.demo,t('Live demo','Canlı demo'),'textlink',ARROW):''}${link(p.url,p.url===horror?'AppBrain':'GitHub','textlink',ARROW)}</div>
+      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.demo,t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
     </article>`;
   }).join('');
   const body=`<section class="wrap section">
@@ -373,7 +445,7 @@ function archive(L){
     </div>
     <p id="empty" hidden>${t('No matches. Try another category or search term.','Sonuç bulunamadı. Kategoriyi veya arama terimini değiştir.')}</p>${list}
   </section>`;
-  return layout(L,'projects',t('Software, AI projects and open source contributions','Yazılım, yapay zekâ projeleri ve açık kaynak katkıları')+' | Cahit Karahan',t('Browse my AI experiments, browser games, open source contributions and live software demos.','Yapay zekâ deneylerimi, tarayıcı oyunlarımı, açık kaynak katkılarımı ve canlı demoları incele.'),body,{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',name:p.name,position:i+1,url:p.page?SITE.origin+routes[p.page][lang]:p.url}))});
+  return layout(L,'projects',t('Software, AI projects and open source contributions','Yazılım, yapay zekâ projeleri ve açık kaynak katkıları')+' | Cahit Karahan',t('Browse my AI experiments, browser games, open source contributions and live software demos.','Yapay zekâ deneylerimi, tarayıcı oyunlarımı, açık kaynak katkılarımı ve canlı demoları incele.'),body,{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',name:p.name,position:i+1,url:new URL(projectUrl(p,lang),SITE.origin).href}))});
 }
 
 function service(L,key){
@@ -404,21 +476,25 @@ function resume(L){
     <a class="btn hot" download href="${pdf(lang)}">${t('Download PDF','PDF indir')} ${down}</a></div>
     <h2>${L.role}</h2>
     <div class="details"><span>Ankara, Türkiye</span><a href="mailto:${SITE.email}">${SITE.email}</a><a href="${SITE.github}">github.com/theomgdev</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.origin+path}">theomgdev.github.io${path}</a></div>
-    <p>${t('17 years writing code. I take over stalled projects, design tools for developers and build web products from database to deployment. I work in English and Turkish.','17 yıldır kod yazıyorum. Yarım kalmış projeleri devralıyor, geliştiriciler için araçlar tasarlıyor ve web ürünlerinin veritabanından yayına kadar sorumluluğunu üstleniyorum. Türkçe ve İngilizce çalışıyorum.')}</p>
-    <h2>${t('Experience & contributions','Deneyim ve katkılar')}</h2>
-    ${timeline(t).map(([year,name,text,url,extra])=>`<article><span>${year}</span><div><h3>${url?link(url,name,'',ARROW):name}${extra?link(extra,'PR #33','',ARROW):''}</h3><p>${text}</p></div></article>`).join('')}
-    <h2>${t('Selected projects','Seçili projeler')}</h2>
-    ${projects.slice(0,3).map(p=>`<article><a href="${routes[p.page][lang]}">${p.name}</a><p>${p.d[lang]}</p></article>`).join('')}
+    <p>${t('Self-taught since age 12, with 17 years of coding behind me. I work independently in English and Turkish, lead small teams and take projects from the first user scenario to a tested release.','Yazılımı 12 yaşımda kendi kendime öğrenmeye başladım. 17 yıldır kod yazıyorum. Türkçe ve İngilizce projelerde bağımsız çalışıyor, küçük ekiplere liderlik ediyor ve ilk kullanım senaryosundan yayına kadar sorumluluk alıyorum.')}</p>
+    <h2>${t('Leadership & independent work','Liderlik ve bağımsız çalışmalar')}</h2>
+    ${timeline(L).map(([year,name,text,url])=>`<article><span>${year}</span><div><h3>${url?link(url,name,'',ARROW):name}</h3><p>${text}</p></div></article>`).join('')}
+    <h2>${t('Current engineering projects','Güncel mühendislik projeleri')}</h2>
+    ${[
+      ['agents','LLM Edge Bench',t('Built branching tests for multi-turn model recovery. I design agent instructions with Keel and model fallback policies for Hermes and OmniRoute.','Modellerin hatadan dönüşünü ölçen dallı testler geliştirdim. Keel ile ajan talimatları, Hermes ve OmniRoute için yedek model kuralları tasarlıyorum.')],
+      ['sancak','Sancak',t('Built a procedural WebGL role-playing game. I fixed overlapping saves and wrote regression tests to protect player progress.','WebGL ile prosedürel bir rol yapma oyunu geliştirdim. Çakışan kayıt isteklerini düzelttim ve oyuncunun ilerlemesini koruyan regresyon testleri yazdım.')],
+      ['odyss','OdyssNet',t('Designed a recurrent PyTorch architecture. One experiment reached 89.89% accuracy on MNIST with 634 parameters.','PyTorch ile tekrarlayan bir sinir ağı mimarisi tasarladım. Bir deneyde 634 parametreyle MNIST’te %89,89 doğruluğa ulaştım.')]
+    ].map(([key,name,text])=>`<article><a href="${routes[key][lang]}">${name}</a><p>${text}</p></article>`).join('')}
     <h2>${t('Technical skills','Teknik beceriler')}</h2>
     ${STACK.map(({k,v})=>`<article><span>${k[lang]}</span><p>${v}</p></article>`).join('')}
-    <h2>${t('Education','Eğitim')}</h2><p>${t('Computer Engineering studies, Necmettin Erbakan University','Bilgisayar Mühendisliği eğitimi, Necmettin Erbakan Üniversitesi')}</p>
+    <div class="ctas">${link(routes.journey[lang],t('All milestones','Yolculuğum'))}${link(routes.projects[lang],t('Project archive','Proje arşivi'))}</div>
   </section>`;
   return layout(L,'cv','Cahit Karahan | '+L.nav.cv+' · '+L.role,description,body);
 }
 
 const pairs=[homes,...Object.values(routes)];
 for(const [lang,L] of Object.entries(T)){
-  const renderers={home:homePage,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
+  const renderers={home:homePage,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
   for(const [key,render] of Object.entries(renderers)){
     const path=(key==='home'?homes:routes[key])[lang];
     out(path.slice(1)+'index.html',render(L,key));

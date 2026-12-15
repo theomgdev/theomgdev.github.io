@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parent.parent
 base = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173/'
 origin = 'https://theomgdev.github.io'
 pages = [urlparse(n.text).path for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-assert len(set(pages)) == len(pages) == 14
+assert len(set(pages)) == len(pages) == 18
 errors = []
 anchors = {}
 links = set()
@@ -18,7 +18,8 @@ links = set()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page(reduced_motion='reduce')
-    page.set_default_timeout(5000)
+    page.set_default_timeout(10000)
+    page.set_default_navigation_timeout(30000)
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
     def visit(path):
@@ -30,6 +31,9 @@ with sync_playwright() as pw:
         assert page.locator('h1').count()==1, path
         assert page.locator('link[rel=canonical]').get_attribute('href')==origin+path
         assert 'undefined' not in page.content(), path
+        assert not any(word in page.content() for word in ['Evlog','Necmettin Erbakan']),path
+        cover = page.locator('meta[property="og:image"]').get_attribute('content')
+        assert (root / urlparse(cover).path.lstrip('/')).is_file(),cover
         if path!='/404.html':
             assert page.locator('link[hreflang]').count()==3
             assert urlparse(page.locator('.lang a').get_attribute('href')).path in pages
@@ -67,11 +71,35 @@ with sync_playwright() as pw:
         visit(archive+'?filter=demo')
         assert page.locator('.record:visible').count()==7
         page.click('[data-filter="all"]')
-        assert page.locator('.record:visible').count()==31
+        assert page.locator('.record:visible').count()==43
+        page.click('[data-filter="earlier"]')
+        assert page.locator('.record:visible').count()==12
+        page.fill('input[type="search"]','altigen')
+        assert page.locator('.record:visible').count()==1
+        page.click('[data-filter="all"]')
         page.fill('input[type="search"]','odyssNET')
         assert page.locator('.record:visible').count()>=1
         page.fill('input[type="search"]','zzz-no-match')
         assert page.is_visible('#empty')
+        visit(archive+'kentin-hikayeleri/')
+        signal = page.locator('[data-signal]')
+        stops = page.locator('[data-story]')
+        result = page.locator('.reader output')
+        stops.first.click()
+        signal.click()
+        assert signal.get_attribute('aria-checked')=='false'
+        stops.last.click()
+        assert stops.last.get_attribute('data-story') not in result.inner_text()
+        stops.first.click()
+        assert stops.first.get_attribute('data-story') in result.inner_text()
+        page.click('[data-clear]')
+        assert signal.get_attribute('aria-checked')=='true' and not page.locator('.stops .saved').count()
+        visit('/story/#life' if home=='/' else '/tr/hikayem/#life')
+        assert page.locator('.lang a').get_attribute('href').endswith('#life')
+        assert page.locator('.history article').count()==11
+        visit('/cv/' if home=='/' else '/tr/ozgecmis/')
+        assert 'Kentin Hikayeleri' in page.locator('.resume article').first.inner_text()
+        assert 'OmniRoute' in page.locator('.resume').inner_text()
         visit(ai)
         output=page.locator('form output')
         submit=page.locator('button[type=submit]')

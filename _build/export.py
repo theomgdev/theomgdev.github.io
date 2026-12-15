@@ -38,4 +38,18 @@ with sync_playwright() as pw:
         """)
         page.evaluate('document.fonts.ready')
         page.screenshot(path=ROOT/f'assets/og-{lang}.png')
+        for key, path in [('journey','/story/' if lang=='en' else '/tr/hikayem/'),
+                          ('city',home+('projects/' if lang=='en' else 'projeler/')+'kentin-hikayeleri/')]:
+            page.goto(ORIGIN+path)
+            page.add_style_tag(content="""
+              .mast,.history-head .links,.history-head .textlink,.lead,body:before{display:none}
+              .section:has(.history-head){padding:0;width:1090px}
+              .history-head{height:630px;padding:0}
+              .history-head .kicker{font-size:18px}
+              .history-head h1{font-size:88px}
+              .history-head>div:after{display:block;content:"Cahit Karahan  /  theomgdev";font:500 19px var(--mono);margin-top:40px}
+              .journey .history-head .kicker{display:none}
+            """)
+            page.evaluate('document.fonts.ready')
+            page.screenshot(path=ROOT/f'assets/og-{key}-{lang}.png')
     browser.close()

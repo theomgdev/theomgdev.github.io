@@ -113,6 +113,60 @@
       attempt++;
     });
   }
+  const chapters = [...document.querySelectorAll('.history article')];
+  if (chapters.length) {
+    const nav = document.querySelector('.history nav');
+    const mark = () => {
+      const at = chapters.filter(chapter => chapter.getBoundingClientRect().top < innerHeight * .38).at(-1) || chapters[0];
+      for (const link of nav.children) {
+        if (link.hash === '#' + at.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    mark();
+    addEventListener('scroll', mark, {passive:true});
+    addEventListener('resize', mark);
+    const language = document.querySelector('.lang a');
+    const sync = () => language.hash = location.hash;
+    sync();
+    addEventListener('hashchange', sync);
+  }
+
+  // The example models first reads and cache misses entirely in memory.
+  const lab = document.querySelector('.lab-notes');
+  if (lab) {
+    lab.hidden = false;
+    const signal = lab.querySelector('[data-signal]');
+    const state = lab.querySelector('[data-state]');
+    const output = lab.querySelector('output');
+    const cache = new Map();
+    const stops = lab.querySelectorAll('[data-story]');
+    let online = true;
+    const caption = () => {
+      signal.setAttribute('aria-checked', String(online));
+      state.textContent = online ? (tr?'Çevrimiçi':'Online') : (tr?'Çevrimdışı':'Offline');
+      stops.forEach(btn => btn.classList.toggle('saved',cache.has(btn.textContent)));
+      output.textContent = tr ? 'Bir mekân seç.' : 'Choose a place.';
+    };
+    signal.addEventListener('click', () => {
+      online = !online;
+      caption();
+    });
+    stops.forEach(btn => btn.addEventListener('click', () => {
+      const name = btn.textContent;
+      if (online) cache.set(name, btn.dataset.story);
+      caption();
+      const status = online ? (tr?'Önbelleğe alındı':'Cached for this demo') : (tr?'Kayıttan açıldı':'Read from cache');
+      output.textContent = cache.has(name) ? status + ' · ' + cache.get(name)
+        : (tr?'Bu hikâye henüz kayıtlı değil. Bağlantıyı açıp tekrar dene.':'No saved copy. Reconnect and open this story first.');
+    }));
+    lab.querySelector('[data-clear]').addEventListener('click', () => {
+      cache.clear();
+      online = true;
+      caption();
+    });
+    caption();
+  }
   const filter = document.querySelector('.filter');
   if (!filter) return;
   const buttons=Array.from(filter.querySelectorAll('button'));
