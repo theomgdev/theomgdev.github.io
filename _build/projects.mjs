@@ -1,8 +1,12 @@
 import { SITE, LIVE, RESEARCH, PAPERS, TOOLS } from './content.mjs';
 import { gameURL } from './sancak.mjs';
+import { prototypes } from './lab.mjs';
+import { studioEntries } from './studio.mjs';
 import { earlierWork } from './early.mjs';
 
 export const routes = {
+  lab: {en:'/lab/',tr:'/tr/laboratuvar/'},
+  studio: { en: '/projects/freelance/', tr: '/tr/projeler/bagimsiz-isler/' },
   journey: { en: '/story/', tr: '/tr/hikayem/' },
   city: { en: '/projects/kentin-hikayeleri/', tr: '/tr/projeler/kentin-hikayeleri/' },
   projects: { en: '/projects/', tr: '/tr/projeler/' },
@@ -15,7 +19,7 @@ export const routes = {
 export const categories = {
   ai:['AI & agents','Yapay zekâ ve ajanlar'], lab:['Research','Araştırma'],
   apps:['Products','Ürünler'], play:['Games & simulations','Oyun ve simülasyon'],
-  more:['Tools & contributions','Araçlar ve katkılar']
+  design:['3D design','3B tasarım'], more:['Tools & contributions','Araçlar ve katkılar']
 };
 
 export const horror = 'https://www.appbrain.com/app/halloween-horror-well-3d/com.ckhgames.horrorwell';
@@ -49,7 +53,11 @@ export const projects = [
     'A Python desktop automation library. Identify a control by describing it, then let a vision model find it on screen.',
     'Python ile masaüstü otomasyonu. Tıklanacak düğmeyi tarif ediyorsun, görsel model ekrandaki yerini buluyor.'),
   ...from([LIVE[0]],'play'),
+  ...studioEntries,
   ...earlierWork,
+  {...item('lab','Trade-Evo Experiments','Trade-Evo-Experiments',
+    'I separated price updates from agent decisions in a JavaScript simulation. I used Jest to test the market model before building a visual strategy editor in Trade-Evo Lab.',
+    'JavaScript simülasyonunda fiyat güncellemelerini ajan kararlarından ayırdım. Trade-Evo Lab’deki görsel strateji editöründen önce piyasa modelini Jest ile test ettim.'),year:'2024'},
   ...from(RESEARCH.slice(0,5),'lab'),
   ...from(LIVE.slice(3),'apps'),
   ...from(PAPERS,'lab'),
@@ -62,7 +70,8 @@ export const projects = [
   item('play','LifeEngine',life,'Merged contribution. I added Perlin noise to generate organic walls in the simulation.','Kabul edilen katkı. Simülasyonda doğal görünümlü duvarlar üretmek için Perlin gürültüsü ekledim.'),
   item('play','LifeEngine Extended',extended,'Merged contribution. I extended world events with multiplication and division controls.','Kabul edilen katkı. Dünya olaylarına çarpma ve bölme seçenekleri ekledim.'),
   item('more','Paper Search MCP','paper-search-mcp/commit/dcb0f70','Fork patch. I fixed how the Zenodo and HAL connectors preserve author lists.','Çataldaki düzeltme. Zenodo ve HAL bağlayıcılarının yazar listelerini korumasını sağladım.'),
-  ...from(TOOLS,'more')
+  ...from(TOOLS,'more'),
+  ...prototypes
 ];
 
 export function projectUrl(project,lang) {

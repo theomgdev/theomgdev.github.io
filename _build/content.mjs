@@ -88,6 +88,6 @@ export const TOOLS = [
 export const STACK = [
   { k: { en: 'Research', tr: 'Araştırma' }, v: 'Python · PyTorch · CUDA · Transformers · 4-bit quantization · evolutionary methods' },
   { k: { en: 'Product', tr: 'Ürün' }, v: 'React · TypeScript · JavaScript · Node.js · PHP · WordPress · WooCommerce · MySQL · ASP.NET' },
-  { k: { en: 'Games & graphics', tr: 'Oyun ve grafik' }, v: 'C# · Unity · Blender · 3ds Max · Photoshop · Illustrator · After Effects' },
+  { k: { en: 'Games & graphics', tr: 'Oyun ve grafik' }, v: 'C# · Unity · Blender · 3ds Max · Photoshop · GIMP · Illustrator · After Effects' },
   { k: { en: 'Markets & automation', tr: 'Piyasa ve otomasyon' }, v: 'Pine Script · Solidity · Google Ads Scripts · AutoIt · Win32' },
 ];

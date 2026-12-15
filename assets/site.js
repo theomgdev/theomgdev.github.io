@@ -66,6 +66,33 @@
     setTimeout(()=>status.textContent='',3500);
   }));
 
+  // The links still open the original views when JavaScript is unavailable.
+  for (const gallery of document.querySelectorAll('[data-gallery]')) {
+    const image = gallery.querySelector('img');
+    const open = gallery.querySelector('.full-view');
+    const views = gallery.querySelectorAll('[data-alt]');
+    for (const view of views) view.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      views.forEach(v => v.removeAttribute('aria-current'));
+      view.setAttribute('aria-current', 'true');
+      open.href = image.src = view.href;
+      image.alt = view.dataset.alt;
+    });
+  }
+
+  const retention = document.querySelector('.retention');
+  if (retention) {
+    const controls = retention.querySelector('[role="group"]');
+    const select = level => {
+      for (const button of controls.children) button.setAttribute('aria-pressed', String(button.dataset.level===level));
+      for (const plot of retention.querySelectorAll('[data-results]')) plot.hidden=plot.dataset.results!==level;
+    };
+    for (const button of controls.children) button.addEventListener('click',()=>select(button.dataset.level));
+    select('50');
+    controls.hidden=false;
+  }
+
   const experiment = document.querySelector('.experiment');
   if (experiment) {
     experiment.hidden = false;
@@ -126,6 +153,8 @@
     mark();
     addEventListener('scroll', mark, {passive:true});
     addEventListener('resize', mark);
+  }
+  if (chapters.length || document.querySelector('.studio-body, .notes')) {
     const language = document.querySelector('.lang a');
     const sync = () => language.hash = location.hash;
     sync();

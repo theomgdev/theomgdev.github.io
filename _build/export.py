@@ -38,7 +38,21 @@ with sync_playwright() as pw:
         """)
         page.evaluate('document.fonts.ready')
         page.screenshot(path=ROOT/f'assets/og-{lang}.png')
+        page.goto(ORIGIN+('/lab/' if lang=='en' else '/tr/laboratuvar/'))
+        page.add_style_tag(content="""
+          .mast,body:before,.notes>*,.notes #retiarius .note-line,.retention details,.retention p{display:none}
+          .notes #retiarius{display:block;border:0;padding:0}
+          .notes{padding:0;width:100%}
+          .retention{height:630px;margin:0;border-radius:0;padding:56px 68px}
+          .retention:before{content:"Cahit Karahan   /   Retiarius   ·   MNIST";display:block;font:500 22px var(--mono);color:#ffac83;margin-bottom:48px}
+          .lab-switch h2{max-width:28ch;font-size:44px}
+          .bars h3{font-size:24px}
+          .bars>div,.bars strong{font-size:20px}
+        """)
+        page.evaluate('document.fonts.ready')
+        page.screenshot(path=ROOT/f'assets/og-lab-{lang}.png')
         for key, path in [('journey','/story/' if lang=='en' else '/tr/hikayem/'),
+                          ('studio','/projects/freelance/' if lang=='en' else '/tr/projeler/bagimsiz-isler/'),
                           ('city',home+('projects/' if lang=='en' else 'projeler/')+'kentin-hikayeleri/')]:
             page.goto(ORIGIN+path)
             page.add_style_tag(content="""

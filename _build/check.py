@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parent.parent
 base = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173/'
 origin = 'https://theomgdev.github.io'
 pages = [urlparse(n.text).path for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-assert len(set(pages)) == len(pages) == 18
+assert len(set(pages)) == len(pages) == 22
 errors = []
 anchors = {}
 links = set()
@@ -50,7 +50,9 @@ with sync_playwright() as pw:
         print(path, 'checked')
     for url in sorted(links):
         u = urlparse(url)
-        if u.path.endswith('.pdf'):
+        if u.path.startswith('/assets/img/studio/') or u.path=='/assets/retiarius.csv':
+            assert (root/u.path.lstrip('/')).is_file(),url
+        elif u.path.endswith('.pdf'):
             response=page.request.get(urljoin(base,u.path))
             assert response.ok and response.body().startswith(b'%PDF'),url
         else:
@@ -71,9 +73,27 @@ with sync_playwright() as pw:
         visit(archive+'?filter=demo')
         assert page.locator('.record:visible').count()==7
         page.click('[data-filter="all"]')
-        assert page.locator('.record:visible').count()==43
-        page.click('[data-filter="earlier"]')
+        assert page.locator('.record:visible').count()==60
+        page.click('[data-filter="wip"]')
         assert page.locator('.record:visible').count()==12
+        page.locator('.record:visible h2 a').first.click()
+        assert page.url.endswith('#retiarius')
+        assert page.locator('.notes article a[href^="mailto:"]').count()==12
+        assert page.locator('.lang a').get_attribute('href').endswith('#retiarius')
+        assert '92.79' in page.locator('[data-results]:visible').inner_text().replace(',','.')
+        for level in ['25','75','50']:
+            page.click('[data-level="'+level+'"]')
+            assert page.locator('[data-results]:visible').count()==1
+            current=page.locator('[data-results]:visible')
+            assert current.get_attribute('data-results')==level
+            value={'25':'98.30','50':'92.79','75':'82.32'}[level]
+            assert value in current.locator('p').inner_text().replace(',','.')
+        page.click('.retention summary')
+        csv=page.request.get(urljoin(base,'/assets/retiarius.csv'))
+        assert csv.ok and len(csv.text().splitlines())==151
+        visit(archive)
+        page.click('[data-filter="earlier"]')
+        assert page.locator('.record:visible').count()==16
         page.fill('input[type="search"]','altigen')
         assert page.locator('.record:visible').count()==1
         page.click('[data-filter="all"]')
@@ -81,6 +101,28 @@ with sync_playwright() as pw:
         assert page.locator('.record:visible').count()>=1
         page.fill('input[type="search"]','zzz-no-match')
         assert page.is_visible('#empty')
+        page.fill('input[type="search"]','')
+        page.click('[data-filter="design"]')
+        assert page.locator('.record:visible').count()==3
+        studio = archive + ('freelance/' if home=='/' else 'bagimsiz-isler/')
+        page.locator('.record:visible h2 a').first.click()
+        assert page.url.endswith(studio+'#ship')
+        assert page.locator('.lang a').get_attribute('href').endswith('#ship')
+        assert page.locator('[data-gallery]').count()==3
+        for figure in page.locator('[data-gallery]').all():
+            for button in figure.locator('[data-alt]').all():
+                button.click()
+                assert button.get_attribute('aria-current')=='true'
+                assert figure.locator('[aria-current]').count()==1
+                assert figure.locator('img').get_attribute('alt')==button.get_attribute('data-alt')
+                assert figure.locator('.full-view').get_attribute('href').endswith(button.get_attribute('href'))
+                figure.locator('img').evaluate('img=>img.decode()')
+        toggle=page.locator('.shelf input')
+        sold=page.locator('.sold img')
+        assert float(sold.evaluate('el=>getComputedStyle(el).opacity'))<0.5
+        toggle.focus()
+        page.keyboard.press('Space')
+        assert sold.evaluate('el=>getComputedStyle(el).opacity')=='1'
         visit(archive+'kentin-hikayeleri/')
         signal = page.locator('[data-signal]')
         stops = page.locator('[data-story]')
@@ -96,7 +138,7 @@ with sync_playwright() as pw:
         assert signal.get_attribute('aria-checked')=='true' and not page.locator('.stops .saved').count()
         visit('/story/#life' if home=='/' else '/tr/hikayem/#life')
         assert page.locator('.lang a').get_attribute('href').endswith('#life')
-        assert page.locator('.history article').count()==11
+        assert page.locator('.history article').count()==13
         visit('/cv/' if home=='/' else '/tr/ozgecmis/')
         assert 'Kentin Hikayeleri' in page.locator('.resume article').first.inner_text()
         assert 'OmniRoute' in page.locator('.resume').inner_text()

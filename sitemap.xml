@@ -13,6 +13,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/"/>
   </url>
   <url>
+    <loc>https://theomgdev.github.io/lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/lab/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/laboratuvar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/lab/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/laboratuvar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/lab/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/laboratuvar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/lab/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/projects/freelance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/freelance/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/bagimsiz-isler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/freelance/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/projeler/bagimsiz-isler/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/freelance/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/bagimsiz-isler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/freelance/"/>
+  </url>
+  <url>
     <loc>https://theomgdev.github.io/story/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/story/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/hikayem/"/>
