@@ -5,6 +5,9 @@ export const SITE = {
   email: 'cksoftwaresystems@gmail.com',
   github: 'https://github.com/theomgdev',
   linkedin: 'https://www.linkedin.com/in/omgdev/',
+  instagram: 'https://www.instagram.com/dynamitemuhendis/',
+  youtube: 'https://www.youtube.com/@cahitkarahan2720',
+  x: 'https://x.com/dynamicmuhendis',
   repo: 'https://github.com/theomgdev/theomgdev.github.io',
 };
 

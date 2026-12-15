@@ -1,6 +1,18 @@
-# Cahit Karahan
+# Cahit Karahan · Engineering portfolio
 
-Bilingual, statically rendered portfolio. [English](https://theomgdev.github.io/) and [Türkçe](https://theomgdev.github.io/tr/). GitHub Pages serves the repository root. The playable Sancak game at /sancak/ comes from its own repository.
+[![Cahit Karahan, senior full-stack engineer and AI researcher](assets/og-en.png)](https://theomgdev.github.io/)
+
+[English](https://theomgdev.github.io/) · [Türkçe](https://theomgdev.github.io/tr/) · [Project rescue](https://theomgdev.github.io/project-rescue/) · [Résumé](https://theomgdev.github.io/cv/)
+
+I started coding at 12 to make a game. This site traces the projects that followed, from offline Android apps to AI agents and procedural worlds.
+
+| Try it in your browser | Inspect the implementation |
+| --- | --- |
+| [Test a model’s second attempt](https://theomgdev.github.io/ai-engineering/) | [Local JSON evaluation](./_build/example.mjs) |
+| [Compare a game world at noon and dusk](https://theomgdev.github.io/projects/sancak/) | [Sancak case study](./_build/sancak.mjs) |
+| [Explore the neural network experiments](https://theomgdev.github.io/lab/) | [Charts and experiment notes](./_build/lab.mjs) |
+
+GitHub Pages serves the statically rendered English and Turkish pages from the repository root. The [playable game](https://theomgdev.github.io/sancak/) lives in [its own repository](https://github.com/theomgdev/sancak).
 
 ## Build and check
 

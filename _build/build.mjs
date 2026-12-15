@@ -276,7 +276,7 @@ function footer({t,path}) {
 <script src="/assets/site.js?v=${V.js}" defer></script></body></html>`;
 }
 const sec = (id,no,label,title,p) => `<div class="sh"><span class="kicker">${label}</span><h2 id="${id}-h">${title}</h2>${p?`<p>${p}</p>`:''}</div>`;
-const person={'@type':'Person','@id':SITE.origin+'/#person',name:SITE.name,url:SITE.origin+'/',alternateName:SITE.handle,jobTitle:'Senior Full-Stack Engineer',sameAs:[SITE.github,SITE.linkedin,shop,trades],knowsAbout:['AI agents','LLM evaluation','PyTorch','CUDA','React','WebGL','Node.js','Prompt engineering','Blender','WooCommerce']};
+const person={'@type':'Person','@id':SITE.origin+'/#person',name:SITE.name,url:SITE.origin+'/',alternateName:SITE.handle,jobTitle:'Senior Full-Stack Engineer',sameAs:[SITE.github,SITE.linkedin,SITE.instagram,SITE.youtube,SITE.x,shop,trades],knowsAbout:['AI agents','LLM evaluation','PyTorch','CUDA','React','WebGL','Node.js','Prompt engineering','Blender','WooCommerce']};
 const site={'@type':'WebSite','@id':SITE.origin+'/#website',url:SITE.origin+'/',name:SITE.name,inLanguage:['en','tr'],author:{'@id':person['@id']}};
 function layout(L,key,title,description,body,entity) {
   const {htmlLang:lang,switchLang}=L,home=key==='home',alt=home?homes:routes[key],path=alt[lang];
@@ -301,7 +301,11 @@ function contact(L) {
     <div class="email"><a href="mailto:${SITE.email}">cksoftwaresystems<wbr>@gmail.com</a><button data-copy="${SITE.email}" aria-label="${t('Copy email','E-postayı kopyala')}">${copy}</button><span role="status"></span></div></div>
     <div class="brief"><h3>${t('Start an email','E-posta taslağı aç')}</h3>
     ${[[t('Rescue a project','Yarım kalan projem var'),t('I need help shipping','Projemi yayına almak istiyorum'),t('What works so far…\nWhat is blocked…\nTarget launch…','Şu an çalışan kısım…\nTakıldığım nokta…\nHedef tarih…')],[t('Build an AI system','Yapay zekâ sistemi kuralım'),t('AI engineering project','Yapay zekâ projesi'),t('Task to automate…\nWhat I’ve tried…\nHow we’ll measure success…','Otomatikleştirmek istediğim iş…\nDenediklerim…\nBaşarı ölçütü…')],[t('Discuss a role','İş teklifi hakkında görüşelim'),t('Role at our company','Ekibimizde açık pozisyon'),t('Team and product…\nRole and scope…\nLocation and compensation…','Ekip ve ürün…\nPozisyon ve sorumluluklar…\nÇalışma şekli ve ücret…')]].map(([label,subject,body])=>link(mail(subject,t('Hi Cahit,','Merhaba Cahit,')+'\n\n'+body),label,'route',ARROW)).join('')}
-    <div class="socials">${socials}</div></div>
+    <div class="socials">${socials}
+      <a rel="me" href="${SITE.instagram}" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.5" r="1.2" stroke="none" fill="currentColor"/></svg></a>
+      <a rel="me" href="${SITE.youtube}" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M4 4.8Q12 4 20 4.8Q23.5 5.2 23.5 12T20 19.2Q12 20 4 19.2Q.5 18.8.5 12T4 4.8M10 8.4v7.2l6-3.6z"/></svg></a>
+      <a rel="me" href="${SITE.x}" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3h5l13 18h-5zM21 3l-7.7 8.3M3 21l7.7-8.3"/></svg></a>
+    </div></div>
   </div></section>`;
 }
 
