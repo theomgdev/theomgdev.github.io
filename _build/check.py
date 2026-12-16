@@ -1,7 +1,9 @@
 """Regression checks. Run python _build/check.py [base-url] with Playwright and Chrome."""
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
+from urllib.robotparser import RobotFileParser
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
@@ -17,6 +19,43 @@ links = set()
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
+    # Inspect the served, unhydrated pages as a crawler would.
+    static = browser.new_page(java_script_enabled=False)
+    def fetch(path):
+        response = static.request.get(urljoin(base, path))
+        assert response.ok, (path, response.status)
+        return response.text()
+    robots = RobotFileParser()
+    robots.parse(fetch('/robots.txt').splitlines())
+    assert origin+'/sitemap.xml' in robots.site_maps()
+    sitemap = ET.fromstring(fetch('/sitemap.xml'))
+    urls = {n.text for n in sitemap.findall('.//{*}loc')}
+    assert urls == {origin+p for p in pages}
+    for bot in ['OAI-SearchBot','Googlebot','Bingbot','Claude-SearchBot','PerplexityBot']:
+        assert all(robots.can_fetch(bot, u) for u in urls | {origin+'/llms.txt'}), bot
+        assert not robots.can_fetch(bot, origin+'/hermes/'), bot
+    guide = fetch('/llms.txt')
+    assert guide.startswith('# Cahit Karahan')
+    entries = re.findall(r'^- \[.+?\]\((https://[^)]+)\)', guide, re.M)
+    assert len(entries)==len(set(entries)) and urls <= set(entries)
+    for home in ['/', '/tr/']:
+        static.goto(urljoin(base, home))
+        data = json.loads(static.locator('script[type="application/ld+json"]').text_content())['@graph']
+        services = [obj for obj in data if obj['@type']=='Service']
+        assert len(services)==2
+        for service in services:
+            path = urlparse(service['url']).path
+            assert path.startswith(home) and service['url'] in urls
+            static.goto(urljoin(base, path))
+            graph = json.loads(static.locator('script[type="application/ld+json"]').text_content())['@graph']
+            assert next(obj for obj in graph if obj['@type']=='WebPage')['mainEntity']==service
+            assert service['provider']['@id']==origin+'/#person'
+            assert 'Cahit Karahan' in static.locator('.lead').inner_text()
+            assert static.locator('#questions article').count()==3
+            assert static.locator('#evidence a').first.get_attribute('href') in entries
+            assert static.locator('#contact a[href^="mailto:"]').count()
+    static.close()
+    print('Crawl policy, sitemap, llms.txt and four JS-free service pages passed')
     page = browser.new_page(reduced_motion='reduce')
     page.set_default_timeout(10000)
     page.set_default_navigation_timeout(30000)
@@ -35,6 +74,8 @@ with sync_playwright() as pw:
         cover = page.locator('meta[property="og:image"]').get_attribute('content')
         assert (root / urlparse(cover).path.lstrip('/')).is_file(),cover
         if path!='/404.html':
+            assert page.locator('link[rel=describedby]').get_attribute('href')=='/llms.txt'
+            assert 'noindex' not in page.locator('meta[name=robots]').get_attribute('content')
             assert page.locator('link[hreflang]').count()==3
             assert urlparse(page.locator('.lang a').get_attribute('href')).path in pages
             assert json.loads(page.locator('script[type="application/ld+json"]').text_content())['@graph']

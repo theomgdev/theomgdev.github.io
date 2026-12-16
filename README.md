@@ -24,6 +24,8 @@ GitHub Pages serves the statically rendered English and Turkish pages from the r
 ## Content
 
 - `_build/build.mjs` contains layout, navigation, bilingual homepage, structured data and sitemap. Review the experience count when updating the profile.
+- The same build generates `/llms.txt`, a short Markdown directory linking to the public pages and primary sources. Keep both language lists aligned with the sitemap. Service descriptions, questions and examples live in `_build/story.mjs`. Link to stable evidence when changing an example.
+- The wildcard crawl policy covers search crawlers without overriding the exclusion for `/hermes/`. The checks compare the served sitemap and directory, verify the crawl rules and read both service pages in both languages with JavaScript off. These checks verify accessibility, not inclusion in search results.
 - `_build/content.mjs` and `_build/projects.mjs` hold identity, project links, filters and project descriptions. Keep fork contributions attributed.
 - `_build/early.mjs` lists earlier work, including projects with no public repository. `_build/journey.mjs` provides the illustrated project history. Keep URLs for milestones stable because the PDFs link to them. The Kentin Hikayeleri reader simulates offline access in memory with fictional examples.
 - `_build/studio.mjs` holds public model links, original CGTrader previews and the WooCommerce stock display reconstruction. The sample stock labels are fictional. R10 ratings include several kinds of trades.

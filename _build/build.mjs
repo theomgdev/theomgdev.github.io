@@ -35,7 +35,8 @@ function head(L, { title, description, path, noindex = false, alt = { en: '/', t
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <link rel="canonical" href="${url}">
-${noindex ? '' : `<link rel="alternate" hreflang="en" href="${SITE.origin}${alt.en}">
+${noindex ? '' : `<link rel="describedby" href="/llms.txt" type="text/plain">
+<link rel="alternate" hreflang="en" href="${SITE.origin}${alt.en}">
 <link rel="alternate" hreflang="tr" href="${SITE.origin}${alt.tr}">
 <link rel="alternate" hreflang="x-default" href="${SITE.origin}${alt.en}">`}
 <meta name="author" content="${SITE.name}">
@@ -101,7 +102,7 @@ function odyssPage(lang) {
   const pct = (v) => (lang === 'tr' ? '%' + (v * 100).toFixed(1).replace('.', ',') : (v * 100).toFixed(1) + '%').replace(/[.,]0(%?)$/, '$1');
   const ld = { '@context': 'https://schema.org', '@graph': [site,person,
     { '@type': 'SoftwareSourceCode', '@id': SITE.origin + '/odyssnet/#code', name: 'OdyssNet', codeRepository: F.url, programmingLanguage: 'Python', runtimePlatform: 'PyTorch', license: 'https://opensource.org/licenses/MIT', description: ODYSS.en.description, author: { '@id': SITE.origin + '/#person' }, url: SITE.origin + '/odyssnet/' },
-    { '@type': 'WebPage', '@id': SITE.origin + O.path + '#page', url: SITE.origin + O.path, name: O.title, inLanguage: lang, isPartOf: { '@id': SITE.origin + '/#website' }, about: { '@id': SITE.origin + '/odyssnet/#code' }, dateModified: TODAY },
+    { '@type': 'WebPage', '@id': SITE.origin + O.path + '#page', url: SITE.origin + O.path, name: O.title, inLanguage: lang, isPartOf: { '@id': SITE.origin + '/#website' }, about: { '@id': SITE.origin + '/odyssnet/#code' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE.name, item: SITE.origin + home },
       { '@type': 'ListItem', position: 2, name: O.crumb, item: SITE.origin + home + '#work' },
@@ -276,13 +277,24 @@ function footer({t,path}) {
 <script src="/assets/site.js?v=${V.js}" defer></script></body></html>`;
 }
 const sec = (id,no,label,title,p) => `<div class="sh"><span class="kicker">${label}</span><h2 id="${id}-h">${title}</h2>${p?`<p>${p}</p>`:''}</div>`;
-const person={'@type':'Person','@id':SITE.origin+'/#person',name:SITE.name,url:SITE.origin+'/',alternateName:SITE.handle,jobTitle:'Senior Full-Stack Engineer',sameAs:[SITE.github,SITE.linkedin,SITE.instagram,SITE.youtube,SITE.x,shop,trades],knowsAbout:['AI agents','LLM evaluation','PyTorch','CUDA','React','WebGL','Node.js','Prompt engineering','Blender','WooCommerce']};
+const person={
+  '@type':'Person','@id':SITE.origin+'/#person',name:SITE.name,url:SITE.origin+'/',
+  alternateName:SITE.handle,jobTitle:'Senior Full-Stack Engineer', email:SITE.email,
+  homeLocation:{'@type':'City',name:'Ankara',containedInPlace:{'@type':'Country',name:'Türkiye'}},
+  knowsLanguage:['en','tr'],sameAs:[SITE.github,SITE.linkedin,SITE.instagram,SITE.youtube,SITE.x,shop,trades],
+  knowsAbout:['Software project rescue','Web application deployment','AI agents','LLM evaluation','PyTorch','CUDA','React','WebGL','Node.js','Prompt engineering','Blender','WooCommerce']
+};
 const site={'@type':'WebSite','@id':SITE.origin+'/#website',url:SITE.origin+'/',name:SITE.name,inLanguage:['en','tr'],author:{'@id':person['@id']}};
 function layout(L,key,title,description,body,entity) {
   const {htmlLang:lang,switchLang}=L,home=key==='home',alt=home?homes:routes[key],path=alt[lang];
   const profile=home||key==='cv',url=SITE.origin+path;
-  const page = {'@type':profile?'ProfilePage':key==='projects'?'CollectionPage':'WebPage',url,name:title,description,inLanguage:lang,isPartOf:{'@id':site['@id']},mainEntity:entity||{'@id':person['@id']}};
+  const page = {'@type':profile?'ProfilePage':key==='projects'?'CollectionPage':'WebPage', '@id':url+'#page',author:{'@id':person['@id']},url,name:title,description,inLanguage:lang,isPartOf:{'@id':site['@id']},mainEntity:entity||{'@id':person['@id']}};
   const graph=[site,person,page];
+  if(home){
+    const services=['rescue','agents'].map(k=>serviceEntity(L,k,offerCopy(L.t,k)));
+    graph.push(...services);
+    page.mentions=services.map(s=>({'@id':s['@id']}));
+  }
   if(!home) graph.push({'@type':'BreadcrumbList',itemListElement:[SITE.name,title].map((name,i)=>({'@type':'ListItem',position:i+1,name,item:i?url:SITE.origin+L.path}))});
   return `${head(L,{path,title,description,alt,ogType:profile?'profile':'website'})}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>
@@ -467,6 +479,15 @@ function archive(L){
   return layout(L,'projects',t('Software, AI projects and open source contributions','Yazılım, yapay zekâ projeleri ve açık kaynak katkıları')+' | Cahit Karahan',t('Explore AI experiments, games, Blender models, WooCommerce projects and open source contributions.','Yapay zekâ deneylerimi, oyunlarımı, Blender modellerimi, WooCommerce projelerimi ve açık kaynak katkılarımı incele.'),body,{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',name:projectName(p,lang),position:i+1,url:new URL(projectUrl(p,lang),SITE.origin).href}))});
 }
 
+function serviceEntity({htmlLang:lang},key,c) {
+  const url=SITE.origin+routes[key][lang];
+  return {
+    '@type':'Service','@id':url+'#service',url,name:c.title,description:c.description,
+    provider:{'@id':person['@id']},mainEntityOfPage:{'@id':url+'#page'},
+    availableChannel:{'@type':'ServiceChannel',serviceUrl:url+'#contact',availableLanguage:['English','Turkish']}
+  };
+}
+
 function service(L,key){
   const {t,htmlLang:lang}=L, c=offerCopy(t,key),ai=key==='agents';
   const cta=link(mail(c.title,t('Hi Cahit,','Merhaba Cahit,')+'\n\n'+c.body),c.cta,'btn hot',ARROW);
@@ -477,15 +498,21 @@ function service(L,key){
       <h2>${t('How I work','Nasıl çalışıyorum')}<em>.</em></h2>
       <div>${c.steps.map(([name,text,repo])=>`<article class="offer"><h3>${repo?link(SITE.github+'/'+repo,name,'',ARROW):name}</h3><p>${text}</p></article>`).join('')}</div>
     </div>
-    <div class="example split">
+    <div id="evidence" class="example split">
       <img src="/assets/img/${ai?'llm-edge-bench.webp':'sancak/forest.jpg'}" width="1200" height="675" alt="${c.example}" loading="lazy">
       <div><h2>${c.example}</h2><p>${c.text}</p>
-        <div class="links">${ai?link(LIVE[2].url,t('Open editor','Editörü aç'),'textlink',ARROW):link(gameRepo+'/blob/main/tests/trade-save.test.mjs',t('Read the tests','Testleri incele'),'textlink',ARROW)}
+        <div class="links">${ai?link(LIVE[2].url,t('Open editor','Editörü aç'),'textlink',ARROW):link(saveTests,t('Read the tests','Testleri incele'),'textlink',ARROW)}
         ${link(ai?LIVE[2].src:paths[lang],ai?'GitHub':'Sancak')}</div></div>
     </div>
 ${ai?example(t)+'<div class="links">'+link(routes.lab[lang]+'#retiarius',t('Explore 150 measurements from Retiarius','Retiarius deneyinin 150 ölçümünü incele'))+link(routes.lab[lang]+'#jev-ish',t('How I tested Jev','Jev’i nasıl sınadım'))+'</div>':""}
+    <section class="section split" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">${ai?t('Testing an agent','Ajanı sınarken'):t('Before a handover','Projeyi devretmeden önce')}<em>.</em></h2>
+      <div>${c.questions.map(([q,a])=>`<article class="offer"><h3>${esc(q)}</h3><p>${esc(a)}</p></article>`).join('')}
+        <div class="links">${link(ai?routes.rescue[lang]:routes.agents[lang],ai?t('Help with deployment','Yayına alma desteği'):t('Help with AI agents','Yapay zekâ ajanları için destek'))}</div>
+      </div>
+    </section>
   </div>${contact(L)}`;
-  return layout(L,key,c.title+' | Cahit Karahan',c.description,body,{'@type':'Service',name:c.title,description:c.description,provider:{'@id':person['@id']},availableChannel:{'@type':'ServiceChannel',serviceUrl:SITE.origin+routes[key][lang]}});
+  return layout(L,key,c.title+' | Cahit Karahan',c.description,body,serviceEntity(L,key,c));
 }
 const pdf=lang=>`/assets/cahit-karahan-${lang}.pdf`;
 function resume(L){
@@ -511,6 +538,8 @@ function resume(L){
   return layout(L,'cv','Cahit Karahan | '+L.nav.cv+' · '+L.role,description,body);
 }
 
+// Pin the test lines so future edits to the game cannot change the cited example.
+const saveTests=gameRepo+'/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37';
 const pairs=[homes,...Object.values(routes)];
 for(const [lang,L] of Object.entries(T)){
   const renderers={home:homePage,lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
@@ -529,9 +558,49 @@ ${pairs.flatMap(pair=>Object.values(pair).map(path=>`  <url>
 ${Object.entries({...pair,'x-default':pair.en}).map(([lang,p])=>`    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE.origin}${p}"/>`).join('\n')}
   </url>`)).join('\n')}
 </urlset>`);
+// One short discovery file. Link to the same HTML a visitor reads, in both languages.
+function readingList({htmlLang:lang,t}) {
+  const titles = {
+    home: t('Portfolio and contact','Portfolyo ve iletişim'),
+    rescue: offerCopy(t,'rescue').title,
+    agents: offerCopy(t,'agents').title,
+    projects: t('Project archive, including experiments and contributions','Deneyler ve katkılar dahil proje arşivi'),
+    sancak: t('Sancak — browser game and save reliability','Sancak — tarayıcı oyunu ve kayıt güvenilirliği'),
+    city: t('Kentin Hikayeleri — leading an offline Android project','Kentin Hikayeleri — çevrimdışı Android uygulamasında ekip liderliği'),
+    studio: t('Freelance work — WooCommerce and Blender','Bağımsız işler — WooCommerce ve Blender'),
+    odyss: t('OdyssNet — neural architecture and MNIST experiments','OdyssNet — sinir ağı mimarisi ve MNIST deneyleri'),
+    lab: t('Research notebook and prototypes in progress','Araştırma notları ve geliştirme aşamasındaki prototipler'),
+    journey: t('Independent work and project history','Bağımsız çalışmalar ve proje geçmişi'),
+    cv: t('Résumé and technical skills','Özgeçmiş ve teknik beceriler')
+  };
+  return Object.entries(titles).map(([key,title])=>{
+    const path=(key==='home'?homes:routes[key])[lang];
+    return `- [${title}](${SITE.origin}${path})`;
+  }).join('\n');
+}
+out('llms.txt',`# ${SITE.name}
+
+> Independent full-stack engineer and AI researcher in Ankara, Türkiye. Cahit takes over unfinished web apps, resolves deployment failures and builds AI agent harnesses and evaluations. He works in English and Turkish.
+
+## English
+
+${readingList(T.en)}
+
+## Türkçe
+
+${readingList(T.tr)}
+
+## Source code and demos
+
+- [Sancak — overlapping saves and failed writes](${saveTests})
+- [LLM Edge Bench — evaluation editor](${LIVE[2].url})
+- [LLM Edge Bench — source code](${LIVE[2].src})
+- [OdyssNet — source code](${RESEARCH_FEATURE.url})
+- [${SITE.name} on GitHub](${SITE.github})
+`);
 out('robots.txt',`User-agent: *
-Allow: /
 Disallow: /hermes/
+Allow: /
 
 Sitemap: ${SITE.origin}/sitemap.xml
 `);

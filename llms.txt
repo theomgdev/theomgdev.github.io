@@ -1,0 +1,39 @@
+# Cahit Karahan
+
+> Independent full-stack engineer and AI researcher in Ankara, Türkiye. Cahit takes over unfinished web apps, resolves deployment failures and builds AI agent harnesses and evaluations. He works in English and Turkish.
+
+## English
+
+- [Portfolio and contact](https://theomgdev.github.io/)
+- [Software project rescue & deployment](https://theomgdev.github.io/project-rescue/)
+- [AI agent development, prompt engineering & LLM evaluation](https://theomgdev.github.io/ai-engineering/)
+- [Project archive, including experiments and contributions](https://theomgdev.github.io/projects/)
+- [Sancak — browser game and save reliability](https://theomgdev.github.io/projects/sancak/)
+- [Kentin Hikayeleri — leading an offline Android project](https://theomgdev.github.io/projects/kentin-hikayeleri/)
+- [Freelance work — WooCommerce and Blender](https://theomgdev.github.io/projects/freelance/)
+- [OdyssNet — neural architecture and MNIST experiments](https://theomgdev.github.io/odyssnet/)
+- [Research notebook and prototypes in progress](https://theomgdev.github.io/lab/)
+- [Independent work and project history](https://theomgdev.github.io/story/)
+- [Résumé and technical skills](https://theomgdev.github.io/cv/)
+
+## Türkçe
+
+- [Portfolyo ve iletişim](https://theomgdev.github.io/tr/)
+- [Yarım kalan yazılım projelerini tamamlama ve yayına alma](https://theomgdev.github.io/tr/proje-kurtarma/)
+- [Yapay zekâ ajanları, prompt mühendisliği ve LLM testleri](https://theomgdev.github.io/tr/yapay-zeka/)
+- [Deneyler ve katkılar dahil proje arşivi](https://theomgdev.github.io/tr/projeler/)
+- [Sancak — tarayıcı oyunu ve kayıt güvenilirliği](https://theomgdev.github.io/tr/projeler/sancak/)
+- [Kentin Hikayeleri — çevrimdışı Android uygulamasında ekip liderliği](https://theomgdev.github.io/tr/projeler/kentin-hikayeleri/)
+- [Bağımsız işler — WooCommerce ve Blender](https://theomgdev.github.io/tr/projeler/bagimsiz-isler/)
+- [OdyssNet — sinir ağı mimarisi ve MNIST deneyleri](https://theomgdev.github.io/tr/odyssnet/)
+- [Araştırma notları ve geliştirme aşamasındaki prototipler](https://theomgdev.github.io/tr/laboratuvar/)
+- [Bağımsız çalışmalar ve proje geçmişi](https://theomgdev.github.io/tr/hikayem/)
+- [Özgeçmiş ve teknik beceriler](https://theomgdev.github.io/tr/ozgecmis/)
+
+## Source code and demos
+
+- [Sancak — overlapping saves and failed writes](https://github.com/theomgdev/sancak/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37)
+- [LLM Edge Bench — evaluation editor](https://theomgdev.github.io/llm-edge-bench/)
+- [LLM Edge Bench — source code](https://github.com/theomgdev/llm-edge-bench)
+- [OdyssNet — source code](https://github.com/theomgdev/OdyssNet)
+- [Cahit Karahan on GitHub](https://github.com/theomgdev)
