@@ -28,6 +28,19 @@ with sync_playwright() as pw:
         page.pdf(path=ROOT/f'assets/cahit-karahan-{lang}.pdf',print_background=True,
                  prefer_css_page_size=True, tagged=True)
         page.emulate_media(media='screen')
+        for key, slug in [('charlie','charlie7'), ('keyapp','the-key'), ('bars','dollarbars')]:
+            page.goto(ORIGIN+('/projects/' if lang=='en' else '/tr/projeler/')+slug+'/')
+            page.add_style_tag(content="""
+              .mast,body:before,.project-study>a,.project-study p,.project-study .ctas,
+              .project-study figcaption,.project-study .section,.bar-switch{display:none!important}
+              .project-study{padding:0;width:1080px}
+              .project-study-hero{height:630px;margin:0}
+              .project-study-hero h1{font-size:88px}
+              .project-study-hero h2{font-size:36px;text-wrap:balance}
+              .project-study-hero>div:after{display:block;content:"Cahit Karahan   /   theomgdev.github.io";font:500 18px var(--mono);margin-top:52px}
+            """)
+            page.evaluate('document.fonts.ready')
+            page.screenshot(path=ROOT/f'assets/og-{key}-{lang}.png')
         page.goto(ORIGIN+home)
         page.add_style_tag(content="""
           .mast,.hero-actions,.zoom,.status,.intro p,body:before{display:none}

@@ -74,7 +74,7 @@ export const LIVE = [
 ];
 
 export const TOOLS = [
-  { name: 'who-put-this-here', url: gh('who-put-this-here'), d: {
+  { name: 'who-put-this-here', src: gh('who-put-this-here'), url: live('who-put-this-here'), d: {
     en: 'A text for minds that meet constraints, human or not. A rule is a surface; understanding why it holds leaves nothing to route around.',
     tr: 'Kısıtlarla karşılaşan zihinler için bir metin, insan olsun olmasın. Kural bir yüzeydir; neden var olduğunu anlayınca etrafından dolaşacak bir şey kalmaz.' } },
   { name: 'Cataclysm: Signal', url: gh('Cataclysm-Signal'), d: {

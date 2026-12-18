@@ -12,7 +12,7 @@ root = Path(__file__).resolve().parent.parent
 base = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173/'
 origin = 'https://theomgdev.github.io'
 pages = [urlparse(n.text).path for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-assert len(set(pages)) == len(pages) == 22
+assert len(set(pages)) == len(pages) == 28
 errors = []
 anchors = {}
 links = set()
@@ -111,8 +111,16 @@ with sync_playwright() as pw:
         assert not page.is_visible('dialog')
         assert page.locator('#contact a[href^="mailto:"]').count()==4
         assert page.eval_on_selector('canvas','c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(v=>v)')
+        assert page.locator('.build-notes article').count()==3
+        for slug in ['charlie7','the-key','dollarbars']:
+            visit(archive+slug+'/')
+            assert page.locator('.measure').is_visible()
+            assert page.locator('.project-study a[href^="mailto:"]').count()==1
+        for index, size in [(1,12),(0,6)]:
+            page.locator('.bar-switch button').nth(index).click()
+            assert page.locator('.bar-grid i').count()==size
         visit(archive+'?filter=demo')
-        assert page.locator('.record:visible').count()==7
+        assert page.locator('.record:visible').count()==11
         page.click('[data-filter="all"]')
         assert page.locator('.record:visible').count()==72
         page.click('[data-filter="wip"]')

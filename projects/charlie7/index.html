@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charlie7 — Predicting text without a neural net | Cahit Karahan</title>
+<meta name="description" content="I rebuilt my 2024 statistical language model. Train it in a tab or compare its predictions with the original rule on Tiny Shakespeare.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://theomgdev.github.io/projects/charlie7/">
+<link rel="describedby" href="/llms.txt" type="text/plain">
+<link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/charlie7/">
+<link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/charlie7/">
+<link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/charlie7/">
+<meta name="author" content="Cahit Karahan">
+<link rel="me" href="https://github.com/theomgdev">
+<meta name="theme-color" content="#f8f7f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cahit Karahan">
+<meta property="og:title" content="Charlie7 — Predicting text without a neural net | Cahit Karahan">
+<meta property="og:description" content="I rebuilt my 2024 statistical language model. Train it in a tab or compare its predictions with the original rule on Tiny Shakespeare.">
+<meta property="og:url" content="https://theomgdev.github.io/projects/charlie7/">
+<meta property="og:image" content="https://theomgdev.github.io/assets/og-charlie-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Charlie7 — Predicting text without a neural net | Cahit Karahan">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Charlie7 — Predicting text without a neural net | Cahit Karahan">
+<meta name="twitter:description" content="I rebuilt my 2024 statistical language model. Train it in a tab or compare its predictions with the original rule on Tiny Shakespeare.">
+<meta name="twitter:image" content="https://theomgdev.github.io/assets/og-charlie-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=81f05218">
+<link rel="stylesheet" href="/assets/studies.css?v=a7a4081a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theomgdev.github.io/#website","url":"https://theomgdev.github.io/","name":"Cahit Karahan","inLanguage":["en","tr"],"author":{"@id":"https://theomgdev.github.io/#person"}},{"@type":"Person","@id":"https://theomgdev.github.io/#person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","alternateName":"theomgdev","jobTitle":"Senior Full-Stack Engineer","email":"cksoftwaresystems@gmail.com","homeLocation":{"@type":"City","name":"Ankara","containedInPlace":{"@type":"Country","name":"Türkiye"}},"knowsLanguage":["en","tr"],"sameAs":["https://github.com/theomgdev","https://www.linkedin.com/in/omgdev/","https://www.instagram.com/dynamitemuhendis/","https://www.youtube.com/@cahitkarahan2720","https://x.com/dynamicmuhendis","https://www.cgtrader.com/designers/omgdev","https://www.r10.net/profil/153056-omgdev.html"],"knowsAbout":["Software project rescue","Web application deployment","AI agents","LLM evaluation","PyTorch","CUDA","React","WebGL","Node.js","Prompt engineering","Blender","WooCommerce"]},{"@type":"WebPage","@id":"https://theomgdev.github.io/projects/charlie7/#page","author":{"@id":"https://theomgdev.github.io/#person"},"url":"https://theomgdev.github.io/projects/charlie7/","name":"Charlie7 — Predicting text without a neural net | Cahit Karahan","description":"I rebuilt my 2024 statistical language model. Train it in a tab or compare its predictions with the original rule on Tiny Shakespeare.","inLanguage":"en","isPartOf":{"@id":"https://theomgdev.github.io/#website"},"mainEntity":{"@type":"SoftwareSourceCode","name":"Charlie7","codeRepository":"https://github.com/theomgdev/Charlie7","url":"https://theomgdev.github.io/Charlie7/","description":"I rebuilt my 2024 statistical language model. Train it in a tab or compare its predictions with the original rule on Tiny Shakespeare.","author":{"@id":"https://theomgdev.github.io/#person"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cahit Karahan","item":"https://theomgdev.github.io/"},{"@type":"ListItem","position":2,"name":"Charlie7 — Predicting text without a neural net | Cahit Karahan","item":"https://theomgdev.github.io/projects/charlie7/"}]}]}</script>
+</head><body class="charlie"><a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+  <a href="/" class="logo" aria-label="Cahit Karahan"><svg viewBox="0 0 75 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg></a>
+  <nav id="menu" aria-label="Main">
+    <a href="/#work">Work</a><a href="/#services">Services</a>
+    <a href="/story/">My story</a>
+    <a href="/cv/">Résumé <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
+  </nav>
+  <div class="actions"><div class="lang"><b aria-current="true">en</b><span>/</span><a lang="tr" hreflang="tr" href="/tr/projeler/charlie7/" aria-label="Türkçe">tr</a></div>
+  <a href="/#contact" class="btn pri">Let’s talk <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
+  <button id="hamburger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></div>
+</header>
+<main id="main"><article class="wrap project-study">
+    <a class="tag" href="/projects/">← Projects</a>
+    <div class="project-study-hero"><div><div class="tag">2024 → 2026 · JavaScript</div><h1>Charlie7<em>.</em></h1>
+    <h2>How much can you learn from repetition?</h2><p>In 2024 I wrote a program that looked backwards for a familiar pattern. I came back to it with a question. When a phrase has only appeared once, how much should you trust it?</p>
+    <div class="ctas"><a href="https://theomgdev.github.io/Charlie7/" class="btn hot">Train Charlie7 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="https://github.com/theomgdev/Charlie7" class="textlink">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div>
+    <figure><div class="measure"><div><span>2024 rule, reconstructed</span><strong>4.7376</strong></div><i style="width:100%"></i><div><span>Frozen model</span><strong>2.1185</strong></div><i style="width:44.716734211415066%"></i><div><span>Learning during the test</span><strong>1.9576</strong></div><i style="width:41.32049983113813%"></i><small>Bits per character · lower is better</small></div><figcaption>Tiny Shakespeare · LF line endings · 64 characters of initial context · v2.1.1</figcaption></figure></div>
+    <div class="section split"><h2>Why I report two scores</h2><div><p>Charlie7 mixes short and long contexts, backing off when the evidence gets thin. I trained it on the first 1,003,854 characters of Tiny Shakespeare and scored the final 111,540. The frozen run keeps its training fixed. The adaptive run predicts each character before learning from it. It gets new evidence as it reads, so I keep that result separate.</p>
+    <div class="links"><a href="https://github.com/theomgdev/Charlie7/blob/8712bbd/bench/run.js" class="textlink">Test harness <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="https://github.com/theomgdev/Charlie7/blob/8712bbd/bench/baselines.js" class="textlink">Baselines <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div></div>
+    <div class="ctas"><a href="mailto:cksoftwaresystems@gmail.com?subject=Charlie7%20%C2%B7%20Talk%20about%20model%20evaluation&amp;body=" class="btn hot">Talk about model evaluation <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="/odyssnet/" class="textlink">Explore my recurrent neural model <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  </article></main><footer class="wrap site"><div>© 2026 Cahit Karahan</div><a href="https://github.com/theomgdev/theomgdev.github.io">Site source <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a href="/">Home</a></footer>
+<script src="/assets/site.js?v=fe912116" defer></script></body></html>

@@ -12,6 +12,7 @@ import { chapters, atlas, desk } from './journey.mjs';
 import { offerCopy, timeline } from './story.mjs';
 import { example } from './example.mjs';
 import { SITE, RESEARCH_FEATURE, LIVE, STACK } from './content.mjs';
+import { study, studies } from './cases.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s); };
@@ -24,7 +25,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>';
 function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile', gameImage = false }) {
   const url = SITE.origin + path;
-  const feature = ['journey','city','studio','lab'].find(k=>routes[k][L.htmlLang]===path);
+  const feature = ['journey','city','studio','lab',...studies].find(k=>routes[k][L.htmlLang]===path);
   const og = gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
@@ -174,6 +175,7 @@ ${header(L, false, other)}
     ${s('use', '05', O.s5, O.s5h, O.s5p)}
     <figure class="code"><pre><code>${hl(ODYSS_CODE)}</code></pre><figcaption>${O.codeCap}</figcaption></figure>
     <p class="more">${O.more}</p>
+    <p class="more">${L.t('I now work on knowledge tables shared across GPU memory, RAM and disk, and on training by distillation and preference feedback.','Şimdi GPU belleği, RAM ve disk arasında paylaşılan bilgi tabloları, damıtma ve tercih verisiyle eğitim üzerine çalışıyorum.')} <a href="${F.url}/blob/main/CHANGELOG.md">OdyssNet 4.4.0 ↗</a> · <a href="${routes.charlie[lang]}">Charlie7 →</a></p>
     <div class="ctas"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}#contact">${L.nav.contact}</a></div>
   </div>
 </section>
@@ -225,6 +227,7 @@ ${header(L,false,other)}
     ${sec('world','01',C.chapter,C.heading,'')}
     ${C.chapters.slice(0,2).map(([h,p],i)=>`<article class="sk-scene"><figure class="cy">${i?shot('forest',C.grove):shot('river',C.river)}</figure><div><h3>${h}</h3><p>${p}</p></div></article>`).join('')}
     <article class="sk-close"><h3>${C.chapters[2][0]}</h3><p>${C.chapters[2][1]}</p><p>${C.note}</p>
+      <p>${L.t('Sail between harbours, join a guild and follow your family history. You can also play offline after the first load and export your save to another device.','Limanlar arasında ticaret yap, bir loncaya katıl ve ailenin geçmişini izle. İlk yüklemeden sonra çevrimdışı oynayabilir, oyun kaydını başka bir cihaza taşıyabilirsin.')}</p>
       <div class="ctas">${play}<a class="btn" href="${L.path}#work">${C.back}</a></div>
     </article>
   </div></section>
@@ -297,6 +300,7 @@ function layout(L,key,title,description,body,entity) {
   }
   if(!home) graph.push({'@type':'BreadcrumbList',itemListElement:[SITE.name,title].map((name,i)=>({'@type':'ListItem',position:i+1,name,item:i?url:SITE.origin+L.path}))});
   return `${head(L,{path,title,description,alt,ogType:profile?'profile':'website'})}
+${home||studies.includes(key)?`<link rel="stylesheet" href="/assets/studies.css?v=${ver('assets/studies.css')}">`:''}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>
 </head><body class="${key}">${header(L,home,alt[switchLang])}
 <main id="main">${body}</main>${footer(L)}`;
@@ -338,7 +342,7 @@ function homePage(L) {
     <dialog id="art"><button class="zoom" autofocus aria-label="${t('Close','Kapat')}">×</button><img loading="lazy" src="/assets/img/island.webp" width="1254" height="1254" alt="${t('Castle above the circuits','Devrelerin üzerindeki kale')}"></dialog>
   </section>
   <div class="wrap facts">
-  ${[['17',t('Years coding','Yıldır kod yazıyorum'),'#about'],['2017',t('Android release','Android oyunu'),routes.journey[lang]+'#well'],[String(projects.length),t('Projects & WIP','Proje ve deney'),routes.projects[lang]],['7',t('Live demos','Canlı demo'),routes.projects[lang]+'?filter=demo']].map(([n,label,url])=>`<a href="${url}"><strong>${n}</strong><span>${label}</span></a>`).join('')}
+  ${[['17',t('Years coding','Yıldır kod yazıyorum'),'#about'],['2017',t('Android release','Android oyunu'),routes.journey[lang]+'#well'],[String(projects.length),t('Projects & WIP','Proje ve deney'),routes.projects[lang]],[String(projects.filter(p=>p.demo).length),t('Live sites','Yayındaki siteler'),routes.projects[lang]+'?filter=demo']].map(([n,label,url])=>`<a href="${url}"><strong>${n}</strong><span>${label}</span></a>`).join('')}
   </div>`;
   const features=`<section class="wrap section" id="work"><span id="live"></span><span id="research"></span>
     <div class="section-head"><h2>${t('Selected work','Öne çıkan işler')}<em>.</em></h2>${link(routes.projects[lang],t('All projects','Tüm projeler')+` (${projects.length})`)}</div>
@@ -351,6 +355,10 @@ function homePage(L) {
         <div class="tag">${tag}</div><h3>${link(href,p.name,'project-title',ARROW)}</h3><p>${p.d[lang]}</p>
         <div class="links">${p.page?link(href,t('Read the story','Detayları oku')):''}${p.demo?link(p.demo,i===1?t('Play','Oyna'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${link(p.url,'GitHub','textlink',ARROW)}</div>
       </article>`;
+    }).join('')}</div>
+    <div class="build-notes">${[['Charlie7','2024 → 2026 · NLP'],['The Key','2023 → 2026 · Android'],['Basira','Python · MotionMap']].map(([name,tag])=>{
+      const p=projects.find(p=>p.name===name);
+      return `<article><div class="tag">${tag}</div><h3>${link(p.page?routes[p.page][lang]:p.demo,name,'project-title')}</h3><p>${p.d[lang]}</p></article>`;
     }).join('')}</div>
     <script defer src="/assets/core.js?v=${ver('assets/core.js')}"></script>
     ${preview(L,routes.studio[lang],arrow)}
@@ -457,13 +465,13 @@ const projectName = (p,lang)=>lang==='tr' && p.localized ? p.localized : p.name;
 
 function archive(L){
   const {t,htmlLang:lang}=L;
-  const filters = {all:['All','Tümü'],wip:['Prototypes · WIP','Prototipler · WIP'],earlier:['Earlier work','Eski işler'],...categories,demo:['Live demos','Canlı demolar']};
+  const filters = {all:['All','Tümü'],wip:['Prototypes · WIP','Prototipler · WIP'],earlier:['Earlier work','Eski işler'],...categories,demo:['Live sites','Yayındaki siteler']};
   const list=projects.map((p,i)=>{
     const href=projectUrl(p,lang);
     return `<article class="record" data-group="${p.group}${p.wip?' wip':p.fragment||p.page==='city'?' earlier':''}${p.demo?' demo':''}">
       <div class="tag">${p.wip?'<b class="wip">WIP</b> ':''}${t(...categories[p.group])}${p.year?' · '+p.year:''}</div>
       <div><h2><a href="${href}">${projectName(p,lang)}</a></h2><p>${p.d[lang]}</p>${p.stack?'<small class="tools-used">'+p.stack+'</small>':''}</div>
-      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.demo,t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
+      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.demo,p.name==='who-put-this-here'?t('Read','Oku'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
     </article>`;
   }).join('');
   const body=`<section class="wrap section">
@@ -503,6 +511,7 @@ function service(L,key){
       <div><h2>${c.example}</h2><p>${c.text}</p>
         <div class="links">${ai?link(LIVE[2].url,t('Open editor','Editörü aç'),'textlink',ARROW):link(saveTests,t('Read the tests','Testleri incele'),'textlink',ARROW)}
         ${link(ai?LIVE[2].src:paths[lang],ai?'GitHub':'Sancak')}</div></div>
+    <div class="links">${ai?link(routes.charlie[lang],t('Charlie7 · Compare model scores','Charlie7 · Model sonuçlarını karşılaştır'))+link('https://theomgdev.github.io/basira/',t('Basira · Try MotionMap','Basira · MotionMap’i dene')):link(routes.keyapp[lang],t('The Key · Rebuilding an Android app','The Key · Android uygulamasını yeniden kurmak'))+link(routes.bars[lang],t('DollarBars · Explore the chart','DollarBars · Grafiği incele'))}</div>
     </div>
 ${ai?example(t)+'<div class="links">'+link(routes.lab[lang]+'#retiarius',t('Explore 150 measurements from Retiarius','Retiarius deneyinin 150 ölçümünü incele'))+link(routes.lab[lang]+'#jev-ish',t('How I tested Jev','Jev’i nasıl sınadım'))+'</div>':""}
     <section class="section split" id="questions" aria-labelledby="questions-title">
@@ -527,10 +536,13 @@ function resume(L){
     ${timeline(L).map(([year,name,text,url])=>`<article><span>${year}</span><div><h3>${url?link(url,name,'',ARROW):name}</h3><p>${text}</p></div></article>`).join('')}
     <h2>${t('Current engineering projects','Güncel mühendislik projeleri')}</h2>
     ${[
-      ['agents','LLM Edge Bench',t('Built branching tests for multi-turn model recovery. I design agent instructions with Keel and model fallback policies for Hermes and OmniRoute.','Modellerin hatadan dönüşünü ölçen dallı testler geliştirdim. Keel ile ajan talimatları, Hermes ve OmniRoute için yedek model kuralları tasarlıyorum.')],
+      ['agents','LLM Edge Bench',t('Built blind model comparisons and rubric scoring. I design fallback policies for Hermes and OmniRoute.','Kör model karşılaştırması ve ölçüt bazlı puanlama geliştirdim. Hermes ve OmniRoute için yedek model kuralları tasarlıyorum.')],
       ['sancak','Sancak',t('Built a procedural WebGL role-playing game. I fixed overlapping saves and wrote regression tests to protect player progress.','WebGL ile prosedürel bir rol yapma oyunu geliştirdim. Çakışan kayıt isteklerini düzelttim ve oyuncunun ilerlemesini koruyan regresyon testleri yazdım.')],
-      ['odyss','OdyssNet',t('Designed a recurrent PyTorch architecture. One experiment reached 89.89% accuracy on MNIST with 634 parameters.','PyTorch ile tekrarlayan bir sinir ağı mimarisi tasarladım. Bir deneyde 634 parametreyle MNIST’te %89,89 doğruluğa ulaştım.')]
-    ].map(([key,name,text])=>`<article><a href="${routes[key][lang]}">${name}</a><p>${text}</p></article>`).join('')}
+      ['odyss','OdyssNet',t('Designed a recurrent PyTorch architecture. One experiment reached 89.89% accuracy on MNIST with 634 parameters.','PyTorch ile tekrarlayan bir sinir ağı mimarisi tasarladım. Bir deneyde 634 parametreyle MNIST’te %89,89 doğruluğa ulaştım.')],
+      ['charlie','Charlie7',t('Rebuilt my statistical language model and measured prediction cost on Tiny Shakespeare.','İstatistiksel dil modelimi yeniden kurup Tiny Shakespeare üzerinde tahmin maliyetini ölçtüm.')],
+      ['bars','DollarBars',t('Built market replay, a scripting environment and simulated trading in a browser.','Tarayıcıda seans tekrarı, betik ortamı ve sanal işlem altyapısı kurdum.')],
+      ['basira','Basira',t('Used motion to prioritise screen regions for OCR in Python.','Python ile hareketli ekran bölgelerine metin tanımada öncelik verdim.')]
+    ].map(([key,name,text])=>`<article><a href="${key==='basira'?'https://theomgdev.github.io/basira/':routes[key][lang]}">${name}</a><p>${text}</p></article>`).join('')}
     <h2>${t('Technical skills','Teknik beceriler')}</h2>
     ${STACK.map(({k,v})=>`<article><span>${k[lang]}</span><p>${v}</p></article>`).join('')}
     <div class="ctas">${link(routes.journey[lang],t('All milestones','Yolculuğum'))}${link(routes.projects[lang],t('Project archive','Proje arşivi'))}</div>
@@ -543,6 +555,7 @@ const saveTests=gameRepo+'/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/t
 const pairs=[homes,...Object.values(routes)];
 for(const [lang,L] of Object.entries(T)){
   const renderers={home:homePage,lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
+  for (const key of studies) renderers[key]=()=>study(L,key,{link,layout,mail,ver});
   for(const [key,render] of Object.entries(renderers)){
     const path=(key==='home'?homes:routes[key])[lang];
     out(path.slice(1)+'index.html',render(L,key));
@@ -566,6 +579,9 @@ function readingList({htmlLang:lang,t}) {
     agents: offerCopy(t,'agents').title,
     projects: t('Project archive, including experiments and contributions','Deneyler ve katkılar dahil proje arşivi'),
     sancak: t('Sancak — browser game and save reliability','Sancak — tarayıcı oyunu ve kayıt güvenilirliği'),
+    charlie:t('Charlie7 — statistical language modelling','Charlie7 — istatistiksel dil modelleme'),
+    keyapp:t('The Key — Android planner rebuild','The Key — Android planlayıcıyı yenilemek'),
+    bars:t('DollarBars — market replay and simulated trading','DollarBars — seans tekrarı ve sanal işlemler'),
     city: t('Kentin Hikayeleri — leading an offline Android project','Kentin Hikayeleri — çevrimdışı Android uygulamasında ekip liderliği'),
     studio: t('Freelance work — WooCommerce and Blender','Bağımsız işler — WooCommerce ve Blender'),
     odyss: t('OdyssNet — neural architecture and MNIST experiments','OdyssNet — sinir ağı mimarisi ve MNIST deneyleri'),

@@ -17,8 +17,8 @@ export function timeline({t,htmlLang:lang}) {
       t('Co-created an online magazine with automated editorial selection. Extended that work to multilingual recommendations and author statistics.','İçerik seçimini otomatikleştirdiğimiz internet dergisinin kurucularından biriydim. Devamında çok dilli öneriler ve yazar istatistikleri geliştirdim.'),history+'#publishing'],
     [t('Open source','Açık kaynak'),'LifeEngine · 2021',
       t('Contributed procedural walls generated with Perlin noise. The project maintainer merged my implementation.','Perlin gürültüsüyle doğal görünümlü duvarlar üreten algoritmayı yazdım. Katkım ana projeye alındı.'),history+'#life'],
-    [t('Maintenance','Bakım'),'The Key · 2023',
-      t('Fixed an Android storage permission crash in my Java goal planner.','Java ile yazdığım hedef planlama uygulamasında Android depolama izninden kaynaklanan çökme hatasını giderdim.'),history+'#mobile'],
+    [t('App revival','Yenileme'),'The Key · 2023 → 2026',
+      t('Fixed a storage permission crash in my Java planner. Three years later I rebuilt it with a weekly review and a 91% smaller APK.','Java planlayıcımdaki depolama izni hatasını çözdüm. Üç yıl sonra haftalık değerlendirme ekleyip APK boyutunu %91 küçülttüm.'),routes.keyapp[lang]],
   ];
 }
 

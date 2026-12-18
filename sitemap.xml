@@ -132,4 +132,40 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/sancak/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/sancak/"/>
   </url>
+  <url>
+    <loc>https://theomgdev.github.io/projects/charlie7/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/charlie7/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/charlie7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/charlie7/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/projeler/charlie7/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/charlie7/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/charlie7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/charlie7/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/projects/the-key/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/the-key/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/the-key/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/the-key/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/projeler/the-key/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/the-key/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/the-key/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/the-key/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/projects/dollarbars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/dollarbars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/dollarbars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/dollarbars/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/projeler/dollarbars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/dollarbars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/dollarbars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/dollarbars/"/>
+  </url>
 </urlset>
