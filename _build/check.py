@@ -12,7 +12,7 @@ root = Path(__file__).resolve().parent.parent
 base = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173/'
 origin = 'https://theomgdev.github.io'
 pages = [urlparse(n.text).path for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-assert len(set(pages)) == len(pages) == 28
+assert len(set(pages)) == len(pages) == 30
 errors = []
 anchors = {}
 links = set()
@@ -41,6 +41,8 @@ with sync_playwright() as pw:
     for home in ['/', '/tr/']:
         static.goto(urljoin(base, home))
         data = json.loads(static.locator('script[type="application/ld+json"]').text_content())['@graph']
+        teamwork = '/teams/' if home=='/' else '/tr/ekiple-calisma/'
+        assert static.locator('.hero-actions a[href="'+teamwork+'"]').count()==1
         services = [obj for obj in data if obj['@type']=='Service']
         assert len(services)==2
         for service in services:
@@ -54,6 +56,17 @@ with sync_playwright() as pw:
             assert static.locator('#questions article').count()==3
             assert static.locator('#evidence a').first.get_attribute('href') in entries
             assert static.locator('#contact a[href^="mailto:"]').count()
+        static.goto(urljoin(base,teamwork))
+        assert static.locator('#lead a[href*="kentin-hikayeleri"]').count()==1
+        assert static.locator('a[href*="/pull/"]').count()==2
+        counts=[]
+        for i in range(3):
+            static.locator('label[for="width-%d"]'%i).click()
+            assert static.locator('.wall-view:visible').count()==1
+            counts.append(int(static.locator('.wall-view:visible b').inner_text().split()[0]))
+        assert 0 < counts[0] < counts[1] < counts[2] < 54*36
+        static.keyboard.press('ArrowLeft')
+        assert static.locator('#width-1').is_checked()
     static.close()
     print('Crawl policy, sitemap, llms.txt and four JS-free service pages passed')
     page = browser.new_page(reduced_motion='reduce')

@@ -41,9 +41,18 @@ with sync_playwright() as pw:
             """)
             page.evaluate('document.fonts.ready')
             page.screenshot(path=ROOT/f'assets/og-{key}-{lang}.png')
+        page.goto(ORIGIN+('/teams/' if lang=='en' else '/tr/ekiple-calisma/'))
+        page.add_style_tag(content="""
+          .mast,.team-intro .links,.team-intro p,.walls figcaption,.team-page section,body:before{display:none}
+          .team-intro{height:630px;padding:0}
+          .team-intro h1{font-size:84px}
+          .team-intro>div:after{display:block;content:"theomgdev.github.io";font:500 20px var(--mono);margin-top:40px}
+        """)
+        page.evaluate('document.fonts.ready')
+        page.screenshot(path=ROOT/f'assets/og-teams-{lang}.png')
         page.goto(ORIGIN+home)
         page.add_style_tag(content="""
-          .mast,.hero-actions,.zoom,.status,.intro p,body:before{display:none}
+          .mast,.hero-actions,.intro>.socials,.zoom,.status,.intro p,body:before{display:none}
           .hero{width:1100px;padding:0;height:630px}
           .hero h1{font-size:118px}
           .hero h2{font-size:28px;max-width:24ch;text-wrap:balance}

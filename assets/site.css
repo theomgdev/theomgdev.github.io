@@ -78,6 +78,9 @@ button{cursor:pointer}
 .hero .btn{min-height:56px;gap:23px;font-size:1rem}
 .hero .btn:hover svg{transform:translateY(3px)}
 .socials{gap:21px}
+.intro>.socials{margin-top:1.35rem}
+.hero-actions .textlink{font-size:.94rem}
+@media print{.resume h2 svg{display:none}}
 .socials a{display:grid;place-items:center;min-width:28px;min-height:44px}
 .socials svg{width:25px;height:25px}
 .island{position:relative;isolation:isolate;background:var(--paper)}

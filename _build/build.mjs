@@ -13,6 +13,7 @@ import { offerCopy, timeline } from './story.mjs';
 import { example } from './example.mjs';
 import { SITE, RESEARCH_FEATURE, LIVE, STACK } from './content.mjs';
 import { study, studies } from './cases.mjs';
+import { teamPage } from './teams.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s); };
@@ -25,7 +26,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>';
 function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile', gameImage = false }) {
   const url = SITE.origin + path;
-  const feature = ['journey','city','studio','lab',...studies].find(k=>routes[k][L.htmlLang]===path);
+  const feature = ['journey','city','studio','lab','teams',...studies].find(k=>routes[k][L.htmlLang]===path);
   const og = gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
@@ -285,7 +286,7 @@ const person={
   alternateName:SITE.handle,jobTitle:'Senior Full-Stack Engineer', email:SITE.email,
   homeLocation:{'@type':'City',name:'Ankara',containedInPlace:{'@type':'Country',name:'Türkiye'}},
   knowsLanguage:['en','tr'],sameAs:[SITE.github,SITE.linkedin,SITE.instagram,SITE.youtube,SITE.x,shop,trades],
-  knowsAbout:['Software project rescue','Web application deployment','AI agents','LLM evaluation','PyTorch','CUDA','React','WebGL','Node.js','Prompt engineering','Blender','WooCommerce']
+  knowsAbout:['Software project rescue','Technical leadership','Programming education','Web application deployment','AI agents','LLM evaluation','PyTorch','CUDA','React','WebGL','Node.js','Prompt engineering','Blender','WooCommerce']
 };
 const site={'@type':'WebSite','@id':SITE.origin+'/#website',url:SITE.origin+'/',name:SITE.name,inLanguage:['en','tr'],author:{'@id':person['@id']}};
 function layout(L,key,title,description,body,entity) {
@@ -300,6 +301,7 @@ function layout(L,key,title,description,body,entity) {
   }
   if(!home) graph.push({'@type':'BreadcrumbList',itemListElement:[SITE.name,title].map((name,i)=>({'@type':'ListItem',position:i+1,name,item:i?url:SITE.origin+L.path}))});
   return `${head(L,{path,title,description,alt,ogType:profile?'profile':'website'})}
+${key==='teams'?`<link rel="stylesheet" href="/assets/teams.css?v=${ver('assets/teams.css')}">`:''}
 ${home||studies.includes(key)?`<link rel="stylesheet" href="/assets/studies.css?v=${ver('assets/studies.css')}">`:''}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>
 </head><body class="${key}">${header(L,home,alt[switchLang])}
@@ -332,8 +334,9 @@ function homePage(L) {
       <div class="status">${t('Available for work','Yeni işlere açığım')}</div>
       <h1>Cahit<br>Karahan<em>.</em></h1>
       <h2>${L.role}</h2>
-      <p>${t('I taught myself to code at 12. As an independent engineer, I build AI agents, lead product development and get stalled projects live.','12 yaşımda kendi kendime kod yazmayı öğrendim. Bağımsız çalışıyorum. Yapay zekâ ajanları geliştiriyor, teknik ekiplere liderlik ediyor ve yarım kalan projeleri yayına alıyorum.')}</p>
-      <div class="hero-actions">${link('#work',t('View projects','Projeleri incele'),'btn hot',down)}<div class="socials">${socials}</div></div>
+      <p>${t('I taught myself to code at 12. I build AI agents independently and help teams ship stalled software. I led a mobile project and taught programming to about 20 students.','12 yaşımda kendi kendime kod yazmayı öğrendim. Bağımsız olarak yapay zekâ ajanları geliştiriyor, ekiplerle yarım kalan projeleri yayına alıyorum. Bir mobil projede ekibe liderlik ettim, yaklaşık 20 öğrenciye programlama öğrettim.')}</p>
+      <div class="hero-actions">${link('#work',t('View projects','Projeleri incele'),'btn hot',down)}${link(routes.teams[lang],t('How I work with teams','Ekiple nasıl çalışıyorum?'))}</div>
+      <div class="socials">${socials}</div>
     </div>
     <figure class="island">
       <img src="/assets/img/island.webp" srcset="/assets/img/island-sm.webp 640w, /assets/img/island.webp 1254w" sizes="(max-width:760px) 92vw, (max-width:1440px) 45vw, 650px" width="1254" height="1254" fetchpriority="high" alt="${t('An Anatolian hilltop fortress growing out of circuit boards and cables','Devre kartları ve kabloların üstünde yükselen bir Anadolu kalesi')}">
@@ -368,10 +371,10 @@ function homePage(L) {
     <h2>${t('How I can help','Birlikte çalışalım')}<em>.</em></h2>
     <div>${[[t('Get a stalled project live','Yarım kalan projeyi yayına alalım'),t('Send me the last thing that worked. I’ll review the code, trace the failure and agree on a release plan with you. Your team gets tests and a repeatable deployment.','Son çalışan sürümden başlayalım. Kodu inceleyip sorunun kaynağını bulayım. İlk sürümün kapsamını birlikte belirleyelim. Ekibine testleri ve tekrar kullanılabilir bir dağıtım sürecini teslim edeyim.'),routes.rescue[lang]],
     [t('Make AI agents reliable','Güvenilir yapay zekâ ajanları kuralım'),t('I design prompts, tools, memory and fallback rules. Together we build tests from the mistakes your agents actually make.','Promptları, araçları, hafızayı ve yedek model kurallarını tasarlıyorum. Ajanlarının gerçek hatalarından test senaryoları çıkarıyoruz.'),routes.agents[lang]],
-    [t('Bring in a senior engineer','Ekibine kıdemli bir mühendis kat'),t('I can own a feature from the first database migration to the customer’s screen and help your team decide what to ship first.','Veritabanı değişikliğinden kullanıcının gördüğü ekrana kadar bir özelliğin sorumluluğunu üstlenebilirim. Öncelikleri ekibinle birlikte belirleriz.'),routes.cv[lang]]].map(([title,text,href])=>`<a class="offer" href="${href}"><h3>${title} ${arrow}</h3><p>${text}</p></a>`).join('')}</div>
+    [t('Work with your developers','Ekibinle birlikte geliştirelim'),t('We can pair on a bug, agree on a test and walk through the release together. See how I led a mobile project, taught programming and contributed to two existing codebases.','Bir hatayı birlikte inceleyip testini yazabilir, yayına birlikte çıkabiliriz. Mobil projede ekibe nasıl liderlik ettiğimi, gönüllü derslerimi ve iki açık kaynak projesine katkılarımı incele.'),routes.teams[lang]]].map(([title,text,href])=>`<a class="offer" href="${href}"><h3>${title} ${arrow}</h3><p>${text}</p></a>`).join('')}</div>
   </div></section>`;
   const about=portrait(L);
-  return layout(L,'home',`Cahit Karahan | ${L.role}`,t('Independent full-stack engineer in Türkiye with 17 years of coding experience. I rescue stalled software, build AI agents and take web products to production.','17 yıldır kod yazan bağımsız yazılım mühendisi Cahit Karahan. Yarım kalan projeleri yayına alıyor, yapay zekâ ajanları ve web uygulamaları geliştiriyorum.'),hero+features+services+about+contact(L));
+  return layout(L,'home',`Cahit Karahan | ${L.role}`,t('Self-taught full-stack engineer with 17 years of coding experience. I build AI agents, mentor developers and help teams ship stalled software.','17 yıldır kod yazan bağımsız yazılım mühendisi Cahit Karahan. Yapay zekâ ajanları geliştiriyor, yazılımcılara mentorluk yapıyor ve ekiplerle projeleri yayına alıyorum.'),hero+features+services+about+contact(L));
 }
 
 function portrait(L) {
@@ -385,6 +388,8 @@ function portrait(L) {
       <div class="story">
         <p>${t('At 12, I taught myself to make a game in Scratch. I called it “8 scrolling full”. A few years later, I was making a living building software for other people.','12 yaşımda Scratch’te kendi kendime oyun yapmayı öğrendim. İlk oyunuma “8 scrolling full” adını verdim. Birkaç yıl sonra geçimimi başkaları için yazılım geliştirerek sağlıyordum.')}</p>
         <p>${t('Most of my early work went straight to a client. I’d build the site, write the admin panel and hand over the keys. My own games taught me the rest, from modelling the first object to dealing with a crash on someone else’s phone.','İlk işlerimin çoğunu doğrudan müşteriye teslim ettim. Siteyi kuruyor, yönetim panelini yazıyor, müşterinin içeriği kendi başına güncelleyebildiğinden emin oluyordum. Kendi oyunlarımsa bana 3B modellemeden başkasının telefonunda çıkan hatayı çözmeye kadar bambaşka işler öğretti.')}</p>
+        <p>${t('Later, I volunteered to teach C and C++ to about 20 students. Our sessions grew to include C#, Unity and Blender.','Ders çıkışlarında yaklaşık 20 öğrenciye gönüllü olarak C ve C++ öğrettim. Ardından C#, Unity ve Blender’a geçtik.')}</p>
+        ${link(routes.teams[lang]+'#teaching',t('Try a programming lesson','Uygulamalı örneği dene'))}
       </div>
     </div>
     <ol class="milestones">${[
@@ -406,7 +411,7 @@ function journey(L) {
   const body=`<div class="wrap section">
     <header class="history-head"><div><a class="kicker" href="${L.path}#about">Cahit Karahan</a>
       <h1>${t('17 years in projects','Projelerle 17 yıl')}<em>.</em></h1><p class="lead">${excerpt}</p>
-      ${link(routes.cv[lang],t('One-page résumé','Tek sayfalık özgeçmiş'))}</div>${desk(t)}</header>
+      ${link(routes.cv[lang],t('One-page résumé','Tek sayfalık özgeçmiş'))}<div>${link(routes.teams[lang],t('Leadership and mentoring','Ekip liderliği ve mentorluk'))}</div></div>${desk(t)}</header>
     <div class="history">
       <nav aria-label="${t('Chapters','Bölümler')}">${entries.map(([id,date,name])=>`<a href="#${id}">${name.split(' · ')[0]}</a>`).join('')}</nav>
       <div>${entries.map(([id,date,name,a,b,links])=>`<article id="${id}">
@@ -531,8 +536,8 @@ function resume(L){
     <a class="btn hot" download href="${pdf(lang)}">${t('Download PDF','PDF indir')} ${down}</a></div>
     <h2>${L.role}</h2>
     <div class="details"><span>Ankara, Türkiye</span><a href="mailto:${SITE.email}">${SITE.email}</a><a href="${SITE.github}">github.com/theomgdev</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.origin+path}">theomgdev.github.io${path}</a></div>
-    <p>${t('Self-taught since age 12, with 17 years of coding behind me. I work independently in English and Turkish, lead small teams and take projects from the first user scenario to a tested release.','Yazılımı 12 yaşımda kendi kendime öğrenmeye başladım. 17 yıldır kod yazıyorum. Türkçe ve İngilizce projelerde bağımsız çalışıyor, küçük ekiplere liderlik ediyor ve ilk kullanım senaryosundan yayına kadar sorumluluk alıyorum.')}</p>
-    <h2>${t('Leadership & independent work','Liderlik ve bağımsız çalışmalar')}</h2>
+    <p>${t('I taught myself to code at 12. In 17 years I’ve shipped independent projects, led a team and taught C and C++ to about 20 students as a volunteer. I work in English and Turkish.','12 yaşımda kendi kendime kod yazmayı öğrendim. 17 yıldır bağımsız projeler geliştiriyor ve ekiplerle çalışıyorum. Yaklaşık 20 öğrenciye gönüllü C ve C++ dersleri verdim. Türkçe ve İngilizce çalışıyorum.')}</p>
+    <h2>${link(routes.teams[lang],t('Leadership, mentoring & independent work','Liderlik, mentorluk ve bağımsız işler'),'',ARROW)}</h2>
     ${timeline(L).map(([year,name,text,url])=>`<article><span>${year}</span><div><h3>${url?link(url,name,'',ARROW):name}</h3><p>${text}</p></div></article>`).join('')}
     <h2>${t('Current engineering projects','Güncel mühendislik projeleri')}</h2>
     ${[
@@ -554,7 +559,7 @@ function resume(L){
 const saveTests=gameRepo+'/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37';
 const pairs=[homes,...Object.values(routes)];
 for(const [lang,L] of Object.entries(T)){
-  const renderers={home:homePage,lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
+  const renderers={home:homePage,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
   for (const key of studies) renderers[key]=()=>study(L,key,{link,layout,mail,ver});
   for(const [key,render] of Object.entries(renderers)){
     const path=(key==='home'?homes:routes[key])[lang];
@@ -575,6 +580,7 @@ ${Object.entries({...pair,'x-default':pair.en}).map(([lang,p])=>`    <xhtml:link
 function readingList({htmlLang:lang,t}) {
   const titles = {
     home: t('Portfolio and contact','Portfolyo ve iletişim'),
+    teams:t('Team leadership, volunteer teaching and merged contributions','Ekip liderliği, gönüllü eğitim ve kabul edilen katkılar'),
     rescue: offerCopy(t,'rescue').title,
     agents: offerCopy(t,'agents').title,
     projects: t('Project archive, including experiments and contributions','Deneyler ve katkılar dahil proje arşivi'),
@@ -596,7 +602,7 @@ function readingList({htmlLang:lang,t}) {
 }
 out('llms.txt',`# ${SITE.name}
 
-> Independent full-stack engineer and AI researcher in Ankara, Türkiye. Cahit takes over unfinished web apps, resolves deployment failures and builds AI agent harnesses and evaluations. He works in English and Turkish.
+> Independent full-stack engineer and AI researcher in Ankara, Türkiye. Cahit takes over unfinished web apps, resolves deployment failures and builds AI agent harnesses and evaluations. He led the intern team behind an offline Android city guide and taught programming to about 20 students as a volunteer. He works in English and Turkish.
 
 ## English
 

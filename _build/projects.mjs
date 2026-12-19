@@ -5,6 +5,7 @@ import { studioEntries } from './studio.mjs';
 import { earlierWork } from './early.mjs';
 
 export const routes = {
+  teams: {en:'/teams/',tr:'/tr/ekiple-calisma/'},
   lab: {en:'/lab/',tr:'/tr/laboratuvar/'},
   studio: { en: '/projects/freelance/', tr: '/tr/projeler/bagimsiz-isler/' },
   journey: { en: '/story/', tr: '/tr/hikayem/' },

@@ -15,8 +15,8 @@ export function timeline({t,htmlLang:lang}) {
       t('Kept 109,000 Turkish words on the device in SQLite for instant lookup. Used Firebase for shared leaderboards.','109 bin kelimelik Türkçe sözlüğü hızlı arama için cihazda SQLite ile tuttum. Çevrimiçi skor tablolarını Firebase ile kurdum.'),history+'#altigen'],
     [t('Applied AI','Yapay zekâ'),'Kaybolmuşlar & Gofth · 2020–22',
       t('Co-created an online magazine with automated editorial selection. Extended that work to multilingual recommendations and author statistics.','İçerik seçimini otomatikleştirdiğimiz internet dergisinin kurucularından biriydim. Devamında çok dilli öneriler ve yazar istatistikleri geliştirdim.'),history+'#publishing'],
-    [t('Open source','Açık kaynak'),'LifeEngine · 2021',
-      t('Contributed procedural walls generated with Perlin noise. The project maintainer merged my implementation.','Perlin gürültüsüyle doğal görünümlü duvarlar üreten algoritmayı yazdım. Katkım ana projeye alındı.'),history+'#life'],
+    [t('Open source','Açık kaynak'),'LifeEngine · 2021–22',
+      t('Maintainers merged my work on procedural walls in LifeEngine and event controls in LifeEngine Extended.','LifeEngine’de duvar üretimi, LifeEngine Extended’da olay denetimleri için yazdığım kodlar ana projelere alındı.'),history+'#life'],
     [t('App revival','Yenileme'),'The Key · 2023 → 2026',
       t('Fixed a storage permission crash in my Java planner. Three years later I rebuilt it with a weekly review and a 91% smaller APK.','Java planlayıcımdaki depolama izni hatasını çözdüm. Üç yıl sonra haftalık değerlendirme ekleyip APK boyutunu %91 küçülttüm.'),routes.keyapp[lang]],
   ];

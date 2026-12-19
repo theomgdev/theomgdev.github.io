@@ -1,10 +1,11 @@
 # Cahit Karahan
 
-> Independent full-stack engineer and AI researcher in Ankara, Türkiye. Cahit takes over unfinished web apps, resolves deployment failures and builds AI agent harnesses and evaluations. He works in English and Turkish.
+> Independent full-stack engineer and AI researcher in Ankara, Türkiye. Cahit takes over unfinished web apps, resolves deployment failures and builds AI agent harnesses and evaluations. He led the intern team behind an offline Android city guide and taught programming to about 20 students as a volunteer. He works in English and Turkish.
 
 ## English
 
 - [Portfolio and contact](https://theomgdev.github.io/)
+- [Team leadership, volunteer teaching and merged contributions](https://theomgdev.github.io/teams/)
 - [Software project rescue & deployment](https://theomgdev.github.io/project-rescue/)
 - [AI agent development, prompt engineering & LLM evaluation](https://theomgdev.github.io/ai-engineering/)
 - [Project archive, including experiments and contributions](https://theomgdev.github.io/projects/)
@@ -22,6 +23,7 @@
 ## Türkçe
 
 - [Portfolyo ve iletişim](https://theomgdev.github.io/tr/)
+- [Ekip liderliği, gönüllü eğitim ve kabul edilen katkılar](https://theomgdev.github.io/tr/ekiple-calisma/)
 - [Yarım kalan yazılım projelerini tamamlama ve yayına alma](https://theomgdev.github.io/tr/proje-kurtarma/)
 - [Yapay zekâ ajanları, prompt mühendisliği ve LLM testleri](https://theomgdev.github.io/tr/yapay-zeka/)
 - [Deneyler ve katkılar dahil proje arşivi](https://theomgdev.github.io/tr/projeler/)

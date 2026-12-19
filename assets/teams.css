@@ -1,0 +1,23 @@
+.team-intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--gap);padding-block:clamp(42px,7vw,110px)}
+.team-intro>*{min-width:0}
+.team-intro h1{font-size:clamp(2.65rem,6.5vw,6.2rem);line-height:1;letter-spacing:-.06em;text-wrap:balance}
+.team-page .links,.team-page p+p,.team-page .textlink{margin-top:1.2rem}
+.team-page .links .textlink{margin-top:0}
+.team-page .section{border-top:1px solid var(--rule)}
+.team-page .section p,.walls figcaption{font:400 clamp(1rem,1.23vw,1.18rem)/1.7 Literata,Georgia,serif}
+.team-page .section p:first-child{margin:0}
+.team-page blockquote{border-left:4px solid var(--accent);padding-left:1em;margin:1.6rem 0;font-size:clamp(1.4rem,2.25vw,2.2rem);font-weight:600;line-height:1.27;letter-spacing:-.03em}
+.team-page pre{padding:1.3em;background:#ecebe4;font:500 clamp(.83rem,1.15vw,1rem)/1.6 var(--mono);white-space:pre-wrap;margin:1.6rem 0;border-radius:10px}
+.walls{margin:0;min-width:0}
+.walls fieldset{margin:0;position:relative;border:0;background:#181918;color:#faf9f5;border-radius:18px;padding:clamp(12px,2vw,30px);min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.walls legend,.wall-count,.walls input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.walls label{padding:10px 0;cursor:pointer;border:1px solid #858680;border-radius:100px;text-align:center;font-size:clamp(.86rem,1.1vw,1rem);font-weight:580}
+.walls input:checked+label{color:#171814;background:#f8f7f2}
+.walls input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
+.wall-view{display:none;grid-row:2;grid-column:1/-1}
+.walls input:checked+label+.wall-view{display:block}
+.wall-view svg{width:100%;height:auto;display:block;margin:20px 0;background:radial-gradient(circle,#444640 1px,transparent 1.3px) 0 0/1.85185% 2.77778%}
+.wall-view small{display:flex;justify-content:space-between;color:#b1b2aa;font:500 clamp(.68rem,1vw,.88rem)/1.4 var(--mono)}
+.wall-view b{color:#ffab83}
+.walls figcaption{font-size:.93rem;margin-top:.9em}
+@media(max-width:780px){.team-intro{grid-template-columns:1fr}.team-intro h1{font-size:clamp(2.7rem,10.8vw,4.75rem)}}
