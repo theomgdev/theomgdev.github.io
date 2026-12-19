@@ -17,6 +17,11 @@ errors = []
 anchors = {}
 links = set()
 
+def luminance(rgb):
+    channels = [int(c)/255 for c in re.fullmatch(r'rgb\((\d+), (\d+), (\d+)\)', rgb).groups()]
+    linear = [c/12.92 if c <= .04045 else ((c+.055)/1.055)**2.4 for c in channels]
+    return sum(w*c for w,c in zip((.2126,.7152,.0722), linear))
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     # Inspect the served, unhydrated pages as a crawler would.
@@ -57,6 +62,11 @@ with sync_playwright() as pw:
             assert static.locator('#evidence a').first.get_attribute('href') in entries
             assert static.locator('#contact a[href^="mailto:"]').count()
         static.goto(urljoin(base,teamwork))
+        colors = static.locator('#teaching pre code').evaluate(
+            'el => [getComputedStyle(el).color, getComputedStyle(el.closest("pre")).backgroundColor]')
+        dark, light = sorted(map(luminance, colors))
+        ratio = (light+.05)/(dark+.05)
+        assert ratio >= 4.5, (teamwork, 'code contrast', colors, ratio)
         assert static.locator('#lead a[href*="kentin-hikayeleri"]').count()==1
         assert static.locator('a[href*="/pull/"]').count()==2
         counts=[]
