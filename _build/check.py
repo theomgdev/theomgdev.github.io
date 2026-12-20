@@ -93,6 +93,10 @@ with sync_playwright() as pw:
         static.goto(urljoin(base, '/demos/' if home=='/' else '/tr/demolar/'))
         assert static.locator('.demo-grid .screen:visible').count()==14
         assert not static.locator('[data-enlarge]:visible,.demo-nav:visible').count()
+        assert static.locator('#map-desk .old-map').is_visible()
+        static.locator('label[for=map-new]').click()
+        assert static.locator('#map-desk .new-map').is_visible()
+        assert not static.locator('#map-desk .old-map').is_visible()
     static.close()
     print('Crawl policy, sitemap, llms.txt and four JS-free service pages passed')
     page = browser.new_page(reduced_motion='reduce')
@@ -130,7 +134,7 @@ with sync_playwright() as pw:
         print(path, 'checked')
     for url in sorted(links):
         u = urlparse(url)
-        if u.path.startswith(('/assets/img/studio/','/assets/img/dreams/')) or u.path=='/assets/retiarius.csv':
+        if u.path.startswith(('/assets/img/studio/','/assets/img/dreams/','/assets/img/demos/')) or u.path=='/assets/retiarius.csv':
             assert (root/u.path.lstrip('/')).is_file(),url
         elif u.path.endswith('.pdf'):
             response=page.request.get(urljoin(base,u.path))
@@ -159,13 +163,19 @@ with sync_playwright() as pw:
             page.locator('.bar-switch button').nth(index).click()
             assert page.locator('.bar-grid i').count()==size
         demos='/demos/' if home=='/' else '/tr/demolar/'
-        visit(demos)
+        visit(demos+'#map-desk')
+        assert page.locator('.lang a').get_attribute('href').endswith('#map-desk')
+        page.locator('.old-map img').evaluate('img=>img.decode()')
+        page.focus('#map-old')
+        page.keyboard.press('ArrowRight')
+        assert page.locator('.new-map').is_visible()
         targets=page.locator('.demo-grid .screen').evaluate_all('els=>els.map(a=>a.href)')
         assert len(set(targets))==14
         page.locator('.screen img').evaluate_all(
             "imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
         for topic,count in [('models',4),('tools',3),('papers',3),('charts',2),('games',2)]:
             page.click(f'[data-topic-button="{topic}"]')
+            assert page.locator('#map-desk').is_visible()==(topic=='tools')
             assert page.locator('.demo-grid article:visible').count()==count
             assert page.locator('.demo-nav output').inner_text()==f'{count} / 14'
         page.reload()

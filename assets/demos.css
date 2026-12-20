@@ -3,6 +3,7 @@
   display:flex; align-items:center; justify-content:space-between; gap:1rem;
 }
 .demo-head { align-items:end; margin-bottom:clamp(26px,4vw,64px) }
+@media screen { .demos .demo-head .kicker { display:none } }
 .demo-head h1 { margin:8px 0 0 -.045em; font-size:min(7vw,108px); line-height:1 }
 .demo-head>div+div { width:36%; max-width:45ch }
 .demo-head p { margin-bottom:12px }
@@ -32,7 +33,7 @@
 .demo-grid .screen { background:var(--rule); outline:1px solid #17171525; outline-offset:-1px }
 .demo-grid .screen:is(:hover,:focus-visible) { outline:3px solid #c33a00; outline-offset:3px }
 .demo-label { gap:8px; margin:6px 0 4px }
-.demo-label span { text-transform:uppercase; letter-spacing:.025em }
+.demo-label span { font:530 .9rem/1.4 var(--sans) }
 .demo-label button { font-weight:590; font-size:.83rem; display:flex; gap:6px; align-items:center; min-height:44px }
 .demo-grid h2 { font-size:clamp(1.62rem,2.16vw,2.28rem); line-height:1.1 }
 .demo-grid p { margin:12px 0 auto; font-size:1rem }
@@ -41,6 +42,31 @@
 .demo-nav button:hover,.demo-grid h2 a:hover,.demo-label button:hover,.demo-viewer button:hover { color:#b63206 }
 .demo-end { border-top:1px solid var(--rule); padding:clamp(44px,6vw,90px) 0; flex-wrap:wrap }
 .demo-end h2 { font-size:clamp(2rem,4vw,4rem) }
+#map-desk {
+  scroll-margin-top:30px; border-top:1px solid var(--ink);
+  display:grid; grid-template-columns:2fr 3fr; gap:5%;
+  padding-block:clamp(36px,5vw,80px);
+}
+#map-desk h2 { font-size:clamp(2.2rem,4vw,4.25rem); margin-bottom:24px }
+#map-desk p { font-size:clamp(1rem,1.15vw,1.15rem) }
+#map-desk fieldset { min-width:0; border:0; padding:0; margin:0; position:relative }
+#map-desk legend { font:600 1rem/1.4 var(--sans); padding:0 0 8px }
+#map-desk input { position:absolute; opacity:0; width:1px; height:1px }
+#map-desk label {
+  display:inline-flex; align-items:center; min-height:44px; font-size:.95rem;
+  cursor:pointer; margin-right:16px; color:var(--muted); border-bottom:3px solid transparent;
+}
+#map-desk input:focus-visible + label { outline:3px solid #b63206; outline-offset:2px }
+#map-desk input:checked + label { border-color:var(--accent); color:var(--ink); font-weight:660 }
+#map-desk figure { margin:16px 0 4px }
+#map-old:checked ~ .new-map, #map-new:checked ~ .old-map { display:none }
+#map-desk figure a { display:block; cursor:zoom-in }
+#map-desk figcaption { margin-top:12px; color:var(--muted); font:480 .95rem/1.55 var(--sans) }
+#map-desk small a { text-decoration:underline; text-underline-offset:3px }
+@media(max-width:960px) {
+  #map-desk { grid-template-columns:minmax(0,1fr); gap:32px }
+  #map-desk label { font-size:.87rem; margin-right:8px }
+}
 .demo-viewer {
   padding:0; border:0; margin:auto; width:min(94vw,1280px,calc((100dvh - 144px)*16/9));
   max-width:none; max-height:96dvh; color:var(--ink); background:var(--paper);

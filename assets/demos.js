@@ -21,12 +21,15 @@
     grid.dataset.topic = topic;
     if (topic === 'all') url.searchParams.delete('topic');
     else url.searchParams.set('topic', topic);
-    if (!visible.some(card => '#' + card.id === url.hash)) url.hash = '';
+    const desk = document.querySelector('#map-desk');
+    desk.hidden = topic !== 'all' && topic !== 'tools';
+    if (![...visible, desk].some(item => !item.hidden && '#' + item.id === url.hash)) url.hash = '';
     if (url.href !== location.href) history.replaceState(null, '', url);
     language.search = topic === 'all' ? '' : '?topic=' + topic;
     language.hash = url.hash;
   }
 
+  window.addEventListener('hashchange', () => { language.hash = location.hash; });
   for (const button of filters) {
     button.addEventListener('click', () => filter(button.dataset.topicButton));
   }

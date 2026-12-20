@@ -32,7 +32,7 @@ with sync_playwright() as pw:
           .demo-head{margin:0;padding-left:55px}
           .demo-head h1{font-size:94px;max-width:7ch;letter-spacing:-.07em;line-height:.97;margin-top:20px}
           .demo-head h1:after{content:"theomgdev.github.io";display:block;font:500 21px var(--mono);letter-spacing:0;margin-top:58px}
-          .demo-head .kicker{font-size:17px;letter-spacing:.025em}
+          .demos .demo-head .kicker{display:block;font-size:17px;letter-spacing:.025em}
           .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 46px 0 0;align-content:center;height:630px}
           .demo-grid article[id][data-topic]{grid-column:span 1}
           .demo-grid #sancak{grid-column:span 2;order:-1}
