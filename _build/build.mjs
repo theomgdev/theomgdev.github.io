@@ -20,7 +20,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s); };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const vimg = (p) => `${p}?v=${ver(p.replace(/^\//, ''))}`;
-const ver = (p) => createHash('sha1').update(readFileSync(join(ROOT, p))).digest('hex').slice(0, 8);
+const ver = (p) => {
+  // Match the deployed line endings even when Git checks text out as CRLF.
+  const bytes = readFileSync(join(ROOT, p));
+  const content = /\.(css|js)$/.test(p) ? bytes.toString('utf8').replace(/\r\n/g, '\n') : bytes;
+  return createHash('sha1').update(content).digest('hex').slice(0, 8);
+};
 const V = { css: ver('assets/site.css'), js: ver('assets/site.js') };
 const TODAY = new Date().toISOString().slice(0, 10);
 

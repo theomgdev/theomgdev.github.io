@@ -115,7 +115,8 @@ export function studioContent({t,htmlLang:lang}, {link,arrow,mail,archive}) {
       <p class="lead">${t('Making games taught me Blender. Selling models taught me to think about the next person who would open the file.',
         'Blender’ı oyun yaparken öğrendim. Modellerimi satmaya başlayınca her dosyayı başka bir sanatçının nasıl kullanacağını düşünerek hazırladım.')}</p>
       <div class="links">${link(packs[2].url,t('Free camping props','Ücretsiz kamp seti'),'btn hot',arrow)}
-      ${link(itch,t('My itch.io store','itch.io mağazam'),'textlink',arrow)}</div>
+      ${link(itch,'itch.io','textlink',arrow)}
+      ${link(shop,'CGTrader','textlink',arrow)}</div>
       <div class="links">${link('#roadside-48','Roadside 48')}${link('#first-ember','First Ember')}${link('#classics',t('Classics','Klasikler'))}${link('#stock','WooCommerce')}</div>
     </div>${cameras(t)}</header>
     <section id="roadside-48" class="studio-road">
@@ -143,7 +144,8 @@ export function studioContent({t,htmlLang:lang}, {link,arrow,mail,archive}) {
         'Oyuncuya kazmayı kendi yaptığını nasıl hissettirirsin? Sedir ağacından sapı, sargıyı ve bronz başlığı ayrı ayrı modelledim. Sonra eline alabileceği kazmayı birleştirdim.')}</p>
         <p>${t('I built an offline WebGL atlas to inspect the wireframes and choose a level of detail for each model. A short gathering game in English and Turkish lets you walk through the village at player height.',
         'Tel kafesleri incelemek ve her modelin ayrıntı seviyesini seçmek için çevrimdışı çalışan bir WebGL atlası yazdım. Türkçe ve İngilizce oynanabilen kısa bir toplama görevinde köyü oyuncunun gözünden gezebilirsin.')}</p>
-        <div class="links">${link(packs[1].url,t('Explore First Ember on itch.io','First Ember’ı itch.io’da incele'),'textlink',arrow)}</div>
+        <div class="links">${link(packs[1].url,t('First Ember on itch.io','itch.io’da incele'),'textlink',arrow)}
+        ${link('https://www.cgtrader.com/3d-models/exterior/historic-exterior/primal-survival-village-and-crafting-kit-204-assets-first-ember',t('First Ember on CGTrader','CGTrader’da incele'),'textlink',arrow)}</div>
       </div>
     </section>
     <aside class="studio-camp" id="camp-at-dusk">
@@ -165,7 +167,7 @@ export function studioContent({t,htmlLang:lang}, {link,arrow,mail,archive}) {
         '2021’de bu yedi modeli Blender’da elle hazırlayıp CGTrader’da yayımladım. Yedisini de itch.io’ya taşıdım. Üçünü burada farklı açılardan inceleyebilirsin.')}</p>
     </div>
     <div class="ledger">
-      ${link(shop,t('7 models on CGTrader · 6 earned revenue','CGTrader’da 7 model · 6’sından gelir elde ettim'),'textlink',arrow)}
+      ${link(shop,t('Six of my first seven CGTrader models sold','CGTrader’daki ilk yedi modelimden altısı satıldı'),'textlink',arrow)}
       ${link(trades,t('10 positive trade ratings on R10','R10’da 10 olumlu ticaret bildirimi'),'textlink',arrow)}
     </div>
     ${modelsHTML}
