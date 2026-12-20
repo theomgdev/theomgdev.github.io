@@ -62,7 +62,8 @@ export function research(l){
         '2025’te yazdığım öğrenme kuralındaki küçük bir kayma, tüm nöronları aynı cevaba itiyordu. Hepsi aynı cevabı verince dizi kayboluyordu. CPU’da yürüttüğüm yedi deneyin ilkinde bu kuralı, kaymayı gideren merkezlenmiş Hebb kuralıyla karşılaştırdım.'),
       detail:t('In the chart, I flipped 10% of the starting bits and measured how long a loop the network could replay. A loop counted if mean overlap reached 0.9 across five random seeds. The original rule used ε = 0.01.',
         'Grafikteki deneyde başlangıç bitlerinin %10’unu ters çevirdim. Ağın tekrar edebildiği en uzun döngüyü ölçtüm. Beş farklı rastgele başlangıçta ortalama örtüşme en az 0,9 ise döngüyü başarılı saydım. İlk kuralda ε = 0,01 kullandım.'),
-      proof:t('Chart data · JSON','Grafik verisi · JSON')
+      proof:t('Chart data · JSON','Grafik verisi · JSON'),
+      extra:link(SITE.origin+'/UTI/'+(tr?'tr/':''),t('Interactive site','Etkileşimli site'))
     },
     {
       topic:t('EMNS · Evolutionary learning','EMNS · Evrimsel öğrenme'),

@@ -647,6 +647,7 @@ Allow: /
 
 Sitemap: ${SITE.origin}/sitemap.xml
 Sitemap: ${SITE.origin}/EMNS/sitemap.xml
+Sitemap: ${SITE.origin}/UTI/sitemap.xml
 `);
 out('site.webmanifest', JSON.stringify({name:SITE.name,short_name:'Cahit',start_url:'/',display:'browser',background_color:'#f8f7f2',theme_color:'#f8f7f2',icons:[{src:'/favicon.svg',sizes:'any',type:'image/svg+xml'},{src:'/icon-512.png',sizes:'512x512',type:'image/png'}]},null,2));
 out('favicon.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-5 -21 84 84"><rect x="-5" y="-21" width="84" height="84" rx="16" fill="#f8f7f2"/><g color="#141414">${mark}</g></svg>`);

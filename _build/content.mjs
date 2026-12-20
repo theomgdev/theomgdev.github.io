@@ -44,7 +44,7 @@ export const RESEARCH = [
 ];
 
 export const PAPERS = [
-  { name: 'Unified Theory of Intelligence', date: { en: 'August 2025', tr: 'Ağustos 2025' }, url: gh('UTI'), d: {
+  { name: 'Unified Theory of Intelligence', date: { en: 'August 2025', tr: 'Ağustos 2025' }, url: live('UTI'), d: {
     en: 'Seven experiments on correlation learning. At 800 neurons my rule recalled 9 patterns in a loop. Centred Hebb recalled 195.',
     tr: 'Korelasyonla öğrenme üzerine yedi deney. 800 nöronla benim kuralım 9 örüntülük, merkezlenmiş Hebb ise 195 örüntülük bir döngüyü hatırladı.' } },
   { name: 'Evolvable Modular Neural Systems', date: { en: 'June 2025', tr: 'Haziran 2025' }, url: gh('EMNS'), d: {
