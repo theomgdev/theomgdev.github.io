@@ -41,9 +41,9 @@ const order = [
   ['EMNS','papers','EMNS',
     'Run the ghost test. See whether weights with no effect on predictions also develop resistance to mutation.',
     'Hayalet deneyini çalıştır. Tahminlere etkisi olmayan ağırlıklar da mutasyona direnç kazanıyor mu?'],
-  ['sample-ol','tools','OpenLayers',
-    'Draw a route and double-click the last point to measure it. You can keep the line in your browser or export it as GeoJSON.',
-    'Haritada bir rota çiz. Mesafeyi görmek için son noktaya çift tıkla. Rotanı tarayıcıda saklayabilir veya GeoJSON olarak indirebilirsin.'],
+  ['sample-ol','tools','BaşarSoft OL',
+    'Save the sample route and open Records. Draw a second line and select Finish or right-click. Check the first line’s length while naming the second.',
+    'Örnek rotayı kaydet ve Kayıtlar’ı aç. İkinci çizgiyi sağ tıkla veya Bitir düğmesiyle tamamla. Adını yazarken ilk rotanın uzunluğunu tablodan kontrol edebilirsin.'],
   ['WebRTC-Sunucusuz-Chat','tools','WebRTC · P2P Chat',
     'Open the page on two devices. Pair them using the QR codes and send a message between browsers. Turkish interface.',
     'Sayfayı iki cihazda aç. Karekodlarla eşleştir ve tarayıcılar arasında bir mesaj gönder.'],
@@ -68,7 +68,7 @@ export function gallery(L,{layout,link,arrow,vimg,ver,mail}) {
     const p=byPath.get(id);
     if (!p) throw Error('Unknown demo '+id);
     const url=demoUrl(p,lang);
-    const localized=lang==='tr' && (p.page==='research'||['sancak','Charlie7','The_Key','OdyssNet'].includes(id));
+    const localized=lang==='tr' && (p.page==='research'||['sancak','Charlie7','The_Key','OdyssNet','sample-ol'].includes(id));
     const shot=vimg('/assets/img/demos/'+id+(localized?'-tr':'')+'.jpg');
     const action=id==='sancak'?t('Play','Oyna'):t('Open demo','Demoyu aç');
     entries.push({'@type':'ListItem',position:i+1,name,url});

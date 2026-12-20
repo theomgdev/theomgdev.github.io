@@ -69,8 +69,8 @@ export const LIVE = [
     en: 'Pair two browsers by QR code or text and chat over WebRTC. No sign-up required.',
     tr: 'İki tarayıcıyı karekod veya metinle eşleştir ve WebRTC üzerinden sohbet et. Üyelik gerekmiyor.' } },
   { name: 'BaşarSoft OL', url: live('sample-ol'), src: gh('sample-ol'), art: 'map', tag: { en: 'GIS', tr: 'CBS' }, d: {
-    en: 'I built this OpenLayers tool for BaşarSoft with an ASP.NET API. The demo now saves lines in your browser. Measure a route and export it as GeoJSON.',
-    tr: 'BaşarSoft için geliştirdiğim OpenLayers aracında ASP.NET API kullandım. Demoda rotanı çizebilir, uzunluğunu ölçebilir ve tarayıcıda sakladığın çizgileri GeoJSON olarak indirebilirsin.' } },
+    en: 'I built a mapping workspace for BaşarSoft with OpenLayers and an ASP.NET API. Inspect coordinates, query line records and draw on the same map. The browser demo saves locally and exports GeoJSON.',
+    tr: 'BaşarSoft için OpenLayers ve ASP.NET API ile bir harita çalışma alanı geliştirdim. Aynı haritada çizim yapabilir, kayıtları sorgulayabilir ve koordinatları inceleyebilirsin. Demo verileri tarayıcıda saklar ve GeoJSON olarak dışa aktarır.' } },
 ];
 
 export const TOOLS = [
