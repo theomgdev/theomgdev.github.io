@@ -5,6 +5,7 @@ import { studioEntries } from './studio.mjs';
 import { earlierWork } from './early.mjs';
 
 export const routes = {
+  demos: {en:'/demos/',tr:'/tr/demolar/'},
   research: {en:'/research/',tr:'/tr/arastirma/'},
   teams: {en:'/teams/',tr:'/tr/ekiple-calisma/'},
   lab: {en:'/lab/',tr:'/tr/laboratuvar/'},
@@ -61,8 +62,8 @@ export const projects = [
   ...studioEntries,
   ...earlierWork,
   {...item('lab','Trade-Evo Experiments','Trade-Evo-Experiments',
-    'I separated price updates from agent decisions in a JavaScript simulation. I used Jest to test the market model before building a visual strategy editor in Trade-Evo Lab.',
-    'JavaScript simülasyonunda fiyat güncellemelerini ajan kararlarından ayırdım. Trade-Evo Lab’deki görsel strateji editöründen önce piyasa modelini Jest ile test ettim.'),year:'2024'},
+    'I separated price updates from agent decisions in a JavaScript simulation and tested the market model with Jest.',
+    'JavaScript simülasyonunda fiyat güncellemelerini ajan kararlarından ayırdım. Piyasa modelini Jest ile test ettim.'),year:'2024'},
   ...from(RESEARCH.slice(0,5),'lab'),
   ...from(LIVE.slice(3),'apps'),
   ...from(PAPERS,'lab').map((p,i)=>({...p,page:'research',fragment:['uti','emns'][i]})),
@@ -82,4 +83,11 @@ export const projects = [
 export function projectUrl(project,lang) {
   if (!project.page) return project.url;
   return routes[project.page][lang] + (project.fragment ? '#'+project.fragment : '');
+}
+
+export function demoUrl(project,lang) {
+  const url=project.demo;
+  if (!url || lang!=='tr') return url;
+  if (project.page==='odyss') return url.replace('#','?lang=tr#');
+  return ['research','keyapp'].includes(project.page) ? url+'tr/' : url;
 }

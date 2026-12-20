@@ -44,10 +44,10 @@ export const RESEARCH = [
 ];
 
 export const PAPERS = [
-  { name: 'Unified Theory of Intelligence', date: { en: 'August 2025', tr: 'Ağustos 2025' }, url: live('UTI'), d: {
+  { name: 'Unified Theory of Intelligence', date: { en: 'August 2025', tr: 'Ağustos 2025' }, url: live('UTI'), src: gh('UTI'), d: {
     en: 'Seven experiments on correlation learning. At 800 neurons my rule recalled 9 patterns in a loop. Centred Hebb recalled 195.',
     tr: 'Korelasyonla öğrenme üzerine yedi deney. 800 nöronla benim kuralım 9 örüntülük, merkezlenmiş Hebb ise 195 örüntülük bir döngüyü hatırladı.' } },
-  { name: 'Evolvable Modular Neural Systems', date: { en: 'June 2025', tr: 'Haziran 2025' }, url: gh('EMNS'), d: {
+  { name: 'Evolvable Modular Neural Systems', date: { en: 'June 2025', tr: 'Haziran 2025' }, url: live('EMNS'), src: gh('EMNS'), d: {
     en: 'Can evolution identify important weights? In my control experiment, even unused parameters developed resistance to mutation.',
     tr: 'Evrim önemli ağırlıkları ayırt edebiliyor mu? Kontrol deneyimde kullanılmayan parametreler bile mutasyona direnç geliştirdi.' } },
 ];
@@ -62,15 +62,15 @@ export const LIVE = [
   { name: 'LLM Edge Bench', url: live('llm-edge-bench'), src: gh('llm-edge-bench'), img: '/assets/img/llm-edge-bench.webp', imgW: 1200, imgH: 675, tag: { en: 'LLM evaluation', tr: 'LLM değerlendirme' }, d: {
     en: 'Most benchmarks ask once and grade once. This one builds branching graphs of turns, so you can see whether a model recovers when it goes wrong.',
     tr: 'Çoğu benchmark bir kez sorar, bir kez puanlar. Bu, dallanan tur grafikleri kurar; böylece model yanlışa saptığında toparlayabiliyor mu, görürsün.' } },
-  { name: 'Trade-Evo Lab', url: live('Trade-Evo-Lab'), src: gh('Trade-Evo-Lab'), art: 'blocks', tag: { en: 'No-code backtesting', tr: 'Kodsuz backtest' }, d: {
-    en: 'Build a trading strategy out of blocks, run it on history, optimise it, read the result. In a browser tab.',
-    tr: 'Bloklarla bir alım satım stratejisi kur, geçmiş veride çalıştır, optimize et, sonucu oku. Bir tarayıcı sekmesinde.' } },
+  { name: 'Trade Evo Lab', url: live('Trade-Evo-Lab'), src: gh('Trade-Evo-Lab'), tag: { en: 'Chart prototype', tr: 'Grafik prototipi' }, d: {
+    en: 'Inspect the four prices behind each candlestick. I built this chart prototype with 15 simulated periods and a sortable table you can export as CSV.',
+    tr: 'Her mumun arkasındaki dört fiyatı incele. Bu grafik prototipinde 15 örnek dönem kullandım. Tabloyu sıralayabilir ve CSV olarak indirebilirsin.' } },
   { name: 'WebRTC Sunucusuz Chat', url: live('WebRTC-Sunucusuz-Chat'), src: gh('WebRTC-Sunucusuz-Chat'), art: 'p2p', tag: { en: 'Peer to peer', tr: 'Eşten eşe' }, d: {
     en: 'Pair two browsers by QR code or text and chat over WebRTC. No sign-up required.',
     tr: 'İki tarayıcıyı karekod veya metinle eşleştir ve WebRTC üzerinden sohbet et. Üyelik gerekmiyor.' } },
-  { name: 'BaşarSoft OL', src: gh('sample-ol'), art: 'map', tag: { en: 'GIS', tr: 'CBS' }, d: {
-    en: 'From the archive. I built this OpenLayers app for BaşarSoft to save and query shapes through an ASP.NET Web API.',
-    tr: 'Arşivden. BaşarSoft için geliştirdiğim bu OpenLayers uygulaması haritada çizilen şekilleri ASP.NET Web API ile kaydedip sorguluyordu.' } },
+  { name: 'BaşarSoft OL', url: live('sample-ol'), src: gh('sample-ol'), art: 'map', tag: { en: 'GIS', tr: 'CBS' }, d: {
+    en: 'I built this OpenLayers tool for BaşarSoft with an ASP.NET API. The demo now saves lines in your browser. Measure a route and export it as GeoJSON.',
+    tr: 'BaşarSoft için geliştirdiğim OpenLayers aracında ASP.NET API kullandım. Demoda rotanı çizebilir, uzunluğunu ölçebilir ve tarayıcıda sakladığın çizgileri GeoJSON olarak indirebilirsin.' } },
 ];
 
 export const TOOLS = [

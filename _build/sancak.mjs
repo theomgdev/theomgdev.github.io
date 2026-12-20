@@ -14,7 +14,7 @@ export const gameCopy = {
     grove: 'A clearing with pines, broadleaf trees and spring flowers',
     light: 'Compare daylight and lamplight in Dotekkent',
     day: 'Morning', night: 'Night', drag: 'Move the divider to change the light in Dotekkent.',
-    access: 'Single player · Turkish and English · 18+',
+    access: 'Single player · Turkish and English (beta) · 18+',
     chapter: 'World building', heading: 'From a river bend to a market stall',
     chapters: [
       ['The road follows the land', 'Look at the crossing below Gelanburg. A river shapes the bank, the bank constrains where walls can stand, and the gate gives the village tracks a destination. I wanted the road to tell you something about the town before you entered it.'],
@@ -35,7 +35,7 @@ export const gameCopy = {
     grove: 'Çamlar, geniş yapraklı ağaçlar ve bahar çiçekleriyle bir orman açıklığı',
     light: 'Dotekkent’te gün ışığı ve kandil ışığını karşılaştır',
     day: 'Sabah', night: 'Gece', drag: 'Çizgiyi kaydırarak Dotekkent’in ışığını değiştir.',
-    access: 'Tek oyunculu · Türkçe ve İngilizce · 18+',
+    access: 'Tek oyunculu · Türkçe ve İngilizce (beta) · 18+',
     chapter: 'Dünya tasarımı', heading: 'Nehrin kıvrımından pazar tezgâhına',
     chapters: [
       ['Yolu arazi belirliyor', 'Gelanburg’un aşağısındaki geçide bak. Nehir kıyıyı biçimlendiriyor, kıyı surların nereden geçeceğini belirliyor. Köylerden çıkan yollar şehrin kapısında buluşuyor. Oyuncunun daha içeri girmeden şehir hakkında bir şeyler sezmesini istedim.'],

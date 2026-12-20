@@ -8,6 +8,7 @@ I started coding at 12 to make a game. This site traces the projects that follow
 
 | Try it in your browser | Inspect the implementation |
 | --- | --- |
+| [Browse live demos](https://theomgdev.github.io/demos/) · [Canlı demolar](https://theomgdev.github.io/tr/demolar/) | [Bilingual demo gallery](./_build/demos.mjs) |
 | [Test a model’s second attempt](https://theomgdev.github.io/ai-engineering/) | [Local JSON evaluation](./_build/example.mjs) |
 | [Compare a game world at noon and dusk](https://theomgdev.github.io/projects/sancak/) | [Sancak case study](./_build/sancak.mjs) |
 | [Explore the neural network experiments](https://theomgdev.github.io/lab/) | [Charts and experiment notes](./_build/lab.mjs) |
@@ -22,6 +23,8 @@ GitHub Pages serves the statically rendered English and Turkish pages from the r
 4. Review the two PDFs for page breaks. Check the hero, case studies and reduced-motion mode on a phone and desktop.
 
 ## Content
+
+- For each new live project, add a starting point in both languages in `_build/demos.mjs`. Use signed-out 1280 × 720 screenshots in `assets/img/demos/`. Keep the product's own appearance as described in [the design guide](./_build/DESIGN.md). After building, run `python _build/export.py --demos-only` to refresh just the gallery previews.
 
 - `_build/build.mjs` contains layout, navigation, bilingual homepage, structured data and sitemap. Review the experience count when updating the profile.
 - The same build generates `/llms.txt`, a short Markdown directory linking to the public pages and primary sources. Keep both language lists aligned with the sitemap. Service descriptions, questions and examples live in `_build/story.mjs`. Link to stable evidence when changing an example.

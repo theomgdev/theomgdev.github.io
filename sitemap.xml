@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/"/>
   </url>
   <url>
+    <loc>https://theomgdev.github.io/demos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/demos/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/demolar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/demos/"/>
+  </url>
+  <url>
+    <loc>https://theomgdev.github.io/tr/demolar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/demos/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/demolar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/demos/"/>
+  </url>
+  <url>
     <loc>https://theomgdev.github.io/research/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/research/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/arastirma/"/>

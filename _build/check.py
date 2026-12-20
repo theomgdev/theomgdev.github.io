@@ -12,7 +12,7 @@ root = Path(__file__).resolve().parent.parent
 base = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173/'
 origin = 'https://theomgdev.github.io'
 pages = [urlparse(n.text).path for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-assert len(set(pages)) == len(pages) == 32
+assert len(set(pages)) == len(pages) == 34
 errors = []
 anchors = {}
 links = set()
@@ -90,6 +90,9 @@ with sync_playwright() as pw:
             assert static.locator('.camera-view:visible').get_attribute('src')=='/assets/studio/'+name+'.webp'
             static.locator('.camera-view:visible').evaluate('img=>img.decode()')
         assert static.locator('#assets').count()==1
+        static.goto(urljoin(base, '/demos/' if home=='/' else '/tr/demolar/'))
+        assert static.locator('.demo-grid .screen:visible').count()==14
+        assert not static.locator('[data-enlarge]:visible,.demo-nav:visible').count()
     static.close()
     print('Crawl policy, sitemap, llms.txt and four JS-free service pages passed')
     page = browser.new_page(reduced_motion='reduce')
@@ -155,10 +158,32 @@ with sync_playwright() as pw:
         for index, size in [(1,12),(0,6)]:
             page.locator('.bar-switch button').nth(index).click()
             assert page.locator('.bar-grid i').count()==size
+        demos='/demos/' if home=='/' else '/tr/demolar/'
+        visit(demos)
+        targets=page.locator('.demo-grid .screen').evaluate_all('els=>els.map(a=>a.href)')
+        assert len(set(targets))==14
+        page.locator('.screen img').evaluate_all(
+            "imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
+        for topic,count in [('models',4),('tools',3),('papers',3),('charts',2),('games',2)]:
+            page.click(f'[data-topic-button="{topic}"]')
+            assert page.locator('.demo-grid article:visible').count()==count
+            assert page.locator('.demo-nav output').inner_text()==f'{count} / 14'
+        page.reload()
+        assert page.locator('.demo-grid article:visible').count()==2
+        page.locator('#sancak [data-enlarge]').click()
+        page.keyboard.press('ArrowLeft')
+        assert page.locator('.demo-viewer a').get_attribute('href')==origin+'/AlienLifeEngine/'
+        page.keyboard.press('ArrowRight')
+        assert page.locator('#shot-title').inner_text()=='Sancak'
+        page.keyboard.press('Escape')
+        assert page.locator('#sancak [data-enlarge]:focus').count()
+        page.click('.lang a')
+        assert page.url.endswith('?topic=games') and page.locator('.demo-grid article:visible').count()==2
         visit(archive+'?filter=demo')
-        assert page.locator('.record:visible').count()==11
+        assert page.locator('.record:visible').count()==14
         assert page.locator('.record:visible a[href="https://theomgdev.itch.io/sancak"]').count()==1
-        assert not page.locator('a[href="https://theomgdev.github.io/sample-ol/"]').count()
+        for target in targets:
+            assert page.locator(f'.record:visible .links a[href="{target}"]').count()==1, target
         page.click('[data-filter="all"]')
         assert page.locator('.record:visible').count()==75
         page.click('[data-filter="wip"]')

@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { gameURL, itchGame, gameRepo, paths, gameCopy } from './sancak.mjs';
 import { ODYSS, ODYSS_CODE } from './odyssnet.mjs';
-import { projects, categories, routes, horror, projectUrl } from './projects.mjs';
+import { projects, categories, routes, horror, projectUrl, demoUrl } from './projects.mjs';
+import {gallery,demoCount} from './demos.mjs';
 import { notebook, prototypes } from './lab.mjs';
 import { research, researchEntity } from './research.mjs';
 import { preview, studioContent, shop, trades, itch } from './studio.mjs';
@@ -32,7 +33,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>';
 function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile', gameImage = false }) {
   const url = SITE.origin + path;
-  const feature = ['journey','city','studio','research','lab','teams',...studies].find(k=>routes[k][L.htmlLang]===path);
+  const feature = ['journey','city','studio','research','lab','teams','demos',...studies].find(k=>routes[k][L.htmlLang]===path);
   const og = gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
@@ -302,7 +303,7 @@ const site={'@type':'WebSite','@id':SITE.origin+'/#website',url:SITE.origin+'/',
 function layout(L,key,title,description,body,entity) {
   const {htmlLang:lang,switchLang}=L,home=key==='home',alt=home?homes:routes[key],path=alt[lang];
   const profile=home||key==='cv',url=SITE.origin+path;
-  const page = {'@type':profile?'ProfilePage':['projects','research'].includes(key)?'CollectionPage':'WebPage', '@id':url+'#page',author:{'@id':person['@id']},url,name:title,description,inLanguage:lang,isPartOf:{'@id':site['@id']},mainEntity:entity||{'@id':person['@id']}};
+  const page = {'@type':profile?'ProfilePage':['projects','research','demos'].includes(key)?'CollectionPage':'WebPage', '@id':url+'#page',author:{'@id':person['@id']},url,name:title,description,inLanguage:lang,isPartOf:{'@id':site['@id']},mainEntity:entity||{'@id':person['@id']}};
   const graph=[site,person,page];
   if(home){
     const services=['rescue','agents'].map(k=>serviceEntity(L,k,offerCopy(L.t,k)));
@@ -313,7 +314,7 @@ function layout(L,key,title,description,body,entity) {
   return `${head(L,{path,title,description,alt,ogType:profile?'profile':'website'})}
 ${home||key==='studio'?`<link rel="stylesheet" href="/assets/studio.css?v=${ver('assets/studio.css')}">`:''}
 ${key==='research'?`<link rel="stylesheet" href="/assets/research.css?v=${ver('assets/research.css')}">`:''}
-${key==='teams'?`<link rel="stylesheet" href="/assets/teams.css?v=${ver('assets/teams.css')}">`:''}
+${['teams','demos'].includes(key)?`<link rel="stylesheet" href="/assets/${key}.css?v=${ver('assets/'+key+'.css')}">`:''}
 ${home||studies.includes(key)?`<link rel="stylesheet" href="/assets/studies.css?v=${ver('assets/studies.css')}">`:''}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>
 </head><body class="${key}">${header(L,home,alt[switchLang])}
@@ -357,23 +358,23 @@ function homePage(L) {
     <dialog id="art"><button class="zoom" autofocus aria-label="${t('Close','Kapat')}">×</button><img loading="lazy" src="/assets/img/island.webp" width="1254" height="1254" alt="${t('Castle above the circuits','Devrelerin üzerindeki kale')}"></dialog>
   </section>
   <div class="wrap facts">
-  ${[['17',t('Years coding','Yıldır kod yazıyorum'),'#about'],['2017',t('Android release','Android oyunu'),routes.journey[lang]+'#well'],[String(projects.length),t('Projects & WIP','Proje ve deney'),routes.projects[lang]],[String(projects.filter(p=>p.demo).length),t('Live sites','Yayındaki siteler'),routes.projects[lang]+'?filter=demo']].map(([n,label,url])=>`<a href="${url}"><strong>${n}</strong><span>${label}</span></a>`).join('')}
+  ${[['17',t('Years coding','Yıldır kod yazıyorum'),'#about'],['2017',t('Android release','Android oyunu'),routes.journey[lang]+'#well'],[String(projects.length),t('Projects & WIP','Proje ve deney'),routes.projects[lang]],[String(demoCount),t('Live demos','Canlı demo'),routes.demos[lang]]].map(([n,label,url])=>`<a href="${url}"><strong>${n}</strong><span>${label}</span></a>`).join('')}
   </div>`;
   const features=`<section class="wrap section" id="work"><span id="live"></span>
-    <div class="section-head"><h2>${t('Selected work','Öne çıkan işler')}<em>.</em></h2>${link(routes.projects[lang],t('All projects','Tüm projeler')+` (${projects.length})`)}</div>
+    <div class="section-head"><h2>${t('Selected work','Öne çıkan işler')}<em>.</em></h2>${link(routes.demos[lang],t('Live demos','Canlı demolar')+` (${demoCount})`)}</div>
     <div class="features">${[1,0,2,3].map(i=>{
-      const p=projects[i],href=p.page?routes[p.page][lang]:p.demo;
+      const p=projects[i],href=p.page?routes[p.page][lang]:demoUrl(p,lang);
       const img=['llm-edge-bench.webp','sancak/river.jpg','','dollarbars.webp'][i];
       const tag=['AI · LLM Evals','WebGL · JavaScript','PyTorch · CUDA','Data · JavaScript'][i];
       return `<article id="${i===1?'sancak':i===2?'odyssnet':'case-'+i}">
         <a class="visual" href="${href}" aria-label="${p.name}">${img?`<img width="1200" height="675" src="/assets/img/${img}" alt="" loading="lazy">`:`<canvas id="core" aria-hidden="true"></canvas>`}</a>
         <div class="tag">${tag}</div><h3>${link(href,p.name,'project-title',ARROW)}</h3><p>${p.d[lang]}</p>
-        <div class="links"${i===2?' id="research"':''}>${p.page?link(href,t('Read the story','Detayları oku')):''}${p.demo?link(p.page==='odyss'&&lang==='tr'?p.demo.replace('#','?lang=tr#'):p.demo,i===1?t('Play','Oyna'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${link(p.url,'GitHub','textlink',ARROW)}${i===2?link(routes.research[lang],t('Three papers','Üç makale')):''}</div>
+        <div class="links"${i===2?' id="research"':''}>${p.page?link(href,t('Read the story','Detayları oku')):''}${p.demo?link(demoUrl(p,lang),i===1?t('Play','Oyna'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${link(p.url,'GitHub','textlink',ARROW)}${i===2?link(routes.research[lang],t('Three papers','Üç makale')):''}</div>
       </article>`;
     }).join('')}</div>
     <div class="build-notes">${[['Charlie7','2024 → 2026 · NLP'],['The Key','2023 → 2026 · Android'],['Basira','Python · MotionMap']].map(([name,tag])=>{
       const p=projects.find(p=>p.name===name);
-      return `<article><div class="tag">${tag}</div><h3>${link(p.page?routes[p.page][lang]:p.demo,name,'project-title')}</h3><p>${p.d[lang]}</p></article>`;
+      return `<article><div class="tag">${tag}</div><h3>${link(p.page?routes[p.page][lang]:demoUrl(p,lang),name,'project-title')}</h3><p>${p.d[lang]}</p></article>`;
     }).join('')}</div>
     <script defer src="/assets/core.js?v=${ver('assets/core.js')}"></script>
     ${preview(L,routes.studio[lang],arrow)}
@@ -491,16 +492,17 @@ function archive(L){
   const {t,htmlLang:lang}=L;
   const filters = {all:['All','Tümü'],wip:['Prototypes · WIP','Prototipler · WIP'],earlier:['Earlier work','Eski işler'],...categories,demo:['Live sites','Yayındaki siteler']};
   const list=projects.map((p,i)=>{
-    const href=projectUrl(p,lang);
+    const href=p.page?projectUrl(p,lang):demoUrl(p,lang)||p.url;
     return `<article class="record" data-group="${p.group}${p.wip?' wip':(p.fragment&&p.page!=='research'&&p.year!=='2026')||p.page==='city'?' earlier':''}${p.demo?' demo':''}">
       <div class="tag">${p.wip?'<b class="wip">WIP</b> ':''}${t(...categories[p.group])}${p.year?' · '+p.year:''}</div>
       <div><h2><a href="${href}">${projectName(p,lang)}</a></h2><p>${p.d[lang]}</p>${p.stack?'<small class="tools-used">'+p.stack+'</small>':''}</div>
-      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.page==='odyss'&&lang==='tr'?p.demo.replace('#','?lang=tr#'):p.demo,p.fragment==='rules'?t('Read','Oku'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.page==='sancak'?link(itchGame,'itch.io','textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
+      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(demoUrl(p,lang),p.page==='research'?t('Try experiment','Deneyi aç'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.page==='sancak'?link(itchGame,'itch.io','textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
     </article>`;
   }).join('');
   const body=`<section class="wrap section">
     <div class="kicker">${t('Project archive','Proje arşivi')}</div>
     <h1>${L.s2}<em>.</em></h1>
+    ${link(routes.demos[lang],t('Live demos','Canlı demolar')+` (${demoCount})`)}
     <div class="filter" hidden>
       <input type="search" aria-label="${t('Search projects','Proje ara')}" placeholder="${t('Search projects…','Proje ara…')}">
       <div>${Object.entries(filters).map(([k,v])=>`<button data-filter="${k}" aria-pressed="${k==='all'}">${t(...v)}</button>`).join('')}</div>
@@ -580,7 +582,7 @@ function resume(L){
 const saveTests=gameRepo+'/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37';
 const pairs=[homes,...Object.values(routes)];
 for(const [lang,L] of Object.entries(T)){
-  const renderers={home:homePage,research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
+  const renderers={home:homePage,demos:()=>gallery(L,{layout,link,arrow:ARROW,vimg,ver,mail}),research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
   for (const key of studies) renderers[key]=()=>study(L,key,{link,layout,mail,ver});
   for(const [key,render] of Object.entries(renderers)){
     const path=(key==='home'?homes:routes[key])[lang];
@@ -600,6 +602,7 @@ ${Object.entries({...pair,'x-default':pair.en}).map(([lang,p])=>`    <xhtml:link
 // One short discovery file. Link to the same HTML a visitor reads, in both languages.
 function readingList({htmlLang:lang,t}) {
   const titles = {
+    demos: t('Live demos','Canlı demolar'),
     home: t('Portfolio and contact','Portfolyo ve iletişim'),
     teams:t('Team leadership, volunteer teaching and merged contributions','Ekip liderliği, gönüllü eğitim ve kabul edilen katkılar'),
     rescue: offerCopy(t,'rescue').title,

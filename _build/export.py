@@ -5,6 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse
 import mimetypes
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = 'https://theomgdev.github.io'
@@ -22,6 +23,25 @@ with sync_playwright() as pw:
     page = browser.new_page(viewport={'width': 1200,'height': 630}, reduced_motion='reduce')
     page.route(ORIGIN+'/**',local)
     for lang, cv, home in [('en','/cv/','/'),('tr','/tr/ozgecmis/','/tr/')]:
+        page.emulate_media(media='screen')
+        page.goto(ORIGIN+('/demos/' if lang=='en' else '/tr/demolar/'))
+        page.add_style_tag(content="""
+          .mast,body:before,.demo-nav,.demo-head>div+div,.demo-end,
+          .demo-grid article>:not(.screen),.demo-grid article:not(#sancak,#Charlie7,#Trade-Evo-Lab){display:none}
+          .demo-index{width:100%;padding:0;display:grid;grid-template-columns:455px 1fr;align-items:center}
+          .demo-head{margin:0;padding-left:55px}
+          .demo-head h1{font-size:94px;max-width:7ch;letter-spacing:-.07em;line-height:.97;margin-top:20px}
+          .demo-head h1:after{content:"theomgdev.github.io";display:block;font:500 21px var(--mono);letter-spacing:0;margin-top:58px}
+          .demo-head .kicker{font-size:17px;letter-spacing:.025em}
+          .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 46px 0 0;align-content:center;height:630px}
+          .demo-grid article[id][data-topic]{grid-column:span 1}
+          .demo-grid #sancak{grid-column:span 2;order:-1}
+        """)
+        page.evaluate('document.fonts.ready')
+        page.locator('.screen:visible img').evaluate_all('imgs=>Promise.all(imgs.map(i=>i.decode()))')
+        page.screenshot(path=ROOT/f'assets/og-demos-{lang}.png')
+        if '--demos-only' in sys.argv:
+            continue
         page.emulate_media(media='print')
         page.goto(ORIGIN+cv)
         page.evaluate('document.fonts.ready')
