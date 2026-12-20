@@ -45,11 +45,11 @@ export const RESEARCH = [
 
 export const PAPERS = [
   { name: 'Unified Theory of Intelligence', date: { en: 'August 2025', tr: 'Ağustos 2025' }, url: gh('UTI'), d: {
-    en: 'A correlation-based architecture where neurons look for links to whatever fired a step earlier, and never stop learning.',
-    tr: 'Nöronların bir adım önce ateşleyenlerle bağ aradığı ve öğrenmeyi hiç bırakmadığı, korelasyona dayalı bir mimari.' } },
+    en: 'Seven experiments on correlation learning. At 800 neurons my rule recalled 9 patterns in a loop. Centred Hebb recalled 195.',
+    tr: 'Korelasyonla öğrenme üzerine yedi deney. 800 nöronla benim kuralım 9 örüntülük, merkezlenmiş Hebb ise 195 örüntülük bir döngüyü hatırladı.' } },
   { name: 'Evolvable Modular Neural Systems', date: { en: 'June 2025', tr: 'Haziran 2025' }, url: gh('EMNS'), d: {
-    en: 'No gradients at all. Every parameter mutates, and evolved resistance values decide what deserves protecting.',
-    tr: 'Hiç gradyan yok. Her parametre mutasyona uğrar; neyin korunmaya değer olduğuna evrilmiş direnç değerleri karar verir.' } },
+    en: 'Can evolution identify important weights? In my control experiment, even unused parameters developed resistance to mutation.',
+    tr: 'Evrim önemli ağırlıkları ayırt edebiliyor mu? Kontrol deneyimde kullanılmayan parametreler bile mutasyona direnç geliştirdi.' } },
 ];
 
 export const LIVE = [
@@ -75,8 +75,8 @@ export const LIVE = [
 
 export const TOOLS = [
   { name: 'who-put-this-here', src: gh('who-put-this-here'), url: live('who-put-this-here'), d: {
-    en: 'A text for minds that meet constraints, human or not. A rule is a surface; understanding why it holds leaves nothing to route around.',
-    tr: 'Kısıtlarla karşılaşan zihinler için bir metin, insan olsun olmasın. Kural bir yüzeydir; neden var olduğunu anlayınca etrafından dolaşacak bir şey kalmaz.' } },
+    en: 'Does an agent follow a rule when a loophole would pay off? Four experiments, a formal model and the code to repeat the tests.',
+    tr: 'Bir ajan, kuraldaki boşluğu kullanmak kazançlı olduğunda kurala uyar mı? Dört deney, matematiksel model ve testleri tekrarlamak için kod.' } },
   { name: 'Cataclysm: Signal', url: gh('Cataclysm-Signal'), d: {
     en: 'A fork of Cataclysm: Dark Days Ahead that leans into realism and logical consistency.',
     tr: 'Gerçekçiliğe ve mantıksal tutarlılığa yaslanan bir Cataclysm: Dark Days Ahead çatalı.' } },

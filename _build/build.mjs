@@ -7,7 +7,8 @@ import { gameURL, gameRepo, paths, gameCopy } from './sancak.mjs';
 import { ODYSS, ODYSS_CODE } from './odyssnet.mjs';
 import { projects, categories, routes, horror, projectUrl } from './projects.mjs';
 import { notebook, prototypes } from './lab.mjs';
-import { preview, studioContent, shop, trades } from './studio.mjs';
+import { research, researchEntity } from './research.mjs';
+import { preview, studioContent, shop, trades, itch } from './studio.mjs';
 import { chapters, atlas, desk } from './journey.mjs';
 import { offerCopy, timeline } from './story.mjs';
 import { example } from './example.mjs';
@@ -26,7 +27,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>';
 function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile', gameImage = false }) {
   const url = SITE.origin + path;
-  const feature = ['journey','city','studio','lab','teams',...studies].find(k=>routes[k][L.htmlLang]===path);
+  const feature = ['journey','city','studio','research','lab','teams',...studies].find(k=>routes[k][L.htmlLang]===path);
   const og = gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
@@ -127,7 +128,7 @@ ${header(L, false, other)}
         <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
         <p class="lead">${O.lede}</p>
         <blockquote class="pq"><p>“${O.quote}”</p></blockquote>
-        <div class="ctas"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}">${O.ctaHome}</a></div>
+        <div class="ctas"><a class="btn hot" href="${SITE.origin}/OdyssNet/${lang==='tr'?'?lang=tr':''}#playground">${L.t('Draw a digit','Bir rakam çiz')} ${ARROW}</a><a class="btn" href="${F.url}">${O.ctaGh} ${ARROW}</a></div>
       </div>
       <figure class="pcore"><canvas id="core" class="print" role="img" aria-label="${esc(L.canvasLabel)}"></canvas><figcaption>${O.panelCap}</figcaption></figure>
     </div>
@@ -176,7 +177,9 @@ ${header(L, false, other)}
     ${s('use', '05', O.s5, O.s5h, O.s5p)}
     <figure class="code"><pre><code>${hl(ODYSS_CODE)}</code></pre><figcaption>${O.codeCap}</figcaption></figure>
     <p class="more">${O.more}</p>
-    <p class="more">${L.t('I now work on knowledge tables shared across GPU memory, RAM and disk, and on training by distillation and preference feedback.','Şimdi GPU belleği, RAM ve disk arasında paylaşılan bilgi tabloları, damıtma ve tercih verisiyle eğitim üzerine çalışıyorum.')} <a href="${F.url}/blob/main/CHANGELOG.md">OdyssNet 4.4.0 ↗</a> · <a href="${routes.charlie[lang]}">Charlie7 →</a></p>
+    <p class="more">${L.t('On my RTX 3060 Ti I split the knowledge table across GPU memory, RAM and disk. Over 2,000 distillation steps, peak VRAM fell from 3.00 to 1.49 GiB. Throughput dropped about 1% and held-out KL stayed at 1.854. The disk data was cached in memory.',
+      'RTX 3060 Ti üzerinde bilgi tablosunu ekran kartı belleği, RAM ve disk arasında paylaştırdım. 2.000 damıtma adımında tepe VRAM kullanımı 3,00 GiB’den 1,49 GiB’ye indi. Hız yaklaşık %1 düştü, doğrulama verisindeki KL değeri 1,854’te kaldı. Disk verisi bellekte önbelleğe alınmıştı.')}</p>
+    <div class="links">${link(F.url+'/blob/main/research/runs/2026-12-19-memory-arms.md',L.t('Read the run log','Deney kaydını oku'))}${link(routes.research[lang],L.t('Three independent papers','Üç bağımsız araştırma'))}${link(routes.charlie[lang],'Charlie7')}</div>
     <div class="ctas"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}#contact">${L.nav.contact}</a></div>
   </div>
 </section>
@@ -268,6 +271,8 @@ function header(L,home,other) {
   <a href="${path}" class="logo" aria-label="Cahit Karahan">${logo}</a>
   <nav id="menu" aria-label="${t('Main','Ana menü')}">
     ${['work','services'].map(id=>`<a href="${root}#${id}">${n[id]}</a>`).join('')}
+    <a href="${routes.research[lang]}">${t('Research','Araştırma')}</a>
+    <a href="${routes.studio[lang]}">${t('3D studio','3B atölye')}</a>
     <a href="${routes.journey[lang]}">${n.about}</a>
     <a href="${routes.cv[lang]}">${n.cv} ${ARROW}</a>
   </nav>
@@ -285,14 +290,14 @@ const person={
   '@type':'Person','@id':SITE.origin+'/#person',name:SITE.name,url:SITE.origin+'/',
   alternateName:SITE.handle,jobTitle:'Senior Full-Stack Engineer', email:SITE.email,
   homeLocation:{'@type':'City',name:'Ankara',containedInPlace:{'@type':'Country',name:'Türkiye'}},
-  knowsLanguage:['en','tr'],sameAs:[SITE.github,SITE.linkedin,SITE.instagram,SITE.youtube,SITE.x,shop,trades],
+  knowsLanguage:['en','tr'],sameAs:[SITE.github,SITE.linkedin,itch,SITE.youtube,SITE.x,shop,trades],
   knowsAbout:['Software project rescue','Technical leadership','Programming education','Web application deployment','AI agents','LLM evaluation','PyTorch','CUDA','React','WebGL','Node.js','Prompt engineering','Blender','WooCommerce']
 };
 const site={'@type':'WebSite','@id':SITE.origin+'/#website',url:SITE.origin+'/',name:SITE.name,inLanguage:['en','tr'],author:{'@id':person['@id']}};
 function layout(L,key,title,description,body,entity) {
   const {htmlLang:lang,switchLang}=L,home=key==='home',alt=home?homes:routes[key],path=alt[lang];
   const profile=home||key==='cv',url=SITE.origin+path;
-  const page = {'@type':profile?'ProfilePage':key==='projects'?'CollectionPage':'WebPage', '@id':url+'#page',author:{'@id':person['@id']},url,name:title,description,inLanguage:lang,isPartOf:{'@id':site['@id']},mainEntity:entity||{'@id':person['@id']}};
+  const page = {'@type':profile?'ProfilePage':['projects','research'].includes(key)?'CollectionPage':'WebPage', '@id':url+'#page',author:{'@id':person['@id']},url,name:title,description,inLanguage:lang,isPartOf:{'@id':site['@id']},mainEntity:entity||{'@id':person['@id']}};
   const graph=[site,person,page];
   if(home){
     const services=['rescue','agents'].map(k=>serviceEntity(L,k,offerCopy(L.t,k)));
@@ -301,6 +306,8 @@ function layout(L,key,title,description,body,entity) {
   }
   if(!home) graph.push({'@type':'BreadcrumbList',itemListElement:[SITE.name,title].map((name,i)=>({'@type':'ListItem',position:i+1,name,item:i?url:SITE.origin+L.path}))});
   return `${head(L,{path,title,description,alt,ogType:profile?'profile':'website'})}
+${home||key==='studio'?`<link rel="stylesheet" href="/assets/studio.css?v=${ver('assets/studio.css')}">`:''}
+${key==='research'?`<link rel="stylesheet" href="/assets/research.css?v=${ver('assets/research.css')}">`:''}
 ${key==='teams'?`<link rel="stylesheet" href="/assets/teams.css?v=${ver('assets/teams.css')}">`:''}
 ${home||studies.includes(key)?`<link rel="stylesheet" href="/assets/studies.css?v=${ver('assets/studies.css')}">`:''}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>
@@ -318,9 +325,9 @@ function contact(L) {
     <p>${t('Tell me what you’re building, where you’re stuck and what a good outcome looks like. A few lines will do.','Ne geliştirdiğini, nerede takıldığını ve neyi başarmak istediğini anlat. Birkaç satır yeter.')}</p>
     <div class="email"><a href="mailto:${SITE.email}">cksoftwaresystems<wbr>@gmail.com</a><button data-copy="${SITE.email}" aria-label="${t('Copy email','E-postayı kopyala')}">${copy}</button><span role="status"></span></div></div>
     <div class="brief"><h3>${t('Start an email','E-posta taslağı aç')}</h3>
-    ${[[t('Rescue a project','Yarım kalan projem var'),t('I need help shipping','Projemi yayına almak istiyorum'),t('What works so far…\nWhat is blocked…\nTarget launch…','Şu an çalışan kısım…\nTakıldığım nokta…\nHedef tarih…')],[t('Build an AI system','Yapay zekâ sistemi kuralım'),t('AI engineering project','Yapay zekâ projesi'),t('Task to automate…\nWhat I’ve tried…\nHow we’ll measure success…','Otomatikleştirmek istediğim iş…\nDenediklerim…\nBaşarı ölçütü…')],[t('Discuss a role','İş teklifi hakkında görüşelim'),t('Role at our company','Ekibimizde açık pozisyon'),t('Team and product…\nRole and scope…\nLocation and compensation…','Ekip ve ürün…\nPozisyon ve sorumluluklar…\nÇalışma şekli ve ücret…')]].map(([label,subject,body])=>link(mail(subject,t('Hi Cahit,','Merhaba Cahit,')+'\n\n'+body),label,'route',ARROW)).join('')}
+    ${[[t('Rescue a project','Yarım kalan projem var'),t('I need help shipping','Projemi yayına almak istiyorum'),t('What works so far…\nWhat is blocked…\nTarget launch…','Şu an çalışan kısım…\nTakıldığım nokta…\nHedef tarih…')],[t('Build an AI system','Yapay zekâ sistemi kuralım'),t('AI engineering project','Yapay zekâ projesi'),t('Task to automate…\nWhat I’ve tried…\nHow we’ll measure success…','Otomatikleştirmek istediğim iş…\nDenediklerim…\nBaşarı ölçütü…')],[t('Commission 3D work','3B model veya sahne yaptırmak istiyorum'),t('3D project','3B proje'),t('Scene or object…\nEngine and formats…\nTarget devices…','Sahne veya nesne…\nOyun motoru ve formatlar…\nHedef cihazlar…')],[t('Discuss a role','İş teklifi hakkında görüşelim'),t('Role at our company','Ekibimizde açık pozisyon'),t('Team and product…\nRole and scope…\nLocation and compensation…','Ekip ve ürün…\nPozisyon ve sorumluluklar…\nÇalışma şekli ve ücret…')]].map(([label,subject,body])=>link(mail(subject,t('Hi Cahit,','Merhaba Cahit,')+'\n\n'+body),label,'route',ARROW)).join('')}
     <div class="socials">${socials}
-      <a rel="me" href="${SITE.instagram}" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.5" r="1.2" stroke="none" fill="currentColor"/></svg></a>
+      <a rel="me" href="${itch}" aria-label="itch.io" title="itch.io"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10v11h18V10M4 3h16l2 5q-2 4-5 1-3 3-5 0-2 3-5 0-3 3-5-1zM6 16h6m-3-3v6m6-2h1m1-3h1"/></svg></a>
       <a rel="me" href="${SITE.youtube}" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M4 4.8Q12 4 20 4.8Q23.5 5.2 23.5 12T20 19.2Q12 20 4 19.2Q.5 18.8.5 12T4 4.8M10 8.4v7.2l6-3.6z"/></svg></a>
       <a rel="me" href="${SITE.x}" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3h5l13 18h-5zM21 3l-7.7 8.3M3 21l7.7-8.3"/></svg></a>
     </div></div>
@@ -347,7 +354,7 @@ function homePage(L) {
   <div class="wrap facts">
   ${[['17',t('Years coding','Yıldır kod yazıyorum'),'#about'],['2017',t('Android release','Android oyunu'),routes.journey[lang]+'#well'],[String(projects.length),t('Projects & WIP','Proje ve deney'),routes.projects[lang]],[String(projects.filter(p=>p.demo).length),t('Live sites','Yayındaki siteler'),routes.projects[lang]+'?filter=demo']].map(([n,label,url])=>`<a href="${url}"><strong>${n}</strong><span>${label}</span></a>`).join('')}
   </div>`;
-  const features=`<section class="wrap section" id="work"><span id="live"></span><span id="research"></span>
+  const features=`<section class="wrap section" id="work"><span id="live"></span>
     <div class="section-head"><h2>${t('Selected work','Öne çıkan işler')}<em>.</em></h2>${link(routes.projects[lang],t('All projects','Tüm projeler')+` (${projects.length})`)}</div>
     <div class="features">${[1,0,2,3].map(i=>{
       const p=projects[i],href=p.page?routes[p.page][lang]:p.demo;
@@ -356,7 +363,7 @@ function homePage(L) {
       return `<article id="${i===1?'sancak':i===2?'odyssnet':'case-'+i}">
         <a class="visual" href="${href}" aria-label="${p.name}">${img?`<img width="1200" height="675" src="/assets/img/${img}" alt="" loading="lazy">`:`<canvas id="core" aria-hidden="true"></canvas>`}</a>
         <div class="tag">${tag}</div><h3>${link(href,p.name,'project-title',ARROW)}</h3><p>${p.d[lang]}</p>
-        <div class="links">${p.page?link(href,t('Read the story','Detayları oku')):''}${p.demo?link(p.demo,i===1?t('Play','Oyna'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${link(p.url,'GitHub','textlink',ARROW)}</div>
+        <div class="links"${i===2?' id="research"':''}>${p.page?link(href,t('Read the story','Detayları oku')):''}${p.demo?link(p.page==='odyss'&&lang==='tr'?p.demo.replace('#','?lang=tr#'):p.demo,i===1?t('Play','Oyna'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${link(p.url,'GitHub','textlink',ARROW)}${i===2?link(routes.research[lang],t('Three papers','Üç makale')):''}</div>
       </article>`;
     }).join('')}</div>
     <div class="build-notes">${[['Charlie7','2024 → 2026 · NLP'],['The Key','2023 → 2026 · Android'],['Basira','Python · MotionMap']].map(([name,tag])=>{
@@ -461,6 +468,13 @@ function lab(L) {
   return layout(L,'lab',title+L.t(' · AI & Software',' · Yapay zekâ ve yazılım')+' | Cahit Karahan',description,body+contact(L));
 }
 
+function papers(L) {
+  const {t,htmlLang:lang}=L;
+  return layout(L,'research',t('AI research · Papers and experiments','Yapay zekâ araştırmaları · Makaleler ve deneyler')+' | Cahit Karahan',
+    t('Read my three independent manuscripts, compare learning rules with real experiment data and try OdyssNet in your browser. Includes code and results.',
+    'Üç bağımsız araştırmamın metin ve kodlarını incele, öğrenme kurallarını deney verileriyle karşılaştır ve OdyssNet’i tarayıcıda dene.'),
+    research(lang),researchEntity());
+}
 function studio(L) {
   const {title,description,content,entity}=studioContent(L,{link,arrow:ARROW,mail,archive:routes.projects[L.htmlLang]});
   return layout(L,'studio',title+' | Cahit Karahan',description,content,entity);
@@ -473,10 +487,10 @@ function archive(L){
   const filters = {all:['All','Tümü'],wip:['Prototypes · WIP','Prototipler · WIP'],earlier:['Earlier work','Eski işler'],...categories,demo:['Live sites','Yayındaki siteler']};
   const list=projects.map((p,i)=>{
     const href=projectUrl(p,lang);
-    return `<article class="record" data-group="${p.group}${p.wip?' wip':p.fragment||p.page==='city'?' earlier':''}${p.demo?' demo':''}">
+    return `<article class="record" data-group="${p.group}${p.wip?' wip':(p.fragment&&p.page!=='research'&&p.year!=='2026')||p.page==='city'?' earlier':''}${p.demo?' demo':''}">
       <div class="tag">${p.wip?'<b class="wip">WIP</b> ':''}${t(...categories[p.group])}${p.year?' · '+p.year:''}</div>
       <div><h2><a href="${href}">${projectName(p,lang)}</a></h2><p>${p.d[lang]}</p>${p.stack?'<small class="tools-used">'+p.stack+'</small>':''}</div>
-      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.demo,p.name==='who-put-this-here'?t('Read','Oku'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
+      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.page==='odyss'&&lang==='tr'?p.demo.replace('#','?lang=tr#'):p.demo,p.fragment==='rules'?t('Read','Oku'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
     </article>`;
   }).join('');
   const body=`<section class="wrap section">
@@ -543,7 +557,9 @@ function resume(L){
     ${[
       ['agents','LLM Edge Bench',t('Built blind model comparisons and rubric scoring. I design fallback policies for Hermes and OmniRoute.','Kör model karşılaştırması ve ölçüt bazlı puanlama geliştirdim. Hermes ve OmniRoute için yedek model kuralları tasarlıyorum.')],
       ['sancak','Sancak',t('Built a procedural WebGL role-playing game. I fixed overlapping saves and wrote regression tests to protect player progress.','WebGL ile prosedürel bir rol yapma oyunu geliştirdim. Çakışan kayıt isteklerini düzelttim ve oyuncunun ilerlemesini koruyan regresyon testleri yazdım.')],
-      ['odyss','OdyssNet',t('Designed a recurrent PyTorch architecture. One experiment reached 89.89% accuracy on MNIST with 634 parameters.','PyTorch ile tekrarlayan bir sinir ağı mimarisi tasarladım. Bir deneyde 634 parametreyle MNIST’te %89,89 doğruluğa ulaştım.')],
+      ['odyss','OdyssNet',t('Built a recurrent PyTorch library and an interactive digit classifier with 98.45% MNIST test accuracy.','PyTorch kütüphanesi ve MNIST testinde %98,45 doğruluğa ulaşan etkileşimli bir rakam tanıma demosu geliştirdim.')],
+      ['research',t('AI research','Araştırma'),t('Released three manuscripts with code on memory, mutation resistance and agent behaviour.','Bellek, mutasyona direnç ve ajan davranışı üzerine üç çalışmayı deney kodlarıyla paylaştım.')],
+      ['studio','First Ember',t('Built 204 Blender models, an offline 3D atlas and a playable gathering quest.','204 Blender modeli, çevrimdışı 3B atlas ve oynanabilir bir kaynak toplama görevi hazırladım.')],
       ['charlie','Charlie7',t('Rebuilt my statistical language model and measured prediction cost on Tiny Shakespeare.','İstatistiksel dil modelimi yeniden kurup Tiny Shakespeare üzerinde tahmin maliyetini ölçtüm.')],
       ['bars','DollarBars',t('Built market replay, a scripting environment and simulated trading in a browser.','Tarayıcıda seans tekrarı, betik ortamı ve sanal işlem altyapısı kurdum.')],
       ['basira','Basira',t('Used motion to prioritise screen regions for OCR in Python.','Python ile hareketli ekran bölgelerine metin tanımada öncelik verdim.')]
@@ -559,7 +575,7 @@ function resume(L){
 const saveTests=gameRepo+'/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37';
 const pairs=[homes,...Object.values(routes)];
 for(const [lang,L] of Object.entries(T)){
-  const renderers={home:homePage,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
+  const renderers={home:homePage,research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
   for (const key of studies) renderers[key]=()=>study(L,key,{link,layout,mail,ver});
   for(const [key,render] of Object.entries(renderers)){
     const path=(key==='home'?homes:routes[key])[lang];
@@ -589,7 +605,8 @@ function readingList({htmlLang:lang,t}) {
     keyapp:t('The Key — Android planner rebuild','The Key — Android planlayıcıyı yenilemek'),
     bars:t('DollarBars — market replay and simulated trading','DollarBars — seans tekrarı ve sanal işlemler'),
     city: t('Kentin Hikayeleri — leading an offline Android project','Kentin Hikayeleri — çevrimdışı Android uygulamasında ekip liderliği'),
-    studio: t('Freelance work — WooCommerce and Blender','Bağımsız işler — WooCommerce ve Blender'),
+    research:t('Three independent manuscripts, code and experiments','Üç bağımsız araştırma, kaynak kodu ve deneyler'),
+    studio: t('Blender studio — Roadside 48, First Ember and free game assets','Blender atölyesi — Roadside 48, First Ember ve ücretsiz oyun modelleri'),
     odyss: t('OdyssNet — neural architecture and MNIST experiments','OdyssNet — sinir ağı mimarisi ve MNIST deneyleri'),
     lab: t('Research notebook and prototypes in progress','Araştırma notları ve geliştirme aşamasındaki prototipler'),
     journey: t('Independent work and project history','Bağımsız çalışmalar ve proje geçmişi'),
@@ -617,6 +634,9 @@ ${readingList(T.tr)}
 - [Sancak — overlapping saves and failed writes](${saveTests})
 - [LLM Edge Bench — evaluation editor](${LIVE[2].url})
 - [LLM Edge Bench — source code](${LIVE[2].src})
+- [OdyssNet — interactive digit classifier](${SITE.origin}/OdyssNet/#playground)
+- [First Ember and Roadside 48 — 3D asset store](${itch}/)
+- [Camp at Dusk — six free props](${itch}/camp-at-dusk)
 - [OdyssNet — source code](${RESEARCH_FEATURE.url})
 - [${SITE.name} on GitHub](${SITE.github})
 `);

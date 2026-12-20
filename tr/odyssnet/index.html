@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OdyssNet · gizli katmansız sinir ağları · Cahit Karahan</title>
-<meta name="description" content="OdyssNet, gizli katmanı olmayan sinir ağları için bir PyTorch kütüphanesi: birkaç adım boyunca düşünen tek bir N×N matris. 634 parametre, MNIST'te %89,89.">
+<meta name="description" content="OdyssNet demosunda bir rakam çiz. PyTorch ile kurduğum sinir ağlarını, 634 parametreli deneyi ve GPU bellek ölçümlerini incele.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://theomgdev.github.io/tr/odyssnet/">
 <link rel="describedby" href="/llms.txt" type="text/plain">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Cahit Karahan">
 <meta property="og:title" content="OdyssNet · gizli katmansız sinir ağları · Cahit Karahan">
-<meta property="og:description" content="OdyssNet, gizli katmanı olmayan sinir ağları için bir PyTorch kütüphanesi: birkaç adım boyunca düşünen tek bir N×N matris. 634 parametre, MNIST'te %89,89.">
+<meta property="og:description" content="OdyssNet demosunda bir rakam çiz. PyTorch ile kurduğum sinir ağlarını, 634 parametreli deneyi ve GPU bellek ölçümlerini incele.">
 <meta property="og:url" content="https://theomgdev.github.io/tr/odyssnet/">
 <meta property="og:image" content="https://theomgdev.github.io/assets/og-tr.png">
 <meta property="og:image:width" content="1200">
@@ -28,15 +28,15 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OdyssNet · gizli katmansız sinir ağları · Cahit Karahan">
-<meta name="twitter:description" content="OdyssNet, gizli katmanı olmayan sinir ağları için bir PyTorch kütüphanesi: birkaç adım boyunca düşünen tek bir N×N matris. 634 parametre, MNIST'te %89,89.">
+<meta name="twitter:description" content="OdyssNet demosunda bir rakam çiz. PyTorch ile kurduğum sinir ağlarını, 634 parametreli deneyi ve GPU bellek ölçümlerini incele.">
 <meta name="twitter:image" content="https://theomgdev.github.io/assets/og-tr.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=6a66bb73">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theomgdev.github.io/#website","url":"https://theomgdev.github.io/","name":"Cahit Karahan","inLanguage":["en","tr"],"author":{"@id":"https://theomgdev.github.io/#person"}},{"@type":"Person","@id":"https://theomgdev.github.io/#person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","alternateName":"theomgdev","jobTitle":"Senior Full-Stack Engineer","email":"cksoftwaresystems@gmail.com","homeLocation":{"@type":"City","name":"Ankara","containedInPlace":{"@type":"Country","name":"Türkiye"}},"knowsLanguage":["en","tr"],"sameAs":["https://github.com/theomgdev","https://www.linkedin.com/in/omgdev/","https://www.instagram.com/dynamitemuhendis/","https://www.youtube.com/@cahitkarahan2720","https://x.com/dynamicmuhendis","https://www.cgtrader.com/designers/omgdev","https://www.r10.net/profil/153056-omgdev.html"],"knowsAbout":["Software project rescue","Technical leadership","Programming education","Web application deployment","AI agents","LLM evaluation","PyTorch","CUDA","React","WebGL","Node.js","Prompt engineering","Blender","WooCommerce"]},{"@type":"SoftwareSourceCode","@id":"https://theomgdev.github.io/odyssnet/#code","name":"OdyssNet","codeRepository":"https://github.com/theomgdev/OdyssNet","programmingLanguage":"Python","runtimePlatform":"PyTorch","license":"https://opensource.org/licenses/MIT","description":"OdyssNet is a PyTorch library for neural networks with no hidden layers: one N×N matrix that thinks for several steps. 634 parameters, 89.89% on MNIST.","author":{"@id":"https://theomgdev.github.io/#person"},"url":"https://theomgdev.github.io/odyssnet/"},{"@type":"WebPage","@id":"https://theomgdev.github.io/tr/odyssnet/#page","url":"https://theomgdev.github.io/tr/odyssnet/","name":"OdyssNet · gizli katmansız sinir ağları · Cahit Karahan","inLanguage":"tr","isPartOf":{"@id":"https://theomgdev.github.io/#website"},"about":{"@id":"https://theomgdev.github.io/odyssnet/#code"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cahit Karahan","item":"https://theomgdev.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Araştırma","item":"https://theomgdev.github.io/tr/#work"},{"@type":"ListItem","position":3,"name":"OdyssNet","item":"https://theomgdev.github.io/tr/odyssnet/"}]}]}</script>
+<link rel="stylesheet" href="/assets/site.css?v=096f7a36">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theomgdev.github.io/#website","url":"https://theomgdev.github.io/","name":"Cahit Karahan","inLanguage":["en","tr"],"author":{"@id":"https://theomgdev.github.io/#person"}},{"@type":"Person","@id":"https://theomgdev.github.io/#person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","alternateName":"theomgdev","jobTitle":"Senior Full-Stack Engineer","email":"cksoftwaresystems@gmail.com","homeLocation":{"@type":"City","name":"Ankara","containedInPlace":{"@type":"Country","name":"Türkiye"}},"knowsLanguage":["en","tr"],"sameAs":["https://github.com/theomgdev","https://www.linkedin.com/in/omgdev/","https://theomgdev.itch.io","https://www.youtube.com/@cahitkarahan2720","https://x.com/dynamicmuhendis","https://www.cgtrader.com/designers/omgdev","https://www.r10.net/profil/153056-omgdev.html"],"knowsAbout":["Software project rescue","Technical leadership","Programming education","Web application deployment","AI agents","LLM evaluation","PyTorch","CUDA","React","WebGL","Node.js","Prompt engineering","Blender","WooCommerce"]},{"@type":"SoftwareSourceCode","@id":"https://theomgdev.github.io/odyssnet/#code","name":"OdyssNet","codeRepository":"https://github.com/theomgdev/OdyssNet","programmingLanguage":"Python","runtimePlatform":"PyTorch","license":"https://opensource.org/licenses/MIT","description":"Draw a digit in my OdyssNet demo. Explore recurrent networks in PyTorch, the 634-parameter experiment and GPU memory measurements.","author":{"@id":"https://theomgdev.github.io/#person"},"url":"https://theomgdev.github.io/odyssnet/"},{"@type":"WebPage","@id":"https://theomgdev.github.io/tr/odyssnet/#page","url":"https://theomgdev.github.io/tr/odyssnet/","name":"OdyssNet · gizli katmansız sinir ağları · Cahit Karahan","inLanguage":"tr","isPartOf":{"@id":"https://theomgdev.github.io/#website"},"about":{"@id":"https://theomgdev.github.io/odyssnet/#code"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cahit Karahan","item":"https://theomgdev.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Araştırma","item":"https://theomgdev.github.io/tr/#work"},{"@type":"ListItem","position":3,"name":"OdyssNet","item":"https://theomgdev.github.io/tr/odyssnet/"}]}]}</script>
 </head>
 <body class="sub">
 <script defer src="/assets/core.js?v=d8d3f4bd"></script>
@@ -45,6 +45,8 @@
   <a href="/tr/" class="logo" aria-label="Cahit Karahan"><svg viewBox="0 0 75 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg></a>
   <nav id="menu" aria-label="Ana menü">
     <a href="/tr/#work">Projeler</a><a href="/tr/#services">Hizmetler</a>
+    <a href="/tr/arastirma/">Araştırma</a>
+    <a href="/tr/projeler/bagimsiz-isler/">3B atölye</a>
     <a href="/tr/hikayem/">Hikâyem</a>
     <a href="/tr/ozgecmis/">Özgeçmiş <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
   </nav>
@@ -62,7 +64,7 @@
         <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
         <p class="lead">Gizli katmanı olmayan bir sinir ağı. Daha derine yığmak yerine daha çok adım çalışan tek bir N×N matris.</p>
         <blockquote class="pq"><p>“Zaman, nihai gizli katmandır.”</p></blockquote>
-        <div class="ctas"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">GitHub'da oku <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/tr/">Diğer her şeye dön</a></div>
+        <div class="ctas"><a class="btn hot" href="https://theomgdev.github.io/OdyssNet/?lang=tr#playground">Bir rakam çiz <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="https://github.com/theomgdev/OdyssNet">GitHub'da oku <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a></div>
       </div>
       <figure class="pcore"><canvas id="core" class="print" role="img" aria-label="56 nöronlu etkileşimli tekrarlayan ağ"></canvas><figcaption>Canlı çalışan küçük bir çekirdek: 56 nöron, tek matris, bir Hebbian iz. İmleci üstünde gezdir.</figcaption></figure>
     </div>
@@ -139,7 +141,8 @@ trainer = OdyssNetTrainer(model, lr=<i class="n">1e-4</i>, device=device)
 inputs = torch.randn(<i class="n">100</i>, <i class="n">1</i>)
 trainer.fit(inputs, inputs, epochs=<i class="n">50</i>)</code></pre><figcaption>README'deki en küçük ağ: iki nöron, gizli katman yok.</figcaption></figure>
     <p class="more">README çok daha ileri gidiyor: gerçek KV önbellekli zamansal dikkat, birebir kontrol için kapatılabilen Hebbian plastisite, uzun bağımlılıkları yine de öğrenen kesik eğitim ve model boyutları arasında beceri nakli.</p>
-    <p class="more">Şimdi GPU belleği, RAM ve disk arasında paylaşılan bilgi tabloları, damıtma ve tercih verisiyle eğitim üzerine çalışıyorum. <a href="https://github.com/theomgdev/OdyssNet/blob/main/CHANGELOG.md">OdyssNet 4.4.0 ↗</a> · <a href="/tr/projeler/charlie7/">Charlie7 →</a></p>
+    <p class="more">RTX 3060 Ti üzerinde bilgi tablosunu ekran kartı belleği, RAM ve disk arasında paylaştırdım. 2.000 damıtma adımında tepe VRAM kullanımı 3,00 GiB’den 1,49 GiB’ye indi. Hız yaklaşık %1 düştü, doğrulama verisindeki KL değeri 1,854’te kaldı. Disk verisi bellekte önbelleğe alınmıştı.</p>
+    <div class="links"><a href="https://github.com/theomgdev/OdyssNet/blob/main/research/runs/2026-12-19-memory-arms.md" class="textlink">Deney kaydını oku <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="/tr/arastirma/" class="textlink">Üç bağımsız araştırma <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="/tr/projeler/charlie7/" class="textlink">Charlie7 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
     <div class="ctas"><a class="btn pri" href="https://github.com/theomgdev/OdyssNet" rel="noopener">GitHub'da oku <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a class="btn" href="/tr/#contact">İletişim</a></div>
   </div>
 </section>

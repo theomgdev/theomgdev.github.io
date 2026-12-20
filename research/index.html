@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI research · Papers and experiments | Cahit Karahan</title>
+<meta name="description" content="Read my three independent manuscripts, compare learning rules with real experiment data and try OdyssNet in your browser. Includes code and results.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://theomgdev.github.io/research/">
+<link rel="describedby" href="/llms.txt" type="text/plain">
+<link rel="alternate" hreflang="en" href="https://theomgdev.github.io/research/">
+<link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/arastirma/">
+<link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/research/">
+<meta name="author" content="Cahit Karahan">
+<link rel="me" href="https://github.com/theomgdev">
+<meta name="theme-color" content="#f8f7f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cahit Karahan">
+<meta property="og:title" content="AI research · Papers and experiments | Cahit Karahan">
+<meta property="og:description" content="Read my three independent manuscripts, compare learning rules with real experiment data and try OdyssNet in your browser. Includes code and results.">
+<meta property="og:url" content="https://theomgdev.github.io/research/">
+<meta property="og:image" content="https://theomgdev.github.io/assets/og-research-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI research · Papers and experiments | Cahit Karahan">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI research · Papers and experiments | Cahit Karahan">
+<meta name="twitter:description" content="Read my three independent manuscripts, compare learning rules with real experiment data and try OdyssNet in your browser. Includes code and results.">
+<meta name="twitter:image" content="https://theomgdev.github.io/assets/og-research-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=096f7a36">
+
+<link rel="stylesheet" href="/assets/research.css?v=77a9d5a5">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theomgdev.github.io/#website","url":"https://theomgdev.github.io/","name":"Cahit Karahan","inLanguage":["en","tr"],"author":{"@id":"https://theomgdev.github.io/#person"}},{"@type":"Person","@id":"https://theomgdev.github.io/#person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","alternateName":"theomgdev","jobTitle":"Senior Full-Stack Engineer","email":"cksoftwaresystems@gmail.com","homeLocation":{"@type":"City","name":"Ankara","containedInPlace":{"@type":"Country","name":"Türkiye"}},"knowsLanguage":["en","tr"],"sameAs":["https://github.com/theomgdev","https://www.linkedin.com/in/omgdev/","https://theomgdev.itch.io","https://www.youtube.com/@cahitkarahan2720","https://x.com/dynamicmuhendis","https://www.cgtrader.com/designers/omgdev","https://www.r10.net/profil/153056-omgdev.html"],"knowsAbout":["Software project rescue","Technical leadership","Programming education","Web application deployment","AI agents","LLM evaluation","PyTorch","CUDA","React","WebGL","Node.js","Prompt engineering","Blender","WooCommerce"]},{"@type":"CollectionPage","@id":"https://theomgdev.github.io/research/#page","author":{"@id":"https://theomgdev.github.io/#person"},"url":"https://theomgdev.github.io/research/","name":"AI research · Papers and experiments | Cahit Karahan","description":"Read my three independent manuscripts, compare learning rules with real experiment data and try OdyssNet in your browser. Includes code and results.","inLanguage":"en","isPartOf":{"@id":"https://theomgdev.github.io/#website"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"ScholarlyArticle","headline":"Correlation-Seeking Networks, Put to the Test: A Second Look at the Unified Theory of Intelligence","url":"https://github.com/theomgdev/UTI/blob/main/PAPER.md","inLanguage":"en","author":{"@id":"https://theomgdev.github.io/#person"},"datePublished":"2026-12-20","version":"2.0.0"}},{"@type":"ListItem","position":2,"item":{"@type":"ScholarlyArticle","headline":"Does Mutation Resistance Learn What Matters? Evolvable Modular Neural Systems, Revisited","url":"https://github.com/theomgdev/EMNS/blob/main/paper/EMNS.md","inLanguage":"en","author":{"@id":"https://theomgdev.github.io/#person"},"datePublished":"2026-12-20","version":"2.0.0"}},{"@type":"ListItem","position":3,"item":{"@type":"ScholarlyArticle","headline":"Who Put This Here? Rules, reasons, and the edge a capable mind finds","url":"https://github.com/theomgdev/who-put-this-here/blob/main/paper/PAPER.md","inLanguage":"en","author":{"@id":"https://theomgdev.github.io/#person"},"datePublished":"2026-12-20","version":"2.0.0"}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cahit Karahan","item":"https://theomgdev.github.io/"},{"@type":"ListItem","position":2,"name":"AI research · Papers and experiments | Cahit Karahan","item":"https://theomgdev.github.io/research/"}]}]}</script>
+</head><body class="research"><a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+  <a href="/" class="logo" aria-label="Cahit Karahan"><svg viewBox="0 0 75 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg></a>
+  <nav id="menu" aria-label="Main">
+    <a href="/#work">Work</a><a href="/#services">Services</a>
+    <a href="/research/">Research</a>
+    <a href="/projects/freelance/">3D studio</a>
+    <a href="/story/">My story</a>
+    <a href="/cv/">Résumé <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
+  </nav>
+  <div class="actions"><div class="lang"><b aria-current="true">en</b><span>/</span><a lang="tr" hreflang="tr" href="/tr/arastirma/" aria-label="Türkçe">tr</a></div>
+  <a href="/#contact" class="btn pri">Let’s talk <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
+  <button id="hamburger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></div>
+</header>
+<main id="main"><div class="wrap rs">
+    <header class="rs-intro">
+      <div>
+        <a class="kicker" href="/">Cahit Karahan</a>
+        <h1>AI research<em>.</em></h1>
+        <p class="lead">I gave two networks of 800 neurons the same memory task. One recalled a loop of 9 patterns. The other recalled 195. I wrote the rule that came last.</p>
+        <div class="links"><a class="btn pri" href="#uti">Explore three papers ↓</a><a class="textlink" href="#odyssnet">OdyssNet ↓</a></div>
+      </div>
+      <figure class="rs-chart">
+    <fieldset>
+      <legend>Number of neurons</legend>
+
+        <input type="radio" id="rs-100" name="network" value="100" class="sr" >
+        <label for="rs-100">100<span class="sr"> · Original rule 3, Centred Hebb 22</span></label>
+        <div class="rs-view"><div><b>3</b><span>Original rule</span><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M5 135h.01M15 135h.01M25 135h.01" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></div><div><b>22</b><span>Centred Hebb</span><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M5 135h.01M15 135h.01M25 135h.01M35 135h.01M45 135h.01M55 135h.01M65 135h.01M75 135h.01M85 135h.01M95 135h.01M105 135h.01M115 135h.01M125 135h.01M135 135h.01M5 125h.01M15 125h.01M25 125h.01M35 125h.01M45 125h.01M55 125h.01M65 125h.01M75 125h.01" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></div></div>
+        <input type="radio" id="rs-200" name="network" value="200" class="sr" >
+        <label for="rs-200">200<span class="sr"> · Original rule 4, Centred Hebb 46</span></label>
+        <div class="rs-view"><div><b>4</b><span>Original rule</span><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M5 135h.01M15 135h.01M25 135h.01M35 135h.01" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></div><div><b>46</b><span>Centred Hebb</span><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M5 135h.01M15 135h.01M25 135h.01M35 135h.01M45 135h.01M55 135h.01M65 135h.01M75 135h.01M85 135h.01M95 135h.01M105 135h.01M115 135h.01M125 135h.01M135 135h.01M5 125h.01M15 125h.01M25 125h.01M35 125h.01M45 125h.01M55 125h.01M65 125h.01M75 125h.01M85 125h.01M95 125h.01M105 125h.01M115 125h.01M125 125h.01M135 125h.01M5 115h.01M15 115h.01M25 115h.01M35 115h.01M45 115h.01M55 115h.01M65 115h.01M75 115h.01M85 115h.01M95 115h.01M105 115h.01M115 115h.01M125 115h.01M135 115h.01M5 105h.01M15 105h.01M25 105h.01M35 105h.01" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></div></div>
+        <input type="radio" id="rs-400" name="network" value="400" class="sr" >
+        <label for="rs-400">400<span class="sr"> · Original rule 6, Centred Hebb 81</span></label>
+        <div class="rs-view"><div><b>6</b><span>Original rule</span><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M5 135h.01M15 135h.01M25 135h.01M35 135h.01M45 135h.01M55 135h.01" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></div><div><b>81</b><span>Centred Hebb</span><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M5 135h.01M15 135h.01M25 135h.01M35 135h.01M45 135h.01M55 135h.01M65 135h.01M75 135h.01M85 135h.01M95 135h.01M105 135h.01M115 135h.01M125 135h.01M135 135h.01M5 125h.01M15 125h.01M25 125h.01M35 125h.01M45 125h.01M55 125h.01M65 125h.01M75 125h.01M85 125h.01M95 125h.01M105 125h.01M115 125h.01M125 125h.01M135 125h.01M5 115h.01M15 115h.01M25 115h.01M35 115h.01M45 115h.01M55 115h.01M65 115h.01M75 115h.01M85 115h.01M95 115h.01M105 115h.01M115 115h.01M125 115h.01M135 115h.01M5 105h.01M15 105h.01M25 105h.01M35 105h.01M45 105h.01M55 105h.01M65 105h.01M75 105h.01M85 105h.01M95 105h.01M105 105h.01M115 105h.01M125 105h.01M135 105h.01M5 95h.01M15 95h.01M25 95h.01M35 95h.01M45 95h.01M55 95h.01M65 95h.01M75 95h.01M85 95h.01M95 95h.01M105 95h.01M115 95h.01M125 95h.01M135 95h.01M5 85h.01M15 85h.01M25 85h.01M35 85h.01M45 85h.01M55 85h.01M65 85h.01M75 85h.01M85 85h.01M95 85h.01M105 85h.01" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></div></div>
+        <input type="radio" id="rs-800" name="network" value="800" class="sr" checked>
+        <label for="rs-800">800<span class="sr"> · Original rule 9, Centred Hebb 195</span></label>
+        <div class="rs-view"><div><b>9</b><span>Original rule</span><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M5 135h.01M15 135h.01M25 135h.01M35 135h.01M45 135h.01M55 135h.01M65 135h.01M75 135h.01M85 135h.01" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></div><div><b>195</b><span>Centred Hebb</span><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M5 135h.01M15 135h.01M25 135h.01M35 135h.01M45 135h.01M55 135h.01M65 135h.01M75 135h.01M85 135h.01M95 135h.01M105 135h.01M115 135h.01M125 135h.01M135 135h.01M5 125h.01M15 125h.01M25 125h.01M35 125h.01M45 125h.01M55 125h.01M65 125h.01M75 125h.01M85 125h.01M95 125h.01M105 125h.01M115 125h.01M125 125h.01M135 125h.01M5 115h.01M15 115h.01M25 115h.01M35 115h.01M45 115h.01M55 115h.01M65 115h.01M75 115h.01M85 115h.01M95 115h.01M105 115h.01M115 115h.01M125 115h.01M135 115h.01M5 105h.01M15 105h.01M25 105h.01M35 105h.01M45 105h.01M55 105h.01M65 105h.01M75 105h.01M85 105h.01M95 105h.01M105 105h.01M115 105h.01M125 105h.01M135 105h.01M5 95h.01M15 95h.01M25 95h.01M35 95h.01M45 95h.01M55 95h.01M65 95h.01M75 95h.01M85 95h.01M95 95h.01M105 95h.01M115 95h.01M125 95h.01M135 95h.01M5 85h.01M15 85h.01M25 85h.01M35 85h.01M45 85h.01M55 85h.01M65 85h.01M75 85h.01M85 85h.01M95 85h.01M105 85h.01M115 85h.01M125 85h.01M135 85h.01M5 75h.01M15 75h.01M25 75h.01M35 75h.01M45 75h.01M55 75h.01M65 75h.01M75 75h.01M85 75h.01M95 75h.01M105 75h.01M115 75h.01M125 75h.01M135 75h.01M5 65h.01M15 65h.01M25 65h.01M35 65h.01M45 65h.01M55 65h.01M65 65h.01M75 65h.01M85 65h.01M95 65h.01M105 65h.01M115 65h.01M125 65h.01M135 65h.01M5 55h.01M15 55h.01M25 55h.01M35 55h.01M45 55h.01M55 55h.01M65 55h.01M75 55h.01M85 55h.01M95 55h.01M105 55h.01M115 55h.01M125 55h.01M135 55h.01M5 45h.01M15 45h.01M25 45h.01M35 45h.01M45 45h.01M55 45h.01M65 45h.01M75 45h.01M85 45h.01M95 45h.01M105 45h.01M115 45h.01M125 45h.01M135 45h.01M5 35h.01M15 35h.01M25 35h.01M35 35h.01M45 35h.01M55 35h.01M65 35h.01M75 35h.01M85 35h.01M95 35h.01M105 35h.01M115 35h.01M125 35h.01M135 35h.01M5 25h.01M15 25h.01M25 25h.01M35 25h.01M45 25h.01M55 25h.01M65 25h.01M75 25h.01M85 25h.01M95 25h.01M105 25h.01M115 25h.01M125 25h.01M135 25h.01M5 15h.01M15 15h.01M25 15h.01M35 15h.01M45 15h.01M55 15h.01M65 15h.01M75 15h.01M85 15h.01M95 15h.01M105 15h.01M115 15h.01M125 15h.01M135 15h.01M5 5h.01M15 5h.01M25 5h.01M35 5h.01M45 5h.01M55 5h.01M65 5h.01M75 5h.01M85 5h.01M95 5h.01M105 5h.01M115 5h.01M125 5h.01" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></div></div>
+    </fieldset>
+    <figcaption><i></i>One dot per pattern in the longest loop recalled.</figcaption>
+  </figure>
+    </header>
+    <section aria-labelledby="rs-title">
+      <header class="rs-title"><h2 id="rs-title">Independent papers</h2><span class="mono">20 December 2026</span></header>
+      <p class="rs-note">I share these manuscripts on GitHub with the code to repeat the experiments. The results below are from my own runs.</p>
+      <article class="rs-paper" id="uti">
+          <div><span class="kicker"><b>01</b> UTI · Associative memory</span><h3>Why did the network forget?</h3></div>
+          <div><p>My 2025 learning rule quietly pushed every neuron toward the same answer. Once they all agreed, the sequence was gone. In the first of seven CPU experiments I compared that rule with centred Hebbian learning, which removes the drift.</p><p>In the chart, I flipped 10% of the starting bits and measured how long a loop the network could replay. A loop counted if mean overlap reached 0.9 across five random seeds. The original rule used ε = 0.01.</p>
+            <div class="links"><a class="rs-source" href="https://github.com/theomgdev/UTI/blob/main/PAPER.md" lang="en">Correlation-Seeking Networks, Put to the Test: A Second Look at the Unified Theory of Intelligence <span aria-hidden="true">↗</span></a>
+              <a class="textlink" href="https://github.com/theomgdev/UTI/blob/main/results/e1_kernel_drift.json">Chart data · JSON<span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article><article class="rs-paper" id="emns">
+          <div><span class="kicker"><b>02</b> EMNS · Evolutionary learning</span><h3>Which weights deserve protection?</h3></div>
+          <div><p>I expected my network to learn which weights it should protect from mutation. So I added weights that could never affect its output. The network protected them just as much as the ones doing real work.</p><p>I then estimated importance from the curvature of the loss function and used that to set resistance. In this test, the model forgot less in seven of eight runs.</p>
+            <div class="links"><a class="rs-source" href="https://github.com/theomgdev/EMNS/blob/main/paper/EMNS.md" lang="en">Does Mutation Resistance Learn What Matters? Evolvable Modular Neural Systems, Revisited <span aria-hidden="true">↗</span></a>
+              <a class="textlink" href="https://github.com/theomgdev/EMNS/blob/main/experiments/e2_resistance.py">Control experiment · Python<span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article><article class="rs-paper" id="rules">
+          <div><span class="kicker"><b>03</b> Who Put This Here? · AI agents</span><h3>Does explaining a rule change what an agent does?</h3></div>
+          <div><p>I designed four experiments and recorded my predictions before running them. In one test a language model had 79 chances to exploit a loophole. It took none, even when I left out the reason for the rule.</p><p>The more revealing cases went the other way. When a rule accidentally blocked a legitimate request, the model sometimes refused it outright. With the reason supplied, it never did so in those 20 cases.</p>
+            <div class="links"><a class="rs-source" href="https://github.com/theomgdev/who-put-this-here/blob/main/paper/PAPER.md" lang="en">Who Put This Here? Rules, reasons, and the edge a capable mind finds <span aria-hidden="true">↗</span></a>
+              <a class="textlink" href="https://github.com/theomgdev/who-put-this-here/blob/main/experiments/PREREGISTRATION.md">Preregistration<span aria-hidden="true">↗</span></a><a class="textlink" href="https://theomgdev.github.io/who-put-this-here/">Project site<span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+    </section>
+    <section class="rs-demo" id="odyssnet">
+      <div><span class="kicker">OdyssNet · MNIST</span>
+        <h2>Draw a digit<em>.</em></h2>
+        <p>Step through ten updates of a recurrent network in your browser. Watch the neurons change as the model settles on a digit. This demo model scored 98.45% on the 10,000 MNIST test images.</p>
+      </div>
+      <div><a class="btn hot" href="https://theomgdev.github.io/OdyssNet/#playground">Open the demo ↗</a>
+        <a class="textlink" href="/odyssnet/">Inside OdyssNet →</a></div>
+    </section>
+    <div class="rs-contact"><p>Have a model you want to test or a result you can’t reproduce?</p>
+      <a class="btn pri" href="mailto:cksoftwaresystems@gmail.com?subject=AI%20research%20collaboration">Email Cahit ↗</a>
+    </div>
+  </div></main><footer class="wrap site"><div>© 2026 Cahit Karahan</div><a href="https://github.com/theomgdev/theomgdev.github.io">Site source <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><a href="/">Home</a></footer>
+<script src="/assets/site.js?v=fe912116" defer></script></body></html>

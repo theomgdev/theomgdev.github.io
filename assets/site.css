@@ -503,3 +503,12 @@ html:not(.no-js) [data-results]>strong{display:none}
 .dreams{max-width:1000px;margin:36px auto 0}
 .dreams img{border-radius:10px;background:#111}
 @media(max-width:480px){.dreams .angles{column-gap:9px}.dreams .angles a{font-size:.77rem}}
+
+/* Studio navigation and research links share the mobile menu on small tablets. */
+@media (min-width:761px) and (max-width:1000px){
+  .mast nav{gap:12px;margin-right:16px}
+  .mast nav a{font-size:.81rem}
+  .mast .actions{gap:12px}
+  .mast nav a svg{display:none}
+  .mast .btn{padding-inline:10px;font-size:.84rem}
+}

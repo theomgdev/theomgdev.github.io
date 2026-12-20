@@ -41,6 +41,16 @@ with sync_playwright() as pw:
             """)
             page.evaluate('document.fonts.ready')
             page.screenshot(path=ROOT/f'assets/og-{key}-{lang}.png')
+        page.goto(ORIGIN+('/research/' if lang=='en' else '/tr/arastirma/'))
+        page.add_style_tag(content="""
+          .mast,.rs-intro .links,body:before,.rs>section{display:none}
+          .rs-intro{height:630px;padding:0}
+          .rs-intro h1{font-size:74px}
+          .rs-intro .lead{font-size:22px}
+          .rs-intro .kicker{font-size:19px}
+        """)
+        page.evaluate('document.fonts.ready')
+        page.screenshot(path=ROOT/f'assets/og-research-{lang}.png')
         page.goto(ORIGIN+('/teams/' if lang=='en' else '/tr/ekiple-calisma/'))
         page.add_style_tag(content="""
           .mast,.team-intro .links,.team-intro p,.walls figcaption,.team-page section,body:before{display:none}

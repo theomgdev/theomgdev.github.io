@@ -68,6 +68,6 @@ export function chapters({t,htmlLang:lang}) {
     ['research',t('Today','Bugün'),t('How does a system recover?','Bir sistem hatadan nasıl döner?'),
       t('A city guide loses its connection. An AI agent receives a bad response. A player saves a second time while the first write is still in progress. I keep coming back to the same question. What can the user still rely on?','Kent rehberinin bağlantısı kesiliyor. Yapay zekâ ajanına hatalı bir yanıt geliyor. Oyuncu, ilk kayıt bitmeden ikinci kez kaydediyor. Yıllar içinde hep aynı soruya dönüyorum. Kullanıcı o anda neye güvenebilir?'),
       t('I build evaluation tools for those failure cases, study recurrent networks and take on software projects that need someone to own the release.','Bu tür hataları ölçen araçlar geliştiriyor, tekrarlayan sinir ağlarını araştırıyor ve yayına kadar teknik sorumluluğunu üstlenebileceğim projeler alıyorum.'),
-      [[routes.agents[lang],'LLM Edge Bench'],[routes.odyss[lang],'OdyssNet'],[routes.rescue[lang],t('Project rescue','Proje kurtarma')]]]
+      [[routes.agents[lang],'LLM Edge Bench'],[routes.research[lang],t('Three papers','Üç araştırma')],[routes.studio[lang],'First Ember'],[routes.odyss[lang],'OdyssNet'],[routes.rescue[lang],t('Project rescue','Proje kurtarma')]]]
   ];
 }

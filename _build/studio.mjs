@@ -1,5 +1,6 @@
 // Original public previews from Cahit Karahan's CGTrader listings, published 20 September 2021.
 export const shop = 'https://www.cgtrader.com/designers/omgdev';
+export const itch = 'https://theomgdev.itch.io';
 export const trades = 'https://www.r10.net/profil/153056-omgdev.html';
 const listing = 'https://www.r10.net/wordpress-eklentileri/3446857-woocommerce-icin-stokta-olmayan-urunleri-yari-seffaf-gosterme-eklentisi.html';
 const img = name => '/assets/img/studio/'+name+(name==='mixer'?'.webp':'.jpg');
@@ -40,26 +41,57 @@ const plugin = {
     'WooCommerce kataloğunda tükenen ürünleri silmeden geri plana alan bir WordPress eklentisi yazdım. Stoktaki ürünler ilk bakışta ayırt edilebiliyor.']
 };
 
-export const studioEntries = [...models,plugin].map(p=>({
+const packs = [
+  ['roadside-48','Roadside 48',
+    'Two animated tow trucks, a garage with Turkish and English signs and a staged dusk scene. Inspect the cabin and recovery gear.',
+    'İki animasyonlu çekici, Türkçe ve İngilizce tabelalı bir servis ve bir akşam sahnesi. Kabine ve vinç mekanizmasına yakından bak.'],
+  ['first-ember','First Ember',
+    '204 models for a lakeside village, three levels of detail each. I built an offline 3D atlas and a bilingual gathering game to explore them.',
+    'Göl kıyısında bir köy için her biri üç ayrıntı seviyesinde 204 model. Modelleri keşfetmek için çevrimdışı bir 3B atlas ve iki dilli bir toplama oyunu yazdım.'],
+  ['camp-at-dusk','Camp at Dusk',
+    'Six free props from First Ember. Try the campfire, pitcher and woven basket in your own engine with textures embedded in each GLB.',
+    'First Ember’dan altı ücretsiz kamp modeli. Kamp ateşini, testiyi ve örgü sepeti kendi oyun motorunda dene. Dokular GLB dosyalarına gömülü.']
+].map(([fragment,name,en,tr])=>({group:'design',page:'studio',fragment,name,url:itch+'/'+fragment,source:'itch.io',year:'2026',d:{en,tr}}));
+
+const archiveEntries = [...models,plugin].map(p=>({
   group:p===plugin?'apps':'design', name:p.name[0], localized:p.name[1], page:'studio', fragment:p.id,
   url:p.url, source:p===plugin?'R10':'CGTrader', year:p===plugin?'2022':'2021',
   d:{en:p.copy[0],tr:p.copy[1]}
 }));
+export const studioEntries = [...packs,...archiveEntries];
+
+const shots = [
+  ['roadside','Dusk','Akşam','One tow truck by the pump and another in the garage at dusk','Akşamüstü Kıyı 48’de iki çekici, biri pompanın yanında, diğeri serviste'],
+  ['azade','Azade','Azade','Teal crew cab with a timber roof rack','Ahşap tavan bagajlı, turkuaz çift kabinli çekici'],
+  ['cab','Cab','Kabin','The worn dashboard and gauges behind the steering wheel','Direksiyonun ardındaki göstergeler ve aşınmış ön panel'],
+  ['winch','Karaca','Karaca','Winch, cable and hook on a weathered red tow truck','Kırmızı çekicinin vinci, halatı ve kancası'],
+  ['service','Garage','Servis','Kıyı 48 workshop with a tool wall and compressor','Kıyı 48’in alet panosu ve kompresörü']
+];
+
+function cameras(t) {
+  return `<fieldset class="camera-roll">
+    <legend class="sr">${t('Roadside 48 camera','Roadside 48 kamerası')}</legend>
+${shots.map(([src,en,tr,altEn,altTr],i)=>`
+      <input class="sr" type="radio" name="camera" id="cam-${src}" value="${src}" ${i===0?'checked':''}>
+      <label for="cam-${src}"><img src="/assets/studio/${src}-thumb.webp" alt="" width="240" height="150">${t(en,tr)}</label>
+      <img class="camera-view" src="/assets/studio/${src}.webp" alt="${t(altEn,altTr)}" width="1600" height="1000" ${i===0?'fetchpriority="high"':'loading="lazy"'}>`).join('')}
+  </fieldset>`;
+}
 
 export function preview({t},url,arrow) {
-  return `<a class="studio-invite" href="${url}">
-    <div><span class="kicker">Blender · WooCommerce</span>
-    <h3>${t('From my freelance archive','Freelance arşivimden')} ${arrow}</h3>
-    <p>${t('Three of the seven models I published on CGTrader, a plugin I built for online shops and my trade history on R10.',
-    'CGTrader’da yayımladığım yedi modelden üçü, mağazalar için yazdığım bir eklenti ve R10’daki ticaret geçmişim.')}</p></div>
-    <img loading="lazy" width="960" height="540" src="${img('ship-side')}" alt="${t('Side view of my Viking ship','Modellediğim Viking gemisinin yandan görünüşü')}">
+  return `<a class="studio-invite studio-window" href="${url}">
+    <div><span class="kicker">Blender · Python · itch.io</span>
+    <h3>${t('Inside my 3D studio','3B atölyemden')} ${arrow}</h3>
+    <p>${t('Step inside a Turkish roadside garage, explore the 204 models behind a lakeside village or take six free props into your own game.',
+    'Kıyı 48’in kapısından içeri gir, göl köyünü oluşturan 204 modeli keşfet ya da altı ücretsiz kamp modelini kendi oyununda dene.')}</p></div>
+    <img loading="lazy" width="800" height="500" src="/assets/studio/roadside-800.webp" alt="${t(shots[0][3],shots[0][4])}">
   </a>`;
 }
 
 export function studioContent({t,htmlLang:lang}, {link,arrow,mail,archive}) {
-  const title=t('Freelance work','Bağımsız işler');
-  const description=t('Three commercial Blender models, a WooCommerce plugin and my freelance track record on R10. Explore the original renders and try the stock display.',
-    'Blender’da hazırladığım üç ticari model, WooCommerce eklentim ve R10’daki ticaret geçmişim. Özgün görselleri incele, stok görünümünü dene.');
+  const title=t('3D studio','3B atölyem');
+  const description=t('Explore Roadside 48 and First Ember, download six free camping props on itch.io and inspect my Blender models, wireframes and freelance work.',
+    'Roadside 48 ve First Ember’ı keşfet, itch.io’dan altı ücretsiz kamp modeli indir. Blender modellerimi, tel kafesleri ve bağımsız işlerimi incele.');
   const views = p=>p.views.map(([file,en,tr])=>[img(file),t(en,tr)]);
   const modelsHTML=models.map((p,i)=>{
     const name=t(...p.name), frames=views(p);
@@ -73,22 +105,79 @@ export function studioContent({t,htmlLang:lang}, {link,arrow,mail,archive}) {
       <div><span class="kicker">0${i+1} / Blender · Cycles</span><h2>${name}<em>.</em></h2>
         <div class="mesh-spec">${p.polygons.toLocaleString(lang==='tr'?'tr-TR':'en-US')} ${t('polygons','poligon')} · BLEND / FBX / glTF</div>
         <p>${t(...p.copy)}</p><p>${t(...p.detail)}</p>
-        <div class="links">${link(p.url,t('View on CGTrader','CGTrader’da incele'),'textlink',arrow)}</div>
+        <div class="links">${link(p.url,'CGTrader','textlink',arrow)}${link(itch+'/'+['viking-longship','medieval-castle','pink-kitchen-blender'][i],'itch.io','textlink',arrow)}</div>
       </div></article>`;
   }).join('');
-  const content=`<div class="wrap section studio-body">
-    <header class="history-head"><div>
-      <a class="kicker" href="${archive}">${t('Project archive','Proje arşivi')} / 2021–23</a>
+  const content=`<div class="wrap section studio-body" id="assets">
+    <header class="history-head studio-hero"><div>
+      <a class="kicker" href="${archive}">${t('Project archive','Proje arşivi')} / 2021–26</a>
       <h1>${title}<em>.</em></h1>
       <p class="lead">${t('Making games taught me Blender. Selling models taught me to think about the next person who would open the file.',
         'Blender’ı oyun yaparken öğrendim. Modellerimi satmaya başlayınca her dosyayı başka bir sanatçının nasıl kullanacağını düşünerek hazırladım.')}</p>
-      <div class="links">${link('#ship',t('Inspect the models','Modelleri incele'))}${link('#stock',t('Try the stock display','Stok örneğini dene'))}</div>
-    </div><img width="960" height="540" src="${img('ship-side')}" fetchpriority="high" alt="${t('Viking ship in profile','Viking gemisinin yandan görünüşü')}"></header>
+      <div class="links">${link(packs[2].url,t('Free camping props','Ücretsiz kamp seti'),'btn hot',arrow)}
+      ${link(itch,t('My itch.io store','itch.io mağazam'),'textlink',arrow)}</div>
+      <div class="links">${link('#roadside-48','Roadside 48')}${link('#first-ember','First Ember')}${link('#classics',t('Classics','Klasikler'))}${link('#stock','WooCommerce')}</div>
+    </div>${cameras(t)}</header>
+    <section id="roadside-48" class="studio-road">
+      <div>
+        <span class="kicker">Blender · Python / 2026</span>
+        <h2>Roadside 48<em>.</em></h2>
+        <p>${t('The last truck is back. The paint on the door has worn through. Someone left the lights on in the garage. I wanted one still frame to tell you how this place spends its days.',
+        'Son çekici de döndü. Kapının boyası yer yer dökülmüş. Biri servisin ışıklarını açık bırakmış. Tek kareyle burada bir günün nasıl geçtiğini anlatmak istedim.')}</p>
+        <p>${t('I staged the pair for this shot and built separate animated scenes for close-ups. For real-time use, plan to simplify the meshes first.',
+        'Bu kare için iki çekiciyi birlikte sahneledim. Yakın çekimler için ayrı animasyonlu sahneler hazırladım. Gerçek zamanlı kullanımda önce modelleri hafifletmek gerekiyor.')}</p>
+        <div class="links">${link(packs[0].url,t('Get the scene','Sahneyi edin'),'textlink',arrow)}${link('https://www.youtube.com/watch?v=WCe09R_GWCw',t('Watch the trailer','Fragmanı izle'),'textlink',arrow)}</div>
+      </div>
+      <div class="studio-parts">${[
+        ['azade-48','Azade 48',t('1,758 editable parts and a second GLB with blank doors for your own lettering.','1.758 düzenlenebilir parça ve kapılarına kendi yazını ekleyebileceğin ikinci bir GLB dosyası.')],
+        ['karaca-48','Karaca 48',t('Follow the winch as it winds the cable. Both trucks have animated wheels, doors and hooks.','Halatın tambura sarılışını izle. İki çekicide de tekerlekler, kapılar ve kanca hareketli.')],
+        ['coast-48',t('Coast 48','Kıyı 48'),t('Lift the roof for an overhead shot of the workshop. I made both Turkish and English signs.','Atölyeyi tepeden çekmek için çatıyı kaldır. Tabelaları hem Türkçe hem İngilizce hazırladım.')]
+      ].map(([slug,name,copy])=>`<a href="${itch}/${slug}"><strong>${name} ${arrow}</strong><span>${copy}</span></a>`).join('')}</div>
+    </section>
+    <section id="first-ember" class="studio-ember">
+      <img loading="lazy" width="1600" height="1000" src="/assets/studio/ember.webp" alt="${t('Timber lodge, small boats and moorings in a forest cove','Orman kıyısındaki koyda ahşap ev, tekneler ve iskeleler')}">
+      <div>
+        <span class="kicker">204 ${t('models','model')} · 3 LOD · 612 GLB</span>
+        <h2>First Ember<em>.</em></h2>
+        <p>${t('How do you show a player that they just made a pick? I modelled the cedar haft, grip and bronze head separately, then made a finished pick they can hold.',
+        'Oyuncuya kazmayı kendi yaptığını nasıl hissettirirsin? Sedir ağacından sapı, sargıyı ve bronz başlığı ayrı ayrı modelledim. Sonra eline alabileceği kazmayı birleştirdim.')}</p>
+        <p>${t('I built an offline WebGL atlas to inspect the wireframes and choose a level of detail for each model. A short gathering game in English and Turkish lets you walk through the village at player height.',
+        'Tel kafesleri incelemek ve her modelin ayrıntı seviyesini seçmek için çevrimdışı çalışan bir WebGL atlası yazdım. Türkçe ve İngilizce oynanabilen kısa bir toplama görevinde köyü oyuncunun gözünden gezebilirsin.')}</p>
+        <div class="links">${link(packs[1].url,t('Explore First Ember on itch.io','First Ember’ı itch.io’da incele'),'textlink',arrow)}</div>
+      </div>
+    </section>
+    <aside class="studio-camp" id="camp-at-dusk">
+      <img loading="lazy" width="640" height="508" src="/assets/studio/camp.webp" alt="${t('Campfire, logs, blanket, stool, basket and pitcher','Kamp ateşi, odunlar, battaniye, tabure, sepet ve testi')}">
+      <div><h3>Camp at Dusk<em>.</em></h3>
+      <p>${t('Try six props from First Ember in your own engine. Each comes in three levels of detail with embedded textures. Free for personal and commercial projects.',
+      'First Ember’dan altı modeli kendi oyun motorunda dene. Her model üç ayrıntı seviyesi ve gömülü dokularla geliyor. Kişisel ve ticari projelerde ücretsiz.')}</p></div>
+      ${link(packs[2].url,t('Free on itch.io','itch.io’dan ücretsiz indir'),'btn hot',arrow)}
+    </aside>
+    <div class="studio-credit">
+      <p>${t('I built both collections in Blender with AI-assisted Python scripts for geometry and materials. The images above are renders of the actual models.',
+      'İki koleksiyonu da Blender’da hazırladım. Geometri ve malzemeler için yapay zekâ desteğiyle Python betikleri yazdım. Yukarıdaki görselleri modellerin kendisinden aldım.')}</p>
+      ${link(mail(t('Custom 3D work','Özel 3B çalışma'),t('I need a model or scene for…\nThe target engine or renderer is…\nMy reference is…','Modeli veya sahneyi şu amaçla kullanacağım…\nKullandığım oyun ya da render motoru…\nGörsel referansım…')),t('Discuss a custom build','Özel model talep et'),'textlink',arrow)}
+    </div>
+    <div class="studio-classics" id="classics">
+      <span class="kicker">${t('Freelance archive','Bağımsız işlerim')} / 2021–23</span>
+      <h2>${t('Five years later','Beş yıl sonra')}<em>.</em></h2>
+      <p>${t('In 2021 I modelled these seven pieces by hand in Blender and published them on CGTrader. I’ve brought them all to itch.io. Here are three you can inspect from several angles.',
+        '2021’de bu yedi modeli Blender’da elle hazırlayıp CGTrader’da yayımladım. Yedisini de itch.io’ya taşıdım. Üçünü burada farklı açılardan inceleyebilirsin.')}</p>
+    </div>
     <div class="ledger">
       ${link(shop,t('7 models on CGTrader · 6 earned revenue','CGTrader’da 7 model · 6’sından gelir elde ettim'),'textlink',arrow)}
       ${link(trades,t('10 positive trade ratings on R10','R10’da 10 olumlu ticaret bildirimi'),'textlink',arrow)}
     </div>
     ${modelsHTML}
+    <aside class="studio-shelf">
+      <span class="kicker">${t('More from 2021 on itch.io','2021 koleksiyonunun devamı · itch.io')}</span>
+      <div>${[
+        ['primal-stone-axe',t('Stone axe','Taş balta')],
+        ['zulfiqar',t('Zulfiqar','Zülfikar')],
+        ['f16-jet','F-16'],
+        ['geometric-ornament',t('Desk sculpture','Masa heykeli')]
+      ].map(([slug,name])=>`<a href="${itch}/${slug}"><img loading="lazy" width="560" height="373" src="/assets/studio/${slug}.webp" alt=""><span>${name} ${arrow}</span></a>`).join('')}</div>
+    </aside>
     <article class="study inventory" id="stock"><div>
       <span class="kicker">04 / WooCommerce · ${t('November 2022','Kasım 2022')}</span>
       <h2>${t('Sold out, still visible','Tükendi, hâlâ vitrinde')}<em>.</em></h2>
@@ -113,6 +202,6 @@ export function studioContent({t,htmlLang:lang}, {link,arrow,mail,archive}) {
       <div class="ctas">${link(mail(t('Project enquiry','Proje talebi'),t('I’m building…\nA customer should be able to…\nRight now…','Projem…\nMüşterimin yapabilmesini istediğim şey…\nŞu anda…')),t('Tell me about your project','Projeni anlat'),'btn hot',arrow)}</div>
     </div></aside>
   </div>`;
-  return {title:t('Blender models and WooCommerce freelance work','Blender modelleri ve WooCommerce çalışmaları'),description,content,
-    entity:{'@type':'ItemList',itemListElement:[...models,plugin].map((p,i)=>({'@type':'ListItem',position:i+1,name:t(...p.name),url:p.url}))}};
+  return {title:t('3D studio · Blender models, game assets and freelance work','3B atölyem · Blender modelleri, oyun içerikleri ve bağımsız işler'),description,content,
+    entity:{'@type':'ItemList',itemListElement:studioEntries.map((p,i)=>({'@type':'ListItem',position:i+1,name:t(p.name,p.localized||p.name),url:p.url}))}};
 }

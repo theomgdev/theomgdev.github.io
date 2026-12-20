@@ -3,7 +3,7 @@ export const ODYSS = {
   en: {
     path: '/odyssnet/',
     title: 'OdyssNet · zero-hidden-layer neural networks · Cahit Karahan',
-    description: 'OdyssNet is a PyTorch library for neural networks with no hidden layers: one N×N matrix that thinks for several steps. 634 parameters, 89.89% on MNIST.',
+    description: 'Draw a digit in my OdyssNet demo. Explore recurrent networks in PyTorch, the 634-parameter experiment and GPU memory measurements.',
     crumb: 'Research',
     eyebrow: 'research · open source · MIT',
     panelCap: 'A toy core running live: 56 neurons, one matrix, a Hebbian trace. Move the cursor over it.',
@@ -59,7 +59,7 @@ export const ODYSS = {
   tr: {
     path: '/tr/odyssnet/',
     title: 'OdyssNet · gizli katmansız sinir ağları · Cahit Karahan',
-    description: "OdyssNet, gizli katmanı olmayan sinir ağları için bir PyTorch kütüphanesi: birkaç adım boyunca düşünen tek bir N×N matris. 634 parametre, MNIST'te %89,89.",
+    description: "OdyssNet demosunda bir rakam çiz. PyTorch ile kurduğum sinir ağlarını, 634 parametreli deneyi ve GPU bellek ölçümlerini incele.",
     crumb: 'Araştırma',
     eyebrow: 'araştırma · açık kaynak · MIT',
     panelCap: 'Canlı çalışan küçük bir çekirdek: 56 nöron, tek matris, bir Hebbian iz. İmleci üstünde gezdir.',

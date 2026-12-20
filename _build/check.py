@@ -12,7 +12,7 @@ root = Path(__file__).resolve().parent.parent
 base = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173/'
 origin = 'https://theomgdev.github.io'
 pages = [urlparse(n.text).path for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-assert len(set(pages)) == len(pages) == 30
+assert len(set(pages)) == len(pages) == 32
 errors = []
 anchors = {}
 links = set()
@@ -77,6 +77,19 @@ with sync_playwright() as pw:
         assert 0 < counts[0] < counts[1] < counts[2] < 54*36
         static.keyboard.press('ArrowLeft')
         assert static.locator('#width-1').is_checked()
+        research = '/research/' if home=='/' else '/tr/arastirma/'
+        static.goto(urljoin(base,research))
+        assert static.locator('.rs-paper').count()==3
+        assert static.locator('.rs-view:visible b').all_text_contents()==['9','195']
+        static.locator('label[for=rs-100]').click()
+        assert static.locator('.rs-view:visible b').all_text_contents()==['3','22']
+        static.goto(urljoin(base,'/projects/freelance/' if home=='/' else '/tr/projeler/bagimsiz-isler/'))
+        assert len(set(static.locator('a[href^="https://theomgdev.itch.io/"]').evaluate_all('els=>els.map(e=>e.href)')))>=13
+        for name in ['azade','cab','winch','service','roadside']:
+            static.locator('label[for=cam-'+name+']').click()
+            assert static.locator('.camera-view:visible').get_attribute('src')=='/assets/studio/'+name+'.webp'
+            static.locator('.camera-view:visible').evaluate('img=>img.decode()')
+        assert static.locator('#assets').count()==1
     static.close()
     print('Crawl policy, sitemap, llms.txt and four JS-free service pages passed')
     page = browser.new_page(reduced_motion='reduce')
@@ -132,7 +145,7 @@ with sync_playwright() as pw:
         assert page.is_visible('dialog')
         page.keyboard.press('Escape')
         assert not page.is_visible('dialog')
-        assert page.locator('#contact a[href^="mailto:"]').count()==4
+        assert page.locator('#contact a[href^="mailto:"]').count()==5
         assert page.eval_on_selector('canvas','c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(v=>v)')
         assert page.locator('.build-notes article').count()==3
         for slug in ['charlie7','the-key','dollarbars']:
@@ -143,9 +156,9 @@ with sync_playwright() as pw:
             page.locator('.bar-switch button').nth(index).click()
             assert page.locator('.bar-grid i').count()==size
         visit(archive+'?filter=demo')
-        assert page.locator('.record:visible').count()==11
+        assert page.locator('.record:visible').count()==12
         page.click('[data-filter="all"]')
-        assert page.locator('.record:visible').count()==72
+        assert page.locator('.record:visible').count()==75
         page.click('[data-filter="wip"]')
         assert page.locator('.record:visible').count()==24
         page.locator('.record:visible h2 a').first.click()
@@ -179,9 +192,9 @@ with sync_playwright() as pw:
         assert page.is_visible('#empty')
         page.fill('input[type="search"]','')
         page.click('[data-filter="design"]')
-        assert page.locator('.record:visible').count()==3
+        assert page.locator('.record:visible').count()==6
         studio = archive + ('freelance/' if home=='/' else 'bagimsiz-isler/')
-        page.locator('.record:visible h2 a').first.click()
+        page.locator('.record:visible h2 a[href$="#ship"]').click()
         assert page.url.endswith(studio+'#ship')
         assert page.locator('.lang a').get_attribute('href').endswith('#ship')
         assert page.locator('[data-gallery]').count()==3

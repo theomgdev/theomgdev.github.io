@@ -5,6 +5,7 @@ import { studioEntries } from './studio.mjs';
 import { earlierWork } from './early.mjs';
 
 export const routes = {
+  research: {en:'/research/',tr:'/tr/arastirma/'},
   teams: {en:'/teams/',tr:'/tr/ekiple-calisma/'},
   lab: {en:'/lab/',tr:'/tr/laboratuvar/'},
   studio: { en: '/projects/freelance/', tr: '/tr/projeler/bagimsiz-isler/' },
@@ -42,8 +43,8 @@ export const projects = [
     'A browser RPG set in a procedural world inspired by medieval Anatolia. Trade by sea, build a dynasty and take your save offline.',
     'Orta Çağ Anadolu’sundan esinlenerek her oyunda ayrı bir dünya kurdum. Deniz ticareti yap, bir hanedan kur ve çevrimdışı oynamaya devam et.',gameURL,'sancak'),
   item('lab','OdyssNet','OdyssNet',
-    'A recurrent PyTorch architecture. From 89.89% on MNIST with 634 parameters to knowledge tables spanning GPU, RAM and disk.',
-    '634 parametreyle MNIST’te %89,89 doğruluktan GPU, RAM ve disk arasında paylaşılan bilgi tablolarına uzanan bir PyTorch araştırması.',null,'odyss'),
+    'Draw a digit. Watch a recurrent network refine its guess over ten steps. The browser model scored 98.45% on the MNIST test set.',
+    'Bir rakam çiz. Sinir ağının on adımda tahminini nasıl değiştirdiğini izle. Tarayıcıdaki model MNIST testinde %98,45 doğruluğa ulaştı.',SITE.origin+'/OdyssNet/#playground','odyss'),
   item('apps','DollarBars','DollarBars',
     'Read a market in dollars traded, replay a session and try a strategy in DollarScript with simulated orders and fees.',
     'Piyasayı işlem hacmiyle oku, seansı yeniden oynat ve DollarScript ile yazdığın stratejiyi sanal emirler ve komisyonlarla dene.',LIVE[1].url,'bars'),
@@ -64,7 +65,7 @@ export const projects = [
     'JavaScript simülasyonunda fiyat güncellemelerini ajan kararlarından ayırdım. Trade-Evo Lab’deki görsel strateji editöründen önce piyasa modelini Jest ile test ettim.'),year:'2024'},
   ...from(RESEARCH.slice(0,5),'lab'),
   ...from(LIVE.slice(3),'apps'),
-  ...from(PAPERS,'lab'),
+  ...from(PAPERS,'lab').map((p,i)=>({...p,page:'research',fragment:['uti','emns'][i]})),
   item('ai','Charlie7','Charlie7','I rebuilt my 2024 statistical language model. Train it in a tab or compare its predictions with the original rule on Tiny Shakespeare.','2024’te yazdığım istatistiksel dil modelini yeniden kurdum. Tarayıcıda eğit veya Tiny Shakespeare üzerinde ilk kuralla karşılaştır.','https://theomgdev.github.io/Charlie7/','charlie'),
   item('apps','The Key','The_Key','My 2023 Java planner for Android, rebuilt with habits, focus sessions and weekly reviews. The new APK is 91% smaller.','2023’te Java ile yazdığım Android planlayıcıya alışkanlık takibi, odak seansları ve haftalık değerlendirme ekledim. Yeni APK %91 daha küçük.','https://theomgdev.github.io/The_Key/','keyapp'),
   item('apps','Risy DAO','Risy-DAO','Polygon smart contracts for token governance. My work included the initial deployment and tests.','Polygon üzerinde token tabanlı yönetişim sözleşmeleri. İlk dağıtımda ve testlerde çalıştım.'),
@@ -74,7 +75,7 @@ export const projects = [
   item('play','LifeEngine',life,'Merged contribution. I added Perlin noise to generate organic walls in the simulation.','Kabul edilen katkı. Simülasyonda doğal görünümlü duvarlar üretmek için Perlin gürültüsü ekledim.'),
   item('play','LifeEngine Extended',extended,'Merged contribution. I extended world events with multiplication and division controls.','Kabul edilen katkı. Dünya olaylarına çarpma ve bölme seçenekleri ekledim.'),
   item('more','Paper Search MCP','paper-search-mcp/commit/dcb0f70','Fork patch. I fixed how the Zenodo and HAL connectors preserve author lists.','Çataldaki düzeltme. Zenodo ve HAL bağlayıcılarının yazar listelerini korumasını sağladım.'),
-  ...from(TOOLS,'more'),
+  ...from(TOOLS,'more').map(p=>p.name==='who-put-this-here'?{...p,name:'Who Put This Here?',group:'lab',page:'research',fragment:'rules'}:p),
   ...prototypes
 ];
 
