@@ -6,7 +6,7 @@ Use the CK monogram, paper, type and orange accents on the portfolio, editorial 
 
 ## Portfolio
 
-Before shipping, cover the logo and read the first screen. Which detail could only belong to this project? A working example, the original illustration or an archived interface next to a specific decision gives a visitor something to inspect. Label sample data and distinguish a historical capture from the current product. Keep evidence close to the action it explains.
+Before shipping, cover the logo and read the first screen. Which detail could only belong to this project? Lead with the working product and the decisions that help the visitor use it. Label sample data. Keep redesign comparisons, internal debates and change logs in private review notes. Never replace an expert workflow to make a cleaner portfolio screenshot. Keep evidence close to the action it explains.
 
 Choose the structure from the material. Use dates for a history, a real control for a comparison and an actual output for an experiment. Reserve numbering for a meaningful order. Remove repeated labels, ornamental punctuation, interchangeable card rows and claims a visitor cannot verify. The cream and orange palette is a signature, not a reason to repeat the same opening everywhere.
 
