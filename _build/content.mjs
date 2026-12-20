@@ -66,11 +66,11 @@ export const LIVE = [
     en: 'Build a trading strategy out of blocks, run it on history, optimise it, read the result. In a browser tab.',
     tr: 'Bloklarla bir alım satım stratejisi kur, geçmiş veride çalıştır, optimize et, sonucu oku. Bir tarayıcı sekmesinde.' } },
   { name: 'WebRTC Sunucusuz Chat', url: live('WebRTC-Sunucusuz-Chat'), src: gh('WebRTC-Sunucusuz-Chat'), art: 'p2p', tag: { en: 'Peer to peer', tr: 'Eşten eşe' }, d: {
-    en: 'Two phones scan each other\'s QR codes and talk directly. The handshake travels as QR codes, so there is no server to trust.',
-    tr: 'İki telefon birbirinin karekodunu tarar ve doğrudan konuşur. El sıkışma karekodla taşınır; güvenilecek bir sunucu yok.' } },
-  { name: 'BaşarSoft OL', url: live('sample-ol'), src: gh('sample-ol'), art: 'map', tag: { en: 'GIS', tr: 'CBS' }, d: {
-    en: 'A map app for drawing, saving and querying geometry, built for BaşarSoft with OpenLayers and an ASP.NET Web API.',
-    tr: 'BaşarSoft için geliştirilmiş; harita üzerinde çizim yapan, kaydeden ve sorgulayan bir uygulama. OpenLayers ve ASP.NET Web API.' } },
+    en: 'Pair two browsers by QR code or text and chat over WebRTC. No sign-up required.',
+    tr: 'İki tarayıcıyı karekod veya metinle eşleştir ve WebRTC üzerinden sohbet et. Üyelik gerekmiyor.' } },
+  { name: 'BaşarSoft OL', src: gh('sample-ol'), art: 'map', tag: { en: 'GIS', tr: 'CBS' }, d: {
+    en: 'From the archive. I built this OpenLayers app for BaşarSoft to save and query shapes through an ASP.NET Web API.',
+    tr: 'Arşivden. BaşarSoft için geliştirdiğim bu OpenLayers uygulaması haritada çizilen şekilleri ASP.NET Web API ile kaydedip sorguluyordu.' } },
 ];
 
 export const TOOLS = [

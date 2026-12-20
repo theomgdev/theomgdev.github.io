@@ -156,7 +156,9 @@ with sync_playwright() as pw:
             page.locator('.bar-switch button').nth(index).click()
             assert page.locator('.bar-grid i').count()==size
         visit(archive+'?filter=demo')
-        assert page.locator('.record:visible').count()==12
+        assert page.locator('.record:visible').count()==11
+        assert page.locator('.record:visible a[href="https://theomgdev.itch.io/sancak"]').count()==1
+        assert not page.locator('a[href="https://theomgdev.github.io/sample-ol/"]').count()
         page.click('[data-filter="all"]')
         assert page.locator('.record:visible').count()==75
         page.click('[data-filter="wip"]')
@@ -243,6 +245,7 @@ with sync_playwright() as pw:
             assert submit.is_disabled()
             assert ('96' in output.text_content())==(attempt[-1]!=2)
         visit(game)
+        assert page.locator('a[href="https://theomgdev.itch.io/sancak"]').is_visible()
         page.focus('input[type=range]')
         page.keyboard.press('ArrowRight')
         assert '49%' in page.get_attribute('.sk-split','style')

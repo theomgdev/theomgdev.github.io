@@ -42,6 +42,7 @@
 
 ## Source code and demos
 
+- [Sancak — play the browser RPG on itch.io (18+)](https://theomgdev.itch.io/sancak)
 - [Sancak — overlapping saves and failed writes](https://github.com/theomgdev/sancak/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37)
 - [LLM Edge Bench — evaluation editor](https://theomgdev.github.io/llm-edge-bench/)
 - [LLM Edge Bench — source code](https://github.com/theomgdev/llm-edge-bench)

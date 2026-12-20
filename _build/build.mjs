@@ -3,7 +3,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { gameURL, gameRepo, paths, gameCopy } from './sancak.mjs';
+import { gameURL, itchGame, gameRepo, paths, gameCopy } from './sancak.mjs';
 import { ODYSS, ODYSS_CODE } from './odyssnet.mjs';
 import { projects, categories, routes, horror, projectUrl } from './projects.mjs';
 import { notebook, prototypes } from './lab.mjs';
@@ -194,7 +194,7 @@ function gamePage(lang) {
   const gameId=gameURL+'#game';
   const ld={'@context':'https://schema.org','@graph':[site,person,
     {'@type':'VideoGame','@id':gameId,name:'Sancak',url:gameURL,inLanguage:['tr','en'],gamePlatform:'Web browser',genre:['RPG','Strategy'],description:C.card,
-      author:{'@type':'Person','@id':SITE.origin+'/#person',name:SITE.name},image:SITE.origin+'/assets/img/sancak/river.jpg',isAccessibleForFree:true,sameAs:gameRepo},
+      author:{'@type':'Person','@id':SITE.origin+'/#person',name:SITE.name},image:SITE.origin+'/assets/img/sancak/river.jpg',isAccessibleForFree:true,sameAs:[gameRepo,itchGame]},
     {'@type':'WebPage',url:SITE.origin+path,name:C.title,inLanguage:lang,mainEntity:{'@id':gameId},isPartOf:{'@id':SITE.origin+'/#website'}},
     {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:SITE.name,item:SITE.origin+L.path},{'@type':'ListItem',position:2,name:'Sancak',item:SITE.origin+path}]}
   ]};
@@ -212,7 +212,7 @@ ${header(L,false,other)}
       <div><p class="eyebrow">${C.tag}</p>
         <h1><span class="ln"><span>Sancak</span></span></h1>
         <p class="lead">${C.intro}</p>
-        <div class="ctas">${play}<a class="btn" href="${gameRepo}">GitHub ${ARROW}</a></div>
+        <div class="ctas">${play}<a class="btn" href="${itchGame}">${L.t('Play on itch.io','itch.io’da oyna')} ${ARROW}</a><a class="btn" href="${gameRepo}">GitHub ${ARROW}</a></div>
         <p class="sk-access">${C.access}</p>
       </div>
       <figure>
@@ -490,7 +490,7 @@ function archive(L){
     return `<article class="record" data-group="${p.group}${p.wip?' wip':(p.fragment&&p.page!=='research'&&p.year!=='2026')||p.page==='city'?' earlier':''}${p.demo?' demo':''}">
       <div class="tag">${p.wip?'<b class="wip">WIP</b> ':''}${t(...categories[p.group])}${p.year?' · '+p.year:''}</div>
       <div><h2><a href="${href}">${projectName(p,lang)}</a></h2><p>${p.d[lang]}</p>${p.stack?'<small class="tools-used">'+p.stack+'</small>':''}</div>
-      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.page==='odyss'&&lang==='tr'?p.demo.replace('#','?lang=tr#'):p.demo,p.fragment==='rules'?t('Read','Oku'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
+      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(p.page==='odyss'&&lang==='tr'?p.demo.replace('#','?lang=tr#'):p.demo,p.fragment==='rules'?t('Read','Oku'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.page==='sancak'?link(itchGame,'itch.io','textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
     </article>`;
   }).join('');
   const body=`<section class="wrap section">
@@ -631,6 +631,7 @@ ${readingList(T.tr)}
 
 ## Source code and demos
 
+- [Sancak — play the browser RPG on itch.io (18+)](${itchGame})
 - [Sancak — overlapping saves and failed writes](${saveTests})
 - [LLM Edge Bench — evaluation editor](${LIVE[2].url})
 - [LLM Edge Bench — source code](${LIVE[2].src})
