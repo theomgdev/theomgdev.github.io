@@ -71,7 +71,8 @@ export function research(l){
         'Ağın hangi ağırlıkları mutasyondan koruması gerektiğini öğreneceğini düşünüyordum. Denemek için çıktıyı hiçbir şekilde etkileyemeyen ağırlıklar ekledim. Ağ onları da işe yarayanlar kadar korudu.'),
       detail:t('I then estimated importance from the curvature of the loss function and used that to set resistance. In this test, the model forgot less in seven of eight runs.',
         'Ardından kayıp fonksiyonunun eğriliğinden her ağırlığın önemini tahmin edip mutasyona direncini buna göre ayarladım. Bu deneyde model sekiz denemenin yedisinde daha az unuttu.'),
-      proof:t('Control experiment · Python','Kontrol deneyi · Python')
+      proof:t('Control experiment · Python','Kontrol deneyi · Python'),
+      extra:link(SITE.origin+'/EMNS/'+(tr?'tr/':''),t('Interactive site','Etkileşimli site'))
     },
     {
       topic:t('Who Put This Here? · AI agents','Who Put This Here? · Yapay zekâ ajanları'),

@@ -3,3 +3,4 @@ Disallow: /hermes/
 Allow: /
 
 Sitemap: https://theomgdev.github.io/sitemap.xml
+Sitemap: https://theomgdev.github.io/EMNS/sitemap.xml
