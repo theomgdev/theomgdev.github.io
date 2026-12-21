@@ -1,6 +1,7 @@
 """Regression checks. Run python _build/check.py [base-url] with Playwright and Chrome."""
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urldefrag
+from datetime import date
 from urllib.robotparser import RobotFileParser
 import json
 import re
@@ -32,10 +33,46 @@ with sync_playwright() as pw:
         return response.text()
     robots = RobotFileParser()
     robots.parse(fetch('/robots.txt').splitlines())
-    assert origin+'/sitemap.xml' in robots.site_maps()
-    sitemap = ET.fromstring(fetch('/sitemap.xml'))
-    urls = {n.text for n in sitemap.findall('.//{*}loc')}
+    assert set(robots.site_maps()) == {origin+'/sitemap.xml', origin+'/sitemap-projects.xml'}
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    def read_map(path, index=False):
+        doc = ET.fromstring(fetch(path))
+        assert doc.tag == ns+('sitemapindex' if index else 'urlset'), path
+        rows = doc.findall(ns+('sitemap' if index else 'url'))
+        records = {row.findtext(ns+'loc'):row for row in rows}
+        assert records and len(doc) == len(records) == len(rows), path
+        for url, row in records.items():
+            assert url.startswith(origin+'/') and url == origin+urlparse(url).path, url
+            assert robots.can_fetch('Googlebot',url), url
+            if row.findtext(ns+'lastmod'):
+                assert date.fromisoformat(row.findtext(ns+'lastmod')) <= date.today(), url
+        return records
+    sitemap = read_map('/sitemap.xml')
+    urls = set(sitemap)
     assert urls == {origin+p for p in pages}
+    alternates = {}
+    for url,row in sitemap.items():
+        refs = row.findall('{http://www.w3.org/1999/xhtml}link')
+        refs_by_lang = {ref.get('hreflang'):ref.get('href') for ref in refs if ref.get('rel')=='alternate'}
+        assert len(refs)==3 and set(refs_by_lang)=={'tr','en','x-default'}, url
+        assert refs_by_lang['x-default']==refs_by_lang['en'], url
+        assert refs_by_lang['tr' if url.startswith(origin+'/tr/') else 'en']==url, url
+        alternates[url] = refs_by_lang
+    assert all(alternates[target]==refs for refs in alternates.values() for target in refs.values())
+    children = set(read_map('/sitemap-projects.xml', index=True))
+    children.remove(origin+'/sitemap-demos.xml')
+    dedicated = {s.removesuffix('sitemap.xml') for s in children}
+    demos = set(read_map('/sitemap-demos.xml'))
+    assert not demos & dedicated and not (demos | dedicated) & urls
+    if base.rstrip('/') == origin:
+        seen = urls | demos
+        for child in children:
+            items = set(read_map(urlparse(child).path))
+            parent = child.removesuffix('sitemap.xml')
+            assert parent in items and all(item.startswith(parent) for item in items), child
+            assert not seen & items, child
+            seen.update(items)
+        print(len(seen), 'unique URLs across all published sitemaps')
     for bot in ['OAI-SearchBot','Googlebot','Bingbot','Claude-SearchBot','PerplexityBot']:
         assert all(robots.can_fetch(bot, u) for u in urls | {origin+'/llms.txt'}), bot
         assert not robots.can_fetch(bot, origin+'/hermes/'), bot
@@ -92,6 +129,9 @@ with sync_playwright() as pw:
         assert static.locator('#assets').count()==1
         static.goto(urljoin(base, '/demos/' if home=='/' else '/tr/demolar/'))
         assert static.locator('.demo-grid .screen:visible').count()==14
+        if home=='/':
+            gallery = static.locator('.demo-grid a.screen').evaluate_all('els=>els.map(e=>e.href)')
+            assert {urldefrag(url).url for url in gallery} == demos | dedicated
         assert not static.locator('[data-enlarge]:visible,.demo-nav:visible').count()
     static.close()
     print('Crawl policy, sitemap, llms.txt and four JS-free service pages passed')
@@ -115,7 +155,9 @@ with sync_playwright() as pw:
         if path!='/404.html':
             assert page.locator('link[rel=describedby]').get_attribute('href')=='/llms.txt'
             assert 'noindex' not in page.locator('meta[name=robots]').get_attribute('content')
-            assert page.locator('link[hreflang]').count()==3
+            refs = page.locator('link[hreflang]')
+            assert refs.count()==3
+            assert dict(refs.evaluate_all('els=>els.map(e=>[e.hreflang,e.href])')) == alternates[origin+path], path
             assert urlparse(page.locator('.lang a').get_attribute('href')).path in pages
             assert json.loads(page.locator('script[type="application/ld+json"]').text_content())['@graph']
         anchors[path] = page.locator('[id]').evaluate_all('els => els.map(el=>el.id)')

@@ -2,48 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://theomgdev.github.io/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/demos/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/demos/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/demolar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/demos/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/demolar/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/demos/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/demolar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/demos/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/research/</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/research/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/arastirma/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/research/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/arastirma/</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/research/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/arastirma/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/research/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/teams/</loc>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/teams/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/ekiple-calisma/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/teams/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/ekiple-calisma/</loc>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/teams/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/ekiple-calisma/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/teams/"/>
@@ -62,12 +70,14 @@
   </url>
   <url>
     <loc>https://theomgdev.github.io/projects/freelance/</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/freelance/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/bagimsiz-isler/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/freelance/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/projeler/bagimsiz-isler/</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/freelance/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/bagimsiz-isler/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/freelance/"/>
@@ -98,12 +108,14 @@
   </url>
   <url>
     <loc>https://theomgdev.github.io/projects/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/projeler/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/"/>
@@ -134,12 +146,14 @@
   </url>
   <url>
     <loc>https://theomgdev.github.io/cv/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/cv/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/ozgecmis/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/cv/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/ozgecmis/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/cv/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/ozgecmis/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/cv/"/>
@@ -182,24 +196,28 @@
   </url>
   <url>
     <loc>https://theomgdev.github.io/projects/the-key/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/the-key/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/the-key/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/the-key/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/projeler/the-key/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/the-key/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/the-key/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/the-key/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/projects/dollarbars/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/dollarbars/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/dollarbars/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/dollarbars/"/>
   </url>
   <url>
     <loc>https://theomgdev.github.io/tr/projeler/dollarbars/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/projects/dollarbars/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/tr/projeler/dollarbars/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/projects/dollarbars/"/>

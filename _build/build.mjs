@@ -580,7 +580,13 @@ function resume(L){
 
 // Pin the test lines so future edits to the game cannot change the cited example.
 const saveTests=gameRepo+'/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37';
-const pairs=[homes,...Object.values(routes)];
+const pairs=Object.entries({home:homes,...routes});
+// Only date substantial changes to both translations. Omit dates we cannot verify.
+const modified = {
+  research:'2026-12-20', studio:'2026-12-20', teams:'2026-12-19',
+  home:'2026-12-21', demos:'2026-12-21', projects:'2026-12-21',
+  keyapp:'2026-12-21', bars:'2026-12-21', cv:'2026-12-21'
+};
 for(const [lang,L] of Object.entries(T)){
   const renderers={home:homePage,demos:()=>gallery(L,{layout,link,arrow:ARROW,vimg,ver,mail}),research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
   for (const key of studies) renderers[key]=()=>study(L,key,{link,layout,mail,ver});
@@ -594,11 +600,33 @@ out('404.html',`${head(T.en,{path:'/404.html',title:'404 | Cahit Karahan',descri
 <div class="ctas">${link('/','Home','btn pri')}${link('/tr/','Ana sayfa','btn')}</div></main></body></html>`);
 out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${pairs.flatMap(pair=>Object.values(pair).map(path=>`  <url>
-    <loc>${SITE.origin}${path}</loc>
+${pairs.flatMap(([key,pair])=>Object.values(pair).map(path=>`  <url>
+    <loc>${SITE.origin}${path}</loc>${modified[key] ? `\n    <lastmod>${modified[key]}</lastmod>` : ''}
 ${Object.entries({...pair,'x-default':pair.en}).map(([lang,p])=>`    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE.origin}${p}"/>`).join('\n')}
   </url>`)).join('\n')}
 </urlset>`);
+// Project Pages share our host but deploy independently. Defer to their own
+// sitemaps where available and use fragment-free landing URLs for the rest.
+const managed = new Set(['/EMNS/','/UTI/','/The_Key/','/basira/','/who-put-this-here/']);
+const standalone = new Set();
+const projectMaps = ['/sitemap-demos.xml'];
+for (const {demo} of projects) {
+  if (!demo) continue;
+  const {origin, pathname} = new URL(demo);
+  if (origin !== SITE.origin) continue;
+  if (managed.has(pathname)) projectMaps.push(pathname+'sitemap.xml');
+  else standalone.add(pathname);
+}
+out('sitemap-demos.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...standalone].sort().map(path=>`  <url><loc>${esc(SITE.origin+path)}</loc></url>`).join('\n')}
+</urlset>
+`);
+out('sitemap-projects.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${projectMaps.sort().map(path=>`  <sitemap><loc>${esc(SITE.origin+path)}</loc></sitemap>`).join('\n')}
+</sitemapindex>
+`);
 // One short discovery file. Link to the same HTML a visitor reads, in both languages.
 function readingList({htmlLang:lang,t}) {
   const titles = {
@@ -654,8 +682,7 @@ Disallow: /hermes/
 Allow: /
 
 Sitemap: ${SITE.origin}/sitemap.xml
-Sitemap: ${SITE.origin}/EMNS/sitemap.xml
-Sitemap: ${SITE.origin}/UTI/sitemap.xml
+Sitemap: ${SITE.origin}/sitemap-projects.xml
 `);
 out('site.webmanifest', JSON.stringify({name:SITE.name,short_name:'Cahit',start_url:'/',display:'browser',background_color:'#f8f7f2',theme_color:'#f8f7f2',icons:[{src:'/favicon.svg',sizes:'any',type:'image/svg+xml'},{src:'/icon-512.png',sizes:'512x512',type:'image/png'}]},null,2));
 out('favicon.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-5 -21 84 84"><rect x="-5" y="-21" width="84" height="84" rx="16" fill="#f8f7f2"/><g color="#141414">${mark}</g></svg>`);
