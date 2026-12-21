@@ -8,7 +8,7 @@ export const SITE = {
   github: 'https://github.com/theomgdev',
   linkedin: 'https://www.linkedin.com/in/omgdev/',
   instagram: 'https://www.instagram.com/dynamitemuhendis/',
-  youtube: 'https://www.youtube.com/@cahitkarahan2720',
+  youtube: 'https://www.youtube.com/@cahit.karahan',
   x: 'https://x.com/dynamicmuhendis',
   repo: 'https://github.com/theomgdev/theomgdev.github.io',
 };
