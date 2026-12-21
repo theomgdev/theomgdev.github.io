@@ -2,6 +2,8 @@
 
 > Independent full-stack engineer and AI researcher in Ankara, Türkiye. Cahit takes over unfinished web apps, resolves deployment failures and builds AI agent harnesses and evaluations. He led the intern team behind an offline Android city guide and taught programming to about 20 students as a volunteer. He works in English and Turkish.
 
+Contact Cahit directly at [cahit@cahitkarahan.com](mailto:cahit@cahitkarahan.com) for projects, roles and research.
+
 ## English
 
 - [Live demos](https://cahitkarahan.com/demos/)

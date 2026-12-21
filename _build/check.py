@@ -193,7 +193,11 @@ with sync_playwright() as pw:
         assert page.is_visible('dialog')
         page.keyboard.press('Escape')
         assert not page.is_visible('dialog')
-        assert page.locator('#contact a[href^="mailto:"]').count()==5
+        addresses = ['cahit@cahitkarahan.com', 'cksoftwaresystems@gmail.com']
+        assert page.locator('#contact .email a').all_text_contents() == addresses
+        for address in addresses:
+            assert page.locator(f'#contact .email a[href="mailto:{address}"] + button[data-copy="{address}"]').count()==1
+        assert page.locator('#contact .route[href^="mailto:cahit@cahitkarahan.com?"]').count()==4
         assert page.eval_on_selector('canvas','c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(v=>v)')
         assert page.locator('.build-notes article').count()==3
         for slug in ['charlie7','the-key','dollarbars']:

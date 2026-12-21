@@ -138,6 +138,8 @@ article p,.sh p,.example p,.sk-close p{margin-top:14px}
 .email a{font-size:clamp(1rem,2vw,2rem);font-weight:600;letter-spacing:-.03em}
 .email button{display:grid;place-items:center;min-width:44px;height:44px;border:1px solid #686863;border-radius:8px}
 .email span{position:absolute;top:100%;font-size:.9rem}
+.email+.email{margin-top:24px;color:#d2d1c8}
+.email+.email a{font-size:1rem;font-weight:450;letter-spacing:-.01em}
 .dark a:hover,.dark button:hover{color:#ff804c}
 .brief h3{font-size:1.2rem;margin-bottom:22px;font-weight:550;letter-spacing:-.015em}
 .route{border-top:1px solid #555550;padding-block:19px;font-size:clamp(1.1rem,1.55vw,1.5rem);letter-spacing:-.02em}
@@ -170,6 +172,7 @@ article p,.sh p,.example p,.sk-close p{margin-top:14px}
 .resume .section-head{margin-bottom:16px}
 .resume .section-head+h2{margin:0;letter-spacing:-.02em;font-size:1.3rem}
 .details{margin:18px 0 26px;gap:8px 22px}
+.details .profiles{display:flex;flex-wrap:wrap;gap:inherit;align-items:center}
 .details a,.resume article a{border-bottom:1px solid var(--rule)}
 .resume p{max-width:none;margin:0}
 .resume article{display:grid;grid-template-columns:24% 1fr;gap:20px;padding-block:19px;border-top:1px solid var(--rule)}

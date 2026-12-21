@@ -326,11 +326,13 @@ const mail=(subject,body='')=>`mailto:${SITE.email}?subject=${encodeURIComponent
 
 function contact(L) {
   const {t}=L;
+  const address = (email, label) => `<div class="email"><a href="mailto:${email}">${email.replace('@','<wbr>@')}</a><button data-copy="${email}" aria-label="${label}">${copy}</button><span role="status"></span></div>`;
   return `<section class="dark" id="contact"><div class="wrap">
     <div><div class="status">${t('Open to work','Yeni işlere açığım')}</div>
     <h2>${t('Let’s talk','Konuşalım')}<em>.</em></h2>
     <p>${t('Tell me what you’re building, where you’re stuck and what a good outcome looks like. A few lines will do.','Ne geliştirdiğini, nerede takıldığını ve neyi başarmak istediğini anlat. Birkaç satır yeter.')}</p>
-    <div class="email"><a href="mailto:${SITE.email}">cksoftwaresystems<wbr>@gmail.com</a><button data-copy="${SITE.email}" aria-label="${t('Copy email','E-postayı kopyala')}">${copy}</button><span role="status"></span></div></div>
+    ${address(SITE.email,t('Copy work email','İş e-postasını kopyala'))}
+    ${address(SITE.alternateEmail,t('Copy Gmail address','Gmail adresini kopyala'))}</div>
     <div class="brief"><h3>${t('Start an email','E-posta taslağı aç')}</h3>
     ${[[t('Rescue a project','Yarım kalan projem var'),t('I need help shipping','Projemi yayına almak istiyorum'),t('What works so far…\nWhat is blocked…\nTarget launch…','Şu an çalışan kısım…\nTakıldığım nokta…\nHedef tarih…')],[t('Build an AI system','Yapay zekâ sistemi kuralım'),t('AI engineering project','Yapay zekâ projesi'),t('Task to automate…\nWhat I’ve tried…\nHow we’ll measure success…','Otomatikleştirmek istediğim iş…\nDenediklerim…\nBaşarı ölçütü…')],[t('Commission 3D work','3B model veya sahne yaptırmak istiyorum'),t('3D project','3B proje'),t('Scene or object…\nEngine and formats…\nTarget devices…','Sahne veya nesne…\nOyun motoru ve formatlar…\nHedef cihazlar…')],[t('Discuss a role','İş teklifi hakkında görüşelim'),t('Role at our company','Ekibimizde açık pozisyon'),t('Team and product…\nRole and scope…\nLocation and compensation…','Ekip ve ürün…\nPozisyon ve sorumluluklar…\nÇalışma şekli ve ücret…')]].map(([label,subject,body])=>link(mail(subject,t('Hi Cahit,','Merhaba Cahit,')+'\n\n'+body),label,'route',ARROW)).join('')}
     <div class="socials">${socials}
@@ -557,7 +559,7 @@ function resume(L){
   const body=`<section class="wrap section resume"><div class="section-head"><h1>Cahit Karahan<em>.</em></h1>
     <a class="btn hot" download href="${pdf(lang)}">${t('Download PDF','PDF indir')} ${down}</a></div>
     <h2>${L.role}</h2>
-    <div class="details"><span>Ankara, Türkiye</span>${lang==='tr'?'<span>Askerlik tamamlandı</span>':''}<a href="mailto:${SITE.email}">${SITE.email}</a><a href="${SITE.github}">github.com/theomgdev</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.origin+path}">cahitkarahan.com${path}</a></div>
+    <div class="details"><span>Ankara, Türkiye</span>${lang==='tr'?'<span>Askerlik tamamlandı</span>':''}<a href="mailto:${SITE.email}"><strong>${SITE.email}</strong></a><a href="mailto:${SITE.alternateEmail}">${SITE.alternateEmail}</a><span class="profiles"><a href="${SITE.github}">github.com/theomgdev</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.origin+path}">cahitkarahan.com${path}</a></span></div>
     <p>${t('I taught myself to code at 12. In 17 years I’ve shipped independent projects, led a team and taught C and C++ to about 20 students as a volunteer. I work in English and Turkish.','12 yaşımda kendi kendime kod yazmayı öğrendim. 17 yıldır bağımsız projeler geliştiriyor ve ekiplerle çalışıyorum. Yaklaşık 20 öğrenciye gönüllü C ve C++ dersleri verdim. Türkçe ve İngilizce çalışıyorum.')}</p>
     <h2>${link(routes.teams[lang],t('Leadership, mentoring & independent work','Liderlik, mentorluk ve bağımsız işler'),'',ARROW)}</h2>
     ${timeline(L).map(([year,name,text,url])=>`<article><span>${year}</span><div><h3>${url?link(url,name,'',ARROW):name}</h3><p>${text}</p></div></article>`).join('')}
@@ -654,6 +656,8 @@ function readingList({htmlLang:lang,t}) {
 out('llms.txt',`# ${SITE.name}
 
 > Independent full-stack engineer and AI researcher in Ankara, Türkiye. Cahit takes over unfinished web apps, resolves deployment failures and builds AI agent harnesses and evaluations. He led the intern team behind an offline Android city guide and taught programming to about 20 students as a volunteer. He works in English and Turkish.
+
+Contact Cahit directly at [${SITE.email}](mailto:${SITE.email}) for projects, roles and research.
 
 ## English
 

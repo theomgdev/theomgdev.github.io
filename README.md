@@ -6,6 +6,8 @@
 
 I started coding at 12 to make a game. This site traces the projects that followed, from offline Android apps to AI agents and procedural worlds.
 
+For projects and collaborations, email [cahit@cahitkarahan.com](mailto:cahit@cahitkarahan.com).
+
 | Try it in your browser | Inspect the implementation |
 | --- | --- |
 | [Browse live demos](https://cahitkarahan.com/demos/) · [Canlı demolar](https://cahitkarahan.com/tr/demolar/) | [Bilingual demo gallery](./_build/demos.mjs) |
