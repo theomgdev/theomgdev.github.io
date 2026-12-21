@@ -61,7 +61,7 @@
       const selection=getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent = tr?'Adresi seçtim. Kopyala komutunu kullan.':'Address selected. Use Copy.';
+      status.textContent = tr?'Adres seçildi. Şimdi kopyala.':'Address selected. Use Copy.';
     }
     setTimeout(()=>status.textContent='',3500);
   }));

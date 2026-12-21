@@ -137,9 +137,9 @@ article p,.sh p,.example p,.sk-close p{margin-top:14px}
 .email{margin-top:32px;gap:14px;position:relative}
 .email a{font-size:clamp(1rem,2vw,2rem);font-weight:600;letter-spacing:-.03em}
 .email button{display:grid;place-items:center;min-width:44px;height:44px;border:1px solid #686863;border-radius:8px}
-.email span{position:absolute;top:100%;font-size:.9rem}
+.email span{position:absolute;top:100%;font-size:.85rem}
 .email+.email{margin-top:24px;color:#d2d1c8}
-.email+.email a{font-size:1rem;font-weight:450;letter-spacing:-.01em}
+.email+.email a{font-size:clamp(.875rem,4.3vw,1rem);font-weight:450;letter-spacing:-.025em}
 .dark a:hover,.dark button:hover{color:#ff804c}
 .brief h3{font-size:1.2rem;margin-bottom:22px;font-weight:550;letter-spacing:-.015em}
 .route{border-top:1px solid #555550;padding-block:19px;font-size:clamp(1.1rem,1.55vw,1.5rem);letter-spacing:-.02em}
