@@ -556,7 +556,7 @@ function resume(L){
   const body=`<section class="wrap section resume"><div class="section-head"><h1>Cahit Karahan<em>.</em></h1>
     <a class="btn hot" download href="${pdf(lang)}">${t('Download PDF','PDF indir')} ${down}</a></div>
     <h2>${L.role}</h2>
-    <div class="details"><span>Ankara, Türkiye</span><a href="mailto:${SITE.email}">${SITE.email}</a><a href="${SITE.github}">github.com/theomgdev</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.origin+path}">theomgdev.github.io${path}</a></div>
+    <div class="details"><span>Ankara, Türkiye</span>${lang==='tr'?'<span>Askerlik tamamlandı</span>':''}<a href="mailto:${SITE.email}">${SITE.email}</a><a href="${SITE.github}">github.com/theomgdev</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.origin+path}">theomgdev.github.io${path}</a></div>
     <p>${t('I taught myself to code at 12. In 17 years I’ve shipped independent projects, led a team and taught C and C++ to about 20 students as a volunteer. I work in English and Turkish.','12 yaşımda kendi kendime kod yazmayı öğrendim. 17 yıldır bağımsız projeler geliştiriyor ve ekiplerle çalışıyorum. Yaklaşık 20 öğrenciye gönüllü C ve C++ dersleri verdim. Türkçe ve İngilizce çalışıyorum.')}</p>
     <h2>${link(routes.teams[lang],t('Leadership, mentoring & independent work','Liderlik, mentorluk ve bağımsız işler'),'',ARROW)}</h2>
     ${timeline(L).map(([year,name,text,url])=>`<article><span>${year}</span><div><h3>${url?link(url,name,'',ARROW):name}</h3><p>${text}</p></div></article>`).join('')}
