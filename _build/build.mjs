@@ -568,7 +568,7 @@ function resume(L){
       ['research',t('AI research','Araştırma'),t('Released three manuscripts with code on memory, mutation resistance and agent behaviour.','Bellek, mutasyona direnç ve ajan davranışı üzerine üç çalışmayı deney kodlarıyla paylaştım.')],
       ['studio','First Ember',t('Built 204 Blender models, an offline 3D atlas and a playable gathering quest.','204 Blender modeli, çevrimdışı 3B atlas ve oynanabilir bir kaynak toplama görevi hazırladım.')],
       ['charlie','Charlie7',t('Rebuilt my statistical language model and measured prediction cost on Tiny Shakespeare.','İstatistiksel dil modelimi yeniden kurup Tiny Shakespeare üzerinde tahmin maliyetini ölçtüm.')],
-      ['bars','DollarBars',t('Built market replay, a scripting environment and simulated trading in a browser.','Tarayıcıda seans tekrarı, betik ortamı ve sanal işlem altyapısı kurdum.')],
+      ['bars','DollarBars',t('Built market replay and tested the portfolio engine on 21 markets.','Seans tekrarı geliştirdim ve portföy motorunu 21 piyasada sınadım.')],
       ['basira','Basira',t('Used motion to prioritise screen regions for OCR in Python.','Python ile hareketli ekran bölgelerine metin tanımada öncelik verdim.')]
     ].map(([key,name,text])=>`<article><a href="${key==='basira'?'https://theomgdev.github.io/basira/':routes[key][lang]}">${name}</a><p>${text}</p></article>`).join('')}
     <h2>${t('Technical skills','Teknik beceriler')}</h2>

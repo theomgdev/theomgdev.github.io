@@ -22,16 +22,16 @@ export function study(L,key,{link,layout,mail,ver}) {
     },
     keyapp:{
       label:'2023 → 2026 · Android / Java',
-      title:t('Rebuilding an Android planner in 284 KB','284 KB’lık bir Android planlayıcı'),
+      title:t('How I cut an Android planner’s APK size by 91%','Android planlayıcımın APK boyutunu nasıl %91 küçülttüm'),
       open:t('See the app & download','Uygulamayı gör ve indir'),
       question:t('What happens after you set a goal?','Hedefi yazdın. Peki yarın?'),
       copy:t('My first version let you write down a goal. When I reopened the project three years later, I wanted a planner that could tell me what to do with the next twenty minutes.','İlk sürümde hedefini yazabiliyordun. Üç yıl sonra projeyi tekrar açtığımda, önümüzdeki yirmi dakikada ne yapacağımı gösterecek bir planlayıcı istiyordum.'),
-      rows:[['2023 · APK',3251978],['2026 · v2.0.9',284018]],
-      unit:t('APK size in bytes · 91.3% smaller','Bayt cinsinden APK boyutu · %91,3 daha küçük'),
-      heading:t('From a sentence to a routine','Bir cümleden günlük alışkanlığa'),
-      story:t('Capture a task in English or Turkish. Put it on the home screen, start a focus session, then review the week. If you connect an AI provider with your own key, you still approve changes before they reach your plan.','Görevi Türkçe veya İngilizce yaz. Ana ekranına ekle, bir odak seansı başlat ve hafta sonunda ilerlemeni gözden geçir. Kendi anahtarınla bir yapay zekâ sağlayıcısı bağlarsan planına girecek değişiklikleri yine sen onaylıyorsun.'),
-      note:t('I compared the APK in the 2023 repository with the v2.0.9 release download. Installed size and memory use are separate measurements.','2023’te depoya eklenen APK ile v2.0.9 sürümünün indirme boyutunu karşılaştırdım. Kurulum boyutu ve bellek tüketimi ayrı ölçümler.'),
-      refs:[['/blob/b83e6df/app/release/app-release.apk',t('Original APK record','İlk APK kaydı')],['/releases/tag/v2.0.9','v2.0.9']],
+      rows:[['2023 · APK',3251978],['2026 · v2.0.9',284018],['2026 · v2.0.12',295662]],
+      unit:t('APK bytes · v2.0.12 is 90.9% smaller than the 2023 build','APK boyutu (bayt) · v2.0.12, 2023 sürümünden %90,9 küçük'),
+      heading:t('What fits in 300 KB?','300 KB’a neler sığar?'),
+      story:t('I built the interface in Java using Android’s own controls. The app has no third-party runtime dependencies. A size check runs on each release build. Within that budget I added habits, focus sessions and a weekly review.','Arayüzü Java ile Android’in kendi bileşenlerini kullanarak yazdım. Uygulama çalışırken üçüncü taraf kütüphaneye ihtiyaç duymuyor. Her sürümde APK boyutunu otomatik kontrol ediyorum. Bu sınırın içine alışkanlık takibini, odak seanslarını ve haftalık değerlendirmeyi de sığdırdım.'),
+      note:t('I compared the original APK with two release downloads. Installed size and memory use are separate measurements.','İlk APK ile iki sürümün indirilebilir APK dosyalarını karşılaştırdım. Kurulum boyutu ve bellek tüketimi ayrı ölçümler.'),
+      refs:[['/blob/b83e6df/app/release/app-release.apk',t('Original APK record','İlk APK kaydı')],['/releases/tag/v2.0.9','v2.0.9'],['/releases/tag/v2.0.12','v2.0.12']],
       next:'rescue',related:t('How I take over a stalled project','Yarım kalan bir projeyi nasıl devralıyorum?'),
       ask:t('Discuss your Android project','Android projeni konuşalım')
     },
@@ -45,6 +45,12 @@ export function study(L,key,{link,layout,mail,ver}) {
       story:t('DollarBars estimates volume bars from minute candles. A minute’s open, high, low, close and volume cannot tell us the exact order of trades inside it. Replay a session, write an indicator in DollarScript and test simulated orders with fees and slippage to see how assumptions change the result.','DollarBars, bir dakikalık mumdan dolar hacmi bazlı mumları yaklaşık olarak üretiyor. Açılış, en yüksek, en düşük, kapanış ve hacim verileri o dakikadaki işlemlerin sırasını söylemiyor. Bir seansı tekrar oynat, DollarScript ile gösterge yaz ve komisyonla fiyat kaymasının etkisini sanal emirlerle dene.'),
       note:t('Illustration with six invented minutes. Each block is one bar. The volume view assumes a uniform rate within each minute.','Altı dakikalık temsili veri. Her blok bir mum. Hacim görünümünde işlemlerin dakika içine eşit dağıldığını varsaydım.'),
       refs:[['/tree/main/src',t('Chart source','Grafik kodu')]],
+      research:{
+        heading:t('How much should the simulation hold?','Simülasyonda ne kadarı piyasada kalsın?'),
+        intro:t('Press G in DollarBars to open Growth Compass. Pick a market and add others to your watchlist. The panel shows how the simulated portfolio splits its weight between cash and each market as trading activity changes.','DollarBars’ta G tuşuyla Growth Compass’ı aç. Bir piyasa seçip izleme listene başkalarını ekle. İşlem hacmi değiştikçe simülasyondaki portföyün nakit ve piyasalar arasında nasıl dağıldığını panelde izle.'),
+        test:t('I tested the same allocation code the app runs on 21 markets. I kept January 2023 through November 2026 out of tuning. After trading costs, the single-market model beat buy and hold in 15 of 21 markets. A simpler rule that rebalanced to 50% exposure still did better on average.','Uygulamadaki dağılım kodunu 21 piyasada sınadım. Ocak 2023 ile Kasım 2026 arasındaki verileri ayarları seçerken kullanmadım. İşlem maliyetlerini düştükten sonra tek piyasa modeli 21 piyasanın 15’inde al ve tut stratejisini geçti. Yine de paranın yarısını piyasada tutacak şekilde dengeleyen basit kural ortalamada daha iyi sonuç verdi.'),
+        refs:[['/blob/main/research/allocation/'+t('README.md','README_TR.md'),t('Read the backtest','Geçmiş veri testini incele')],['/blob/main/src/domain/allocation.ts',t('Allocation code','Dağılım kodu')]]
+      },
       next:'lab',related:t('Explore more experiments','Diğer deneyleri incele'),
       ask:t('Discuss a data product','Veri projeni konuşalım')
     }
@@ -64,7 +70,10 @@ export function study(L,key,{link,layout,mail,ver}) {
     <figure>${figure}<figcaption>${data.note}</figcaption></figure></div>
     <div class="section split"><h2>${data.heading}</h2><div><p>${data.story}</p>
     <div class="links">${data.refs.map(([url,name])=>link(p.url+url,name)).join('')}</div></div></div>
-    <div class="ctas">${link(mail(p.name+' · '+data.ask),data.ask,'btn hot')}${link(routes[data.next][lang],data.related)}</div>
+    ${data.research?`<section class="section split" id="growth-compass"><h2>${data.research.heading}</h2>
+      <div><p>${data.research.intro}</p><p>${data.research.test}</p>
+      <div class="links">${data.research.refs.map(([url,name])=>link(p.url+url,name)).join('')}</div></div></section>
+    `:''}<div class="ctas">${link(mail(p.name+' · '+data.ask),data.ask,'btn hot')}${link(routes[data.next][lang],data.related)}</div>
   </article>`;
   return layout(L,key,p.name+' — '+data.title+' | Cahit Karahan',p.d[lang],body,{
     '@type':'SoftwareSourceCode',name:p.name,codeRepository:p.url,url:p.demo,description:p.d[lang],

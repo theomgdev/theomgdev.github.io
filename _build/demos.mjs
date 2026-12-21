@@ -42,8 +42,8 @@ const order = [
     'Run the ghost test. See whether weights with no effect on predictions also develop resistance to mutation.',
     'Hayalet deneyini çalıştır. Tahminlere etkisi olmayan ağırlıklar da mutasyona direnç kazanıyor mu?'],
   ['sample-ol','tools','BaşarSoft OL',
-    'Save the sample route and open Records. Draw a second line and select Finish or right-click. Check the first line’s length while naming the second.',
-    'Örnek rotayı kaydet ve Kayıtlar’ı aç. İkinci çizgiyi sağ tıkla veya Bitir düğmesiyle tamamla. Adını yazarken ilk rotanın uzunluğunu tablodan kontrol edebilirsin.'],
+    'Drop a GeoJSON file on the map or save the sample route. In Records, choose the pencil, drag a point and watch the distance change. Save or discard your edits.',
+    'Haritaya bir GeoJSON dosyası bırak veya örnek rotayı kaydet. Kayıtlar’da kaleme basıp bir noktayı sürükle. Mesafenin nasıl değiştiğini izle. Değişikliği kaydet ya da vazgeç.'],
   ['WebRTC-Sunucusuz-Chat','tools','WebRTC · P2P Chat',
     'Open the page on two devices. Pair them using the QR codes and send a message between browsers. Turkish interface.',
     'Sayfayı iki cihazda aç. Karekodlarla eşleştir ve tarayıcılar arasında bir mesaj gönder.'],
@@ -51,8 +51,8 @@ const order = [
     'Select a candlestick. Find its opening and closing prices in the table, then download the 15 simulated periods.',
     'Bir mum seç. Tabloda açılış ve kapanış değerlerini bul, sonra 15 örnek dönemi CSV olarak indir.'],
   ['DollarBars','charts','DollarBars',
-    'Compare 1× and 5× candles in the same market. Each bar covers a fixed amount of traded value, so the time it spans can vary.',
-    'Aynı piyasada 1× ve 5× mumları karşılaştır. Her mum belirli bir işlem hacmini kapsıyor. Bu yüzden bir mumun süresi diğerinden farklı olabiliyor.'],
+    'Compare 1× and 5× candles in the same market. Press G to open Growth Compass and see how much of the simulated portfolio stays in cash.',
+    'Aynı piyasada 1× ve 5× mumları karşılaştır. G tuşuyla Growth Compass’ı açıp sanal portföyün ne kadarının nakitte kaldığını incele.'],
 ];
 
 const demos = projects.filter(p=>p.demo);

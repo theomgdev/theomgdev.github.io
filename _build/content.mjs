@@ -57,8 +57,8 @@ export const LIVE = [
     en: 'Every organism that can see thinks with an evolved recurrent brain, and half of that mind is not its own: it reads and writes a field shared with whoever stands nearby. Twenty-one collective channels, and each lineage picks one. Regions drift into cultures with borders. Nothing is trained. Selection does all of it.',
     tr: 'Görebilen her organizma evrilmiş bir tekrarlayan beyinle düşünür ve o zihnin yarısı kendisinin değildir: yakınındaki herkesle paylaştığı bir alanı okur ve yazar. Yirmi bir ortak kanal var, her soy birini seçer. Bölgeler sınırları olan kültürlere dönüşür. Hiçbir şey eğitilmez; her şeyi seçilim yapar.' } },
   { name: 'DollarBars', url: live('DollarBars'), src: gh('DollarBars'), img: '/assets/img/dollarbars.webp', imgW: 1200, imgH: 675, tag: { en: 'Market structure', tr: 'Piyasa yapısı' }, d: {
-    en: 'Candles whose horizontal axis is traded dollar volume, not time. A liquidation cascade stretches into dozens of bars; a dead night folds into one. A fisheye lens for price action.',
-    tr: 'Yatay ekseni zaman değil işlem gören dolar hacmi olan mumlar. Bir likidasyon şelalesi onlarca muma yayılır, ölü bir gece tek muma katlanır. Fiyat hareketi için balıkgözü lens.' } },
+    en: 'A quiet hour can fit in one candle. A busy minute can fill several. Replay a session and follow a simulated portfolio in Growth Compass.',
+    tr: 'Sakin bir saat tek muma sığabilir. Hareketli bir dakika birkaç mumu doldurabilir. Seansı yeniden oynat, Growth Compass’ta sanal portföyün dağılımını izle.' } },
   { name: 'LLM Edge Bench', url: live('llm-edge-bench'), src: gh('llm-edge-bench'), img: '/assets/img/llm-edge-bench.webp', imgW: 1200, imgH: 675, tag: { en: 'LLM evaluation', tr: 'LLM değerlendirme' }, d: {
     en: 'Most benchmarks ask once and grade once. This one builds branching graphs of turns, so you can see whether a model recovers when it goes wrong.',
     tr: 'Çoğu benchmark bir kez sorar, bir kez puanlar. Bu, dallanan tur grafikleri kurar; böylece model yanlışa saptığında toparlayabiliyor mu, görürsün.' } },
@@ -69,8 +69,8 @@ export const LIVE = [
     en: 'Pair two browsers by QR code or text and chat over WebRTC. No sign-up required.',
     tr: 'İki tarayıcıyı karekod veya metinle eşleştir ve WebRTC üzerinden sohbet et. Üyelik gerekmiyor.' } },
   { name: 'BaşarSoft OL', url: live('sample-ol'), src: gh('sample-ol'), art: 'map', tag: { en: 'GIS', tr: 'CBS' }, d: {
-    en: 'I built a mapping workspace for BaşarSoft with OpenLayers and an ASP.NET API. Inspect coordinates, query line records and draw on the same map. The browser demo saves locally and exports GeoJSON.',
-    tr: 'BaşarSoft için OpenLayers ve ASP.NET API ile bir harita çalışma alanı geliştirdim. Aynı haritada çizim yapabilir, kayıtları sorgulayabilir ve koordinatları inceleyebilirsin. Demo verileri tarayıcıda saklar ve GeoJSON olarak dışa aktarır.' } },
+    en: 'I built this OpenLayers workspace for BaşarSoft with an optional ASP.NET API. Drop a GeoJSON file onto the map, edit a route alongside its records and export the result. The demo saves locally.',
+    tr: 'BaşarSoft için OpenLayers ile geliştirdiğim haritada GeoJSON dosyanı sürükleyip bırak. Kayıtları ayrı pencerede incelerken rotayı düzenle ve dışa aktar. Demo tarayıcıya kaydeder. İsteğe bağlı ASP.NET API de var.' } },
 ];
 
 export const TOOLS = [
