@@ -1,3 +1,4 @@
+import { live } from './domains.mjs';
 import { SITE } from './content.mjs';
 import { routes, life, extended, horror } from './projects.mjs';
 import { altigen, websup, keyFix } from './early.mjs';
@@ -57,7 +58,7 @@ export function chapters({t,htmlLang:lang}) {
     ['life','2021–22','LifeEngine',
       t('Perfectly straight walls looked out of place in an artificial life simulator. I used Perlin noise to generate more organic boundaries. The maintainer merged the change in 2021.','Bir yapay yaşam simülasyonunda cetvelle çizilmiş gibi duran duvarlar gözüme takıldı. Daha doğal sınırlar üretmek için Perlin gürültüsü kullandım. Projenin geliştiricisi değişikliğimi 2021’de kabul etti.'),
       t('The next year I extended the controls for world events in LifeEngine Extended. Today you can explore my own evolving ecosystem in Alien Life Engine.','Ertesi yıl LifeEngine Extended’da dünya olaylarını yöneten kontrolleri genişlettim. Bugün kendi evrim simülasyonumu Alien Life Engine’de deneyebilirsin.'),
-      [[life,'LifeEngine #77'],[extended,'Extended #33'],[SITE.origin+'/AlienLifeEngine/','Alien Life Engine']]],
+      [[life,'LifeEngine #77'],[extended,'Extended #33'],[live('AlienLifeEngine'),'Alien Life Engine']]],
     ['mobile','2023',t('An Android crash and a map bug','Bir Android çökmesi ve bir harita hatası'),
       t('The Key is a goal planner I wrote in Java. A runtime storage permission could crash the app. The fix is public, right down to the lines I changed.','The Key, Java ile yazdığım bir hedef planlama uygulaması. Çalışma sırasında istenen depolama izni uygulamayı çökertebiliyordu. Düzeltmeyi değiştirdiğim satırlara kadar inceleyebilirsin.'),
       t('That September I worked on a map app for drawing and querying shapes with OpenLayers and an ASP.NET API. I fixed a bug that appeared when several data tables shared the page.','Aynı yılın eylülünde OpenLayers ve ASP.NET API ile haritada çizim ve sorgulama yapan bir uygulama üzerinde çalıştım. Aynı sayfada birden fazla veri tablosu açıldığında ortaya çıkan hatayı düzelttim.'),

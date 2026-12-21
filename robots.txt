@@ -2,5 +2,5 @@ User-agent: *
 Disallow: /hermes/
 Allow: /
 
-Sitemap: https://theomgdev.github.io/sitemap.xml
-Sitemap: https://theomgdev.github.io/sitemap-projects.xml
+Sitemap: https://cahitkarahan.com/sitemap.xml
+Sitemap: https://cahitkarahan.com/sitemap-projects.xml

@@ -1,3 +1,4 @@
+import { live } from './domains.mjs';
 import { SITE, LIVE, RESEARCH, PAPERS, TOOLS } from './content.mjs';
 import { gameURL } from './sancak.mjs';
 import { prototypes } from './lab.mjs';
@@ -45,7 +46,7 @@ export const projects = [
     'Orta Çağ Anadolu’sundan esinlenerek her oyunda ayrı bir dünya kurdum. Deniz ticareti yap, bir hanedan kur ve çevrimdışı oynamaya devam et.',gameURL,'sancak'),
   item('lab','OdyssNet','OdyssNet',
     'Draw a digit. Watch a recurrent network refine its guess over ten steps. The browser model scored 98.45% on the MNIST test set.',
-    'Bir rakam çiz. Sinir ağının on adımda tahminini nasıl değiştirdiğini izle. Tarayıcıdaki model MNIST testinde %98,45 doğruluğa ulaştı.',SITE.origin+'/OdyssNet/#playground','odyss'),
+    'Bir rakam çiz. Sinir ağının on adımda tahminini nasıl değiştirdiğini izle. Tarayıcıdaki model MNIST testinde %98,45 doğruluğa ulaştı.',live('OdyssNet')+'#playground','odyss'),
   item('apps','DollarBars','DollarBars',
     'Replay dollar-volume candles, test a DollarScript strategy and explore Growth Compass. I tested the same allocation engine on historical data from 21 markets.',
     'Hacim mumlarını yeniden oynat, DollarScript ile strateji dene ve Growth Compass’ı incele. Uygulamadaki portföy dağılımı kodunu 21 piyasanın geçmiş verileriyle sınadım.',LIVE[1].url,'bars'),
@@ -57,7 +58,7 @@ export const projects = [
     'Ajan hafızası için erken aşamada bir erişim deneyi. SQLite metin aramasıyla vektör aramasının sonuçlarını sıralarına göre birleştirip ölçüyor.'),
   item('ai','Basira','basira',
     'Windows automation in Python. MotionMap uses pixel changes to prioritise where OCR and vision models should look. Try the conveyor demo.',
-    'Python ile Windows otomasyonu. MotionMap, değişen piksellere bakarak metin tanıma ve görsel modeller için öncelikli bölgeleri seçiyor. Bant demosunda dene.','https://theomgdev.github.io/basira/'),
+    'Python ile Windows otomasyonu. MotionMap, değişen piksellere bakarak metin tanıma ve görsel modeller için öncelikli bölgeleri seçiyor. Bant demosunda dene.',live('basira')),
   ...from([LIVE[0]],'play'),
   ...studioEntries,
   ...earlierWork,
@@ -67,8 +68,8 @@ export const projects = [
   ...from(RESEARCH.slice(0,5),'lab'),
   ...from(LIVE.slice(3),'apps'),
   ...from(PAPERS,'lab').map((p,i)=>({...p,page:'research',fragment:['uti','emns'][i]})),
-  item('ai','Charlie7','Charlie7','I rebuilt my 2024 statistical language model. Train it in a tab or compare its predictions with the original rule on Tiny Shakespeare.','2024’te yazdığım istatistiksel dil modelini yeniden kurdum. Tarayıcıda eğit veya Tiny Shakespeare üzerinde ilk kuralla karşılaştır.','https://theomgdev.github.io/Charlie7/','charlie'),
-  item('apps','The Key','The_Key','My 2023 Java planner for Android, rebuilt with habits, focus sessions and weekly reviews. The new APK is 91% smaller.','2023’te Java ile yazdığım Android planlayıcıya alışkanlık takibi, odak seansları ve haftalık değerlendirme ekledim. Yeni APK %91 daha küçük.','https://theomgdev.github.io/The_Key/','keyapp'),
+  item('ai','Charlie7','Charlie7','I rebuilt my 2024 statistical language model. Train it in a tab or compare its predictions with the original rule on Tiny Shakespeare.','2024’te yazdığım istatistiksel dil modelini yeniden kurdum. Tarayıcıda eğit veya Tiny Shakespeare üzerinde ilk kuralla karşılaştır.',live('Charlie7'),'charlie'),
+  item('apps','The Key','The_Key','My 2023 Java planner for Android, rebuilt with habits, focus sessions and weekly reviews. The new APK is 91% smaller.','2023’te Java ile yazdığım Android planlayıcıya alışkanlık takibi, odak seansları ve haftalık değerlendirme ekledim. Yeni APK %91 daha küçük.',live('The_Key'),'keyapp'),
   item('apps','Risy DAO','Risy-DAO','Polygon smart contracts for token governance. My work included the initial deployment and tests.','Polygon üzerinde token tabanlı yönetişim sözleşmeleri. İlk dağıtımda ve testlerde çalıştım.'),
   item('apps','Engulf Indicator','Engulf-Indicator','A Pine Script indicator for spotting engulfing candles.','Yutan mum formasyonlarını işaretleyen Pine Script göstergesi.'),
   item('apps','Dynamic Non-Binary Grid Bot','DynamicNonBinaryGridBotStrategy','An experimental Solidity grid strategy for Uniswap V3.','Uniswap V3 için Solidity ile yazılmış deneysel bir ızgara stratejisi.'),

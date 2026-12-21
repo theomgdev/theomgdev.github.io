@@ -1,5 +1,6 @@
+import { live } from './domains.mjs';
 export const SITE = {
-  origin: 'https://theomgdev.github.io',
+  origin: 'https://cahitkarahan.com',
   name: 'Cahit Karahan',
   handle: 'theomgdev',
   email: 'cksoftwaresystems@gmail.com',
@@ -12,7 +13,7 @@ export const SITE = {
 };
 
 const gh = (r) => `https://github.com/theomgdev/${r}`;
-const live = (r) => `https://theomgdev.github.io/${r}/`;
+
 
 // Shared project data. `d` holds the description per language.
 export const RESEARCH_FEATURE = {

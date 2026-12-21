@@ -77,6 +77,6 @@ export function study(L,key,{link,layout,mail,ver}) {
   </article>`;
   return layout(L,key,p.name+' — '+data.title+' | Cahit Karahan',p.d[lang],body,{
     '@type':'SoftwareSourceCode',name:p.name,codeRepository:p.url,url:p.demo,description:p.d[lang],
-    author:{'@id':'https://theomgdev.github.io/#person'}
+    author:{'@id':'https://cahitkarahan.com/#person'}
   });
 }

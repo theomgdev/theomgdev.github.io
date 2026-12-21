@@ -1,19 +1,19 @@
 # Cahit Karahan · Engineering portfolio
 
-[![Cahit Karahan, senior full-stack engineer and AI researcher](assets/og-en.png)](https://theomgdev.github.io/)
+[![Cahit Karahan, senior full-stack engineer and AI researcher](assets/og-en.png)](https://cahitkarahan.com/)
 
-[English](https://theomgdev.github.io/) · [Türkçe](https://theomgdev.github.io/tr/) · [Project rescue](https://theomgdev.github.io/project-rescue/) · [Résumé](https://theomgdev.github.io/cv/)
+[English](https://cahitkarahan.com/) · [Türkçe](https://cahitkarahan.com/tr/) · [Project rescue](https://cahitkarahan.com/project-rescue/) · [Résumé](https://cahitkarahan.com/cv/)
 
 I started coding at 12 to make a game. This site traces the projects that followed, from offline Android apps to AI agents and procedural worlds.
 
 | Try it in your browser | Inspect the implementation |
 | --- | --- |
-| [Browse live demos](https://theomgdev.github.io/demos/) · [Canlı demolar](https://theomgdev.github.io/tr/demolar/) | [Bilingual demo gallery](./_build/demos.mjs) |
-| [Test a model’s second attempt](https://theomgdev.github.io/ai-engineering/) | [Local JSON evaluation](./_build/example.mjs) |
-| [Compare a game world at noon and dusk](https://theomgdev.github.io/projects/sancak/) | [Sancak case study](./_build/sancak.mjs) |
-| [Explore the neural network experiments](https://theomgdev.github.io/lab/) | [Charts and experiment notes](./_build/lab.mjs) |
+| [Browse live demos](https://cahitkarahan.com/demos/) · [Canlı demolar](https://cahitkarahan.com/tr/demolar/) | [Bilingual demo gallery](./_build/demos.mjs) |
+| [Test a model’s second attempt](https://cahitkarahan.com/ai-engineering/) | [Local JSON evaluation](./_build/example.mjs) |
+| [Compare a game world at noon and dusk](https://cahitkarahan.com/projects/sancak/) | [Sancak case study](./_build/sancak.mjs) |
+| [Explore the neural network experiments](https://cahitkarahan.com/lab/) | [Charts and experiment notes](./_build/lab.mjs) |
 
-GitHub Pages serves the statically rendered English and Turkish pages from the repository root. The [playable game](https://theomgdev.github.io/sancak/) lives in [its own repository](https://github.com/theomgdev/sancak).
+GitHub Pages serves the statically rendered English and Turkish pages from the repository root. The [playable game](https://sancak.cahitkarahan.com/) lives in [its own repository](https://github.com/theomgdev/sancak).
 
 ## Build and check
 
@@ -27,7 +27,7 @@ GitHub Pages serves the statically rendered English and Turkish pages from the r
 - For each new live project, add a starting point in both languages in `_build/demos.mjs`. Use signed-out 1280 × 720 screenshots in `assets/img/demos/`. Keep the product's own appearance as described in [the design guide](./_build/DESIGN.md). After building, run `python _build/export.py --demos-only` to refresh just the gallery previews.
 
 - `_build/build.mjs` contains layout, navigation, bilingual homepage, structured data and sitemap. Review the experience count when updating the profile.
-- Submit [the portfolio sitemap](https://theomgdev.github.io/sitemap.xml) and [the project sitemap index](https://theomgdev.github.io/sitemap-projects.xml) in Search Console. The gallery supplies the project URLs. Add a project path to `managed` once it publishes its own sitemap. Otherwise its landing page appears in `sitemap-demos.xml`. Update `modified` only for substantial changes to both translations. Omit uncertain dates.
+- Submit [the portfolio sitemap](https://cahitkarahan.com/sitemap.xml) and [the project sitemap index](https://cahitkarahan.com/sitemap-projects.xml) in Search Console. Map each repository to its subdomain in _build/domains.mjs. Add its repository name to `managed` once it publishes its own sitemap. Otherwise its landing page appears in `sitemap-demos.xml`. Update `modified` only for substantial changes to both translations. Omit uncertain dates.
 - The same build generates `/llms.txt`, a short Markdown directory linking to the public pages and primary sources. Keep both language lists aligned with the sitemap. Service descriptions, questions and examples live in `_build/story.mjs`. Link to stable evidence when changing an example.
 - The wildcard crawl policy covers search crawlers without overriding the exclusion for `/hermes/`. The checks compare the served sitemap and directory, verify the crawl rules and read both service pages in both languages with JavaScript off. These checks verify accessibility, not inclusion in search results.
 - `_build/content.mjs` and `_build/projects.mjs` hold identity, project links, filters and project descriptions. Keep fork contributions attributed.

@@ -1,3 +1,4 @@
+import { subdomains, live } from './domains.mjs';
 // node _build/build.mjs writes the bilingual portfolio to the Pages root.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -134,7 +135,7 @@ ${header(L, false, other)}
         <h1 id="p-h"><span class="ln"><span>OdyssNet</span></span></h1>
         <p class="lead">${O.lede}</p>
         <blockquote class="pq"><p>“${O.quote}”</p></blockquote>
-        <div class="ctas"><a class="btn hot" href="${SITE.origin}/OdyssNet/${lang==='tr'?'?lang=tr':''}#playground">${L.t('Draw a digit','Bir rakam çiz')} ${ARROW}</a><a class="btn" href="${F.url}">${O.ctaGh} ${ARROW}</a></div>
+        <div class="ctas"><a class="btn hot" href="${live('OdyssNet')}${lang==='tr'?'?lang=tr':''}#playground">${L.t('Draw a digit','Bir rakam çiz')} ${ARROW}</a><a class="btn" href="${F.url}">${O.ctaGh} ${ARROW}</a></div>
       </div>
       <figure class="pcore"><canvas id="core" class="print" role="img" aria-label="${esc(L.canvasLabel)}"></canvas><figcaption>${O.panelCap}</figcaption></figure>
     </div>
@@ -537,7 +538,7 @@ function service(L,key){
       <div><h2>${c.example}</h2><p>${c.text}</p>
         <div class="links">${ai?link(LIVE[2].url,t('Open editor','Editörü aç'),'textlink',ARROW):link(saveTests,t('Read the tests','Testleri incele'),'textlink',ARROW)}
         ${link(ai?LIVE[2].src:paths[lang],ai?'GitHub':'Sancak')}</div></div>
-    <div class="links">${ai?link(routes.charlie[lang],t('Charlie7 · Compare model scores','Charlie7 · Model sonuçlarını karşılaştır'))+link('https://theomgdev.github.io/basira/',t('Basira · Try MotionMap','Basira · MotionMap’i dene')):link(routes.keyapp[lang],t('The Key · Rebuilding an Android app','The Key · Android uygulamasını yeniden kurmak'))+link(routes.bars[lang],t('DollarBars · Explore the chart','DollarBars · Grafiği incele'))}</div>
+    <div class="links">${ai?link(routes.charlie[lang],t('Charlie7 · Compare model scores','Charlie7 · Model sonuçlarını karşılaştır'))+link(live('basira'),t('Basira · Try MotionMap','Basira · MotionMap’i dene')):link(routes.keyapp[lang],t('The Key · Rebuilding an Android app','The Key · Android uygulamasını yeniden kurmak'))+link(routes.bars[lang],t('DollarBars · Explore the chart','DollarBars · Grafiği incele'))}</div>
     </div>
 ${ai?example(t)+'<div class="links">'+link(routes.lab[lang]+'#retiarius',t('Explore 150 measurements from Retiarius','Retiarius deneyinin 150 ölçümünü incele'))+link(routes.lab[lang]+'#jev-ish',t('How I tested Jev','Jev’i nasıl sınadım'))+'</div>':""}
     <section class="section split" id="questions" aria-labelledby="questions-title">
@@ -556,7 +557,7 @@ function resume(L){
   const body=`<section class="wrap section resume"><div class="section-head"><h1>Cahit Karahan<em>.</em></h1>
     <a class="btn hot" download href="${pdf(lang)}">${t('Download PDF','PDF indir')} ${down}</a></div>
     <h2>${L.role}</h2>
-    <div class="details"><span>Ankara, Türkiye</span>${lang==='tr'?'<span>Askerlik tamamlandı</span>':''}<a href="mailto:${SITE.email}">${SITE.email}</a><a href="${SITE.github}">github.com/theomgdev</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.origin+path}">theomgdev.github.io${path}</a></div>
+    <div class="details"><span>Ankara, Türkiye</span>${lang==='tr'?'<span>Askerlik tamamlandı</span>':''}<a href="mailto:${SITE.email}">${SITE.email}</a><a href="${SITE.github}">github.com/theomgdev</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.origin+path}">cahitkarahan.com${path}</a></div>
     <p>${t('I taught myself to code at 12. In 17 years I’ve shipped independent projects, led a team and taught C and C++ to about 20 students as a volunteer. I work in English and Turkish.','12 yaşımda kendi kendime kod yazmayı öğrendim. 17 yıldır bağımsız projeler geliştiriyor ve ekiplerle çalışıyorum. Yaklaşık 20 öğrenciye gönüllü C ve C++ dersleri verdim. Türkçe ve İngilizce çalışıyorum.')}</p>
     <h2>${link(routes.teams[lang],t('Leadership, mentoring & independent work','Liderlik, mentorluk ve bağımsız işler'),'',ARROW)}</h2>
     ${timeline(L).map(([year,name,text,url])=>`<article><span>${year}</span><div><h3>${url?link(url,name,'',ARROW):name}</h3><p>${text}</p></div></article>`).join('')}
@@ -570,7 +571,7 @@ function resume(L){
       ['charlie','Charlie7',t('Rebuilt my statistical language model and measured prediction cost on Tiny Shakespeare.','İstatistiksel dil modelimi yeniden kurup Tiny Shakespeare üzerinde tahmin maliyetini ölçtüm.')],
       ['bars','DollarBars',t('Built market replay and tested the portfolio engine on 21 markets.','Seans tekrarı geliştirdim ve portföy motorunu 21 piyasada sınadım.')],
       ['basira','Basira',t('Used motion to prioritise screen regions for OCR in Python.','Python ile hareketli ekran bölgelerine metin tanımada öncelik verdim.')]
-    ].map(([key,name,text])=>`<article><a href="${key==='basira'?'https://theomgdev.github.io/basira/':routes[key][lang]}">${name}</a><p>${text}</p></article>`).join('')}
+    ].map(([key,name,text])=>`<article><a href="${key==='basira'?live('basira'):routes[key][lang]}">${name}</a><p>${text}</p></article>`).join('')}
     <h2>${t('Technical skills','Teknik beceriler')}</h2>
     ${STACK.map(({k,v})=>`<article><span>${k[lang]}</span><p>${v}</p></article>`).join('')}
     <div class="ctas">${link(routes.journey[lang],t('All milestones','Yolculuğum'))}${link(routes.projects[lang],t('Project archive','Proje arşivi'))}</div>
@@ -605,26 +606,23 @@ ${pairs.flatMap(([key,pair])=>Object.values(pair).map(path=>`  <url>
 ${Object.entries({...pair,'x-default':pair.en}).map(([lang,p])=>`    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE.origin}${p}"/>`).join('\n')}
   </url>`)).join('\n')}
 </urlset>`);
-// Project Pages share our host but deploy independently. Defer to their own
-// sitemaps where available and use fragment-free landing URLs for the rest.
-const managed = new Set(['/EMNS/','/UTI/','/The_Key/','/basira/','/who-put-this-here/']);
+// Submit this cross-site index through the verified Domain property.
+const managed = new Set(['EMNS','UTI','The_Key','basira','who-put-this-here']);
 const standalone = new Set();
-const projectMaps = ['/sitemap-demos.xml'];
-for (const {demo} of projects) {
-  if (!demo) continue;
-  const {origin, pathname} = new URL(demo);
-  if (origin !== SITE.origin) continue;
-  if (managed.has(pathname)) projectMaps.push(pathname+'sitemap.xml');
-  else standalone.add(pathname);
+const projectMaps = [SITE.origin+'/sitemap-demos.xml'];
+for (const [repo] of Object.entries(subdomains)) {
+  const home = live(repo);
+  if (managed.has(repo)) projectMaps.push(home+'sitemap.xml');
+  else standalone.add(home);
 }
 out('sitemap-demos.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...standalone].sort().map(path=>`  <url><loc>${esc(SITE.origin+path)}</loc></url>`).join('\n')}
+${[...standalone].sort().map(path=>`  <url><loc>${esc(path)}</loc></url>`).join('\n')}
 </urlset>
 `);
 out('sitemap-projects.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${projectMaps.sort().map(path=>`  <sitemap><loc>${esc(SITE.origin+path)}</loc></sitemap>`).join('\n')}
+${projectMaps.sort().map(path=>`  <sitemap><loc>${esc(path)}</loc></sitemap>`).join('\n')}
 </sitemapindex>
 `);
 // One short discovery file. Link to the same HTML a visitor reads, in both languages.
@@ -671,7 +669,7 @@ ${readingList(T.tr)}
 - [Sancak — overlapping saves and failed writes](${saveTests})
 - [LLM Edge Bench — evaluation editor](${LIVE[2].url})
 - [LLM Edge Bench — source code](${LIVE[2].src})
-- [OdyssNet — interactive digit classifier](${SITE.origin}/OdyssNet/#playground)
+- [OdyssNet — interactive digit classifier](${live('OdyssNet')}#playground)
 - [First Ember and Roadside 48 — 3D asset store](${itch}/)
 - [Camp at Dusk — six free props](${itch}/camp-at-dusk)
 - [OdyssNet — source code](${RESEARCH_FEATURE.url})

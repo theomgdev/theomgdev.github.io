@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parent.parent
 base = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173/'
-origin = 'https://theomgdev.github.io'
+origin = 'https://cahitkarahan.com'
 pages = [urlparse(n.text).path for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
 assert len(set(pages)) == len(pages) == 34
 errors = []
@@ -42,7 +42,10 @@ with sync_playwright() as pw:
         records = {row.findtext(ns+'loc'):row for row in rows}
         assert records and len(doc) == len(records) == len(rows), path
         for url, row in records.items():
-            assert url.startswith(origin+'/') and url == origin+urlparse(url).path, url
+            parsed = urlparse(url)
+            site = 'https://'+parsed.netloc
+            assert site == origin or re.fullmatch(r'https://[a-z0-9-]+\.cahitkarahan\.com', site), url
+            assert url == site+parsed.path, url
             assert robots.can_fetch('Googlebot',url), url
             if row.findtext(ns+'lastmod'):
                 assert date.fromisoformat(row.findtext(ns+'lastmod')) <= date.today(), url
@@ -67,7 +70,7 @@ with sync_playwright() as pw:
     if base.rstrip('/') == origin:
         seen = urls | demos
         for child in children:
-            items = set(read_map(urlparse(child).path))
+            items = set(read_map(child))
             parent = child.removesuffix('sitemap.xml')
             assert parent in items and all(item.startswith(parent) for item in items), child
             assert not seen & items, child
@@ -214,7 +217,7 @@ with sync_playwright() as pw:
         assert page.locator('.demo-grid article:visible').count()==2
         page.locator('#sancak [data-enlarge]').click()
         page.keyboard.press('ArrowLeft')
-        assert page.locator('.demo-viewer a').get_attribute('href')==origin+'/AlienLifeEngine/'
+        assert page.locator('.demo-viewer a').get_attribute('href')=='https://alienlife.cahitkarahan.com/'
         page.keyboard.press('ArrowRight')
         assert page.locator('#shot-title').inner_text()=='Sancak'
         page.keyboard.press('Escape')

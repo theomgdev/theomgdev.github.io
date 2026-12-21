@@ -1,4 +1,5 @@
-export const gameURL = 'https://theomgdev.github.io/sancak/';
+import { live } from './domains.mjs';
+export const gameURL = live('sancak');
 export const itchGame = 'https://theomgdev.itch.io/sancak';
 export const gameRepo = 'https://github.com/theomgdev/sancak';
 export const paths = {en:'/projects/sancak/',tr:'/tr/projeler/sancak/'};

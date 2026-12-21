@@ -9,7 +9,7 @@ const groups = {
   charts: ['Charts', 'Grafikler'],
 };
 
-// Use the published Pages path as the key. One practical first step per demo.
+// Use the repository name as the key. One practical first step per demo.
 const order = [
   ['sancak','games','Sancak',
     'Choose English (beta) on the title screen. Start a campaign, pick a port and see what’s worth trading across the sea. 18+.',
@@ -57,7 +57,7 @@ const order = [
 
 const demos = projects.filter(p=>p.demo);
 export const demoCount = demos.length;
-const byPath = new Map(demos.map(p=>[new URL(p.demo).pathname.split('/')[1],p]));
+const byPath = new Map(demos.map(p=>[new URL(p.url).pathname.split('/').pop(),p]));
 if (new Set(order.map(row=>row[0])).size !== demoCount || order.length !== demoCount)
   throw Error('Add each live project to the demo index once.');
 

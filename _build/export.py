@@ -8,7 +8,7 @@ import mimetypes
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-ORIGIN = 'https://theomgdev.github.io'
+ORIGIN = 'https://cahitkarahan.com'
 
 def local(route):
     path = (ROOT / urlparse(route.request.url).path.lstrip('/')).resolve()
@@ -31,7 +31,7 @@ with sync_playwright() as pw:
           .demo-index{width:100%;padding:0;display:grid;grid-template-columns:455px 1fr;align-items:center}
           .demo-head{margin:0;padding-left:55px}
           .demo-head h1{font-size:94px;max-width:7ch;letter-spacing:-.07em;line-height:.97;margin-top:20px}
-          .demo-head h1:after{content:"theomgdev.github.io";display:block;font:500 21px var(--mono);letter-spacing:0;margin-top:58px}
+          .demo-head h1:after{content:"cahitkarahan.com";display:block;font:500 21px var(--mono);letter-spacing:0;margin-top:58px}
           .demos .demo-head .kicker{display:block;font-size:17px;letter-spacing:.025em}
           .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 46px 0 0;align-content:center;height:630px}
           .demo-grid article[id][data-topic]{grid-column:span 1}
@@ -57,7 +57,7 @@ with sync_playwright() as pw:
               .project-study-hero{height:630px;margin:0}
               .project-study-hero h1{font-size:88px}
               .project-study-hero h2{font-size:36px;text-wrap:balance}
-              .project-study-hero>div:after{display:block;content:"Cahit Karahan   /   theomgdev.github.io";font:500 18px var(--mono);margin-top:52px}
+              .project-study-hero>div:after{display:block;content:"Cahit Karahan   /   cahitkarahan.com";font:500 18px var(--mono);margin-top:52px}
             """)
             page.evaluate('document.fonts.ready')
             page.screenshot(path=ROOT/f'assets/og-{key}-{lang}.png')
@@ -76,7 +76,7 @@ with sync_playwright() as pw:
           .mast,.team-intro .links,.team-intro p,.walls figcaption,.team-page section,body:before{display:none}
           .team-intro{height:630px;padding:0}
           .team-intro h1{font-size:84px}
-          .team-intro>div:after{display:block;content:"theomgdev.github.io";font:500 20px var(--mono);margin-top:40px}
+          .team-intro>div:after{display:block;content:"cahitkarahan.com";font:500 20px var(--mono);margin-top:40px}
         """)
         page.evaluate('document.fonts.ready')
         page.screenshot(path=ROOT/f'assets/og-teams-{lang}.png')
@@ -86,7 +86,7 @@ with sync_playwright() as pw:
           .hero{width:1100px;padding:0;height:630px}
           .hero h1{font-size:118px}
           .hero h2{font-size:28px;max-width:24ch;text-wrap:balance}
-          .intro:after{display:block;content:"theomgdev.github.io";font:500 20px var(--mono);margin-top:40px}
+          .intro:after{display:block;content:"cahitkarahan.com";font:500 20px var(--mono);margin-top:40px}
         """)
         page.evaluate('document.fonts.ready')
         page.screenshot(path=ROOT/f'assets/og-{lang}.png')
