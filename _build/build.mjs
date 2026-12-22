@@ -375,9 +375,9 @@ function homePage(L) {
         <div class="links"${i===2?' id="research"':''}>${p.page?link(href,t('Read the story','Detayları oku')):''}${p.demo?link(demoUrl(p,lang),i===1?t('Play','Oyna'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${link(p.url,'GitHub','textlink',ARROW)}${i===2?link(routes.research[lang],t('Three papers','Üç makale')):''}</div>
       </article>`;
     }).join('')}</div>
-    <div class="build-notes">${[['Charlie7','2024 → 2026 · NLP'],['The Key','2023 → 2026 · Android'],['Basira','Python · MotionMap']].map(([name,tag])=>{
+    <div class="build-notes">${[['Charlie7','2024 → 2026 · NLP'],['The Key','2023 → 2026 · Android'],['Argus Second Eye','Windows · MCP']].map(([name,tag])=>{
       const p=projects.find(p=>p.name===name);
-      return `<article><div class="tag">${tag}</div><h3>${link(p.page?routes[p.page][lang]:demoUrl(p,lang),name,'project-title')}</h3><p>${p.d[lang]}</p></article>`;
+      return `<article><div class="tag">${tag}</div><h3>${link(p.page||p.sample?projectUrl(p,lang):demoUrl(p,lang),name,'project-title')}</h3><p>${p.d[lang]}</p></article>`;
     }).join('')}</div>
     <script defer src="/assets/core.js?v=${ver('assets/core.js')}"></script>
     ${preview(L,routes.studio[lang],arrow)}
@@ -495,11 +495,11 @@ function archive(L){
   const {t,htmlLang:lang}=L;
   const filters = {all:['All','Tümü'],wip:['Prototypes · WIP','Prototipler · WIP'],earlier:['Earlier work','Eski işler'],...categories,demo:['Live sites','Yayındaki siteler']};
   const list=projects.map((p,i)=>{
-    const href=p.page?projectUrl(p,lang):demoUrl(p,lang)||p.url;
+    const href=p.page||p.sample?projectUrl(p,lang):demoUrl(p,lang)||p.url;
     return `<article class="record" data-group="${p.group}${p.wip?' wip':(p.fragment&&p.page!=='research'&&p.year!=='2026')||p.page==='city'?' earlier':''}${p.demo?' demo':''}">
       <div class="tag">${p.wip?'<b class="wip">WIP</b> ':''}${t(...categories[p.group])}${p.year?' · '+p.year:''}</div>
       <div><h2><a href="${href}">${projectName(p,lang)}</a></h2><p>${p.d[lang]}</p>${p.stack?'<small class="tools-used">'+p.stack+'</small>':''}</div>
-      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(demoUrl(p,lang),p.page==='research'?t('Try experiment','Deneyi aç'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.page==='sancak'?link(itchGame,'itch.io','textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
+      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(demoUrl(p,lang),p.sample?t('Try example','Örneği dene'):p.page==='research'?t('Try experiment','Deneyi aç'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.page==='sancak'?link(itchGame,'itch.io','textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
     </article>`;
   }).join('');
   const body=`<section class="wrap section">
@@ -542,7 +542,10 @@ function service(L,key){
         ${link(ai?LIVE[2].src:paths[lang],ai?'GitHub':'Sancak')}</div></div>
     <div class="links">${ai?link(routes.charlie[lang],t('Charlie7 · Compare model scores','Charlie7 · Model sonuçlarını karşılaştır'))+link(live('basira'),t('Basira · Try MotionMap','Basira · MotionMap’i dene')):link(routes.keyapp[lang],t('The Key · Rebuilding an Android app','The Key · Android uygulamasını yeniden kurmak'))+link(routes.bars[lang],t('DollarBars · Explore the chart','DollarBars · Grafiği incele'))}</div>
     </div>
-${ai?example(t)+'<div class="links">'+link(routes.lab[lang]+'#retiarius',t('Explore 150 measurements from Retiarius','Retiarius deneyinin 150 ölçümünü incele'))+link(routes.lab[lang]+'#jev-ish',t('How I tested Jev','Jev’i nasıl sınadım'))+'</div>':""}
+${ai?`<section class="section split" id="argus"><h2>${t('What can an assistant see?','Bir asistan neyi görebilir?')}</h2>
+      <div><p>${t('A Windows app uploaded data at 14:30. By the time you ask which server it contacted, the connection has closed. A live query comes back empty.','Bir Windows uygulaması saat 14.30’da veri gönderdi. Hangi sunucuya bağlandığını sorana kadar bağlantı kapandı. Canlı sorgu boş döndü.')}</p>
+      <p>${t('In Argus Second Eye, my independent fork of Argus, I gave the user two separate choices. An assistant can read live connections, look up recorded TCP samples, or do both. Both permissions start off. A five-second sample can miss a short connection.','Argus’tan çatalladığım Argus Second Eye’da kullanıcıya iki ayrı seçim sundum. Asistan canlı bağlantıları okuyabilir, kaydedilmiş TCP örneklerini sorgulayabilir veya ikisini de yapabilir. İki izin de başlangıçta kapalı. Beş saniyede bir örnek alındığı için kısa bağlantılar gözden kaçabilir.')}</p>
+      <div class="links">${link(live('Argus-Second-Eye')+t('#network','tr/#network'),t('Compare both queries','İki sorguyu karşılaştır'))}${link(SITE.github+'/Argus-Second-Eye/blob/main/REVIEW.md',t('Read my review notes','İnceleme notlarımı oku'))}</div></div></section>`:''}${ai?example(t)+'<div class="links">'+link(routes.lab[lang]+'#retiarius',t('Explore 150 measurements from Retiarius','Retiarius deneyinin 150 ölçümünü incele'))+link(routes.lab[lang]+'#jev-ish',t('How I tested Jev','Jev’i nasıl sınadım'))+'</div>':""}
     <section class="section split" id="questions" aria-labelledby="questions-title">
       <h2 id="questions-title">${ai?t('Testing an agent','Ajanı sınarken'):t('Before a handover','Projeyi devretmeden önce')}<em>.</em></h2>
       <div>${c.questions.map(([q,a])=>`<article class="offer"><h3>${esc(q)}</h3><p>${esc(a)}</p></article>`).join('')}
@@ -566,14 +569,15 @@ function resume(L){
     <h2>${t('Current engineering projects','Güncel mühendislik projeleri')}</h2>
     ${[
       ['agents','LLM Edge Bench',t('Built blind model comparisons and rubric scoring. I design fallback policies for Hermes and OmniRoute.','Kör model karşılaştırması ve ölçüt bazlı puanlama geliştirdim. Hermes ve OmniRoute için yedek model kuralları tasarlıyorum.')],
-      ['sancak','Sancak',t('Built a procedural WebGL role-playing game. I fixed overlapping saves and wrote regression tests to protect player progress.','WebGL ile prosedürel bir rol yapma oyunu geliştirdim. Çakışan kayıt isteklerini düzelttim ve oyuncunun ilerlemesini koruyan regresyon testleri yazdım.')],
-      ['odyss','OdyssNet',t('Built a recurrent PyTorch library and an interactive digit classifier with 98.45% MNIST test accuracy.','PyTorch kütüphanesi ve MNIST testinde %98,45 doğruluğa ulaşan etkileşimli bir rakam tanıma demosu geliştirdim.')],
+      ['Argus-Second-Eye','Argus Second Eye',t('Added opt-in TCP history to a Windows task manager fork and exposed it to AI assistants via read-only MCP.','Argus’un bağımsız sürümüne isteğe bağlı TCP geçmişi ve MCP ile sorgulama ekledim.')],
+      ['sancak','Sancak',t('Built a procedural WebGL role-playing game. I fixed overlapping saves and wrote regression tests to protect player progress.','WebGL rol yapma oyunumda çakışan kayıtları düzelttim ve regresyon testleri yazdım.')],
+      ['odyss','OdyssNet',t('Built a recurrent PyTorch library and an interactive digit classifier with 98.45% MNIST test accuracy.','PyTorch ile yazdığım rakam tanıma modeli MNIST testinde %98,45 doğruluğa ulaştı.')],
       ['research',t('AI research','Araştırma'),t('Released three manuscripts with code on memory, mutation resistance and agent behaviour.','Bellek, mutasyona direnç ve ajan davranışı üzerine üç çalışmayı deney kodlarıyla paylaştım.')],
       ['studio','First Ember',t('Built 204 Blender models, an offline 3D atlas and a playable gathering quest.','204 Blender modeli, çevrimdışı 3B atlas ve oynanabilir bir kaynak toplama görevi hazırladım.')],
       ['charlie','Charlie7',t('Rebuilt my statistical language model and measured prediction cost on Tiny Shakespeare.','İstatistiksel dil modelimi yeniden kurup Tiny Shakespeare üzerinde tahmin maliyetini ölçtüm.')],
-      ['bars','DollarBars',t('Built market replay and tested the portfolio engine on 21 markets.','Seans tekrarı geliştirdim ve portföy motorunu 21 piyasada sınadım.')],
+      ['bars','DollarBars',t('Built market replay and tested the portfolio engine on 65 markets.','Seans tekrarı geliştirdim ve portföy motorunu 65 piyasada sınadım.')],
       ['basira','Basira',t('Used motion to prioritise screen regions for OCR in Python.','Python ile hareketli ekran bölgelerine metin tanımada öncelik verdim.')]
-    ].map(([key,name,text])=>`<article><a href="${key==='basira'?live('basira'):routes[key][lang]}">${name}</a><p>${text}</p></article>`).join('')}
+    ].map(([key,name,text])=>`<article><a href="${routes[key]?routes[key][lang]:live(key)+(key==='Argus-Second-Eye'&&lang==='tr'?'tr/':'')}">${name}</a><p>${text}</p></article>`).join('')}
     <h2>${t('Technical skills','Teknik beceriler')}</h2>
     ${STACK.map(({k,v})=>`<article><span>${k[lang]}</span><p>${v}</p></article>`).join('')}
     <div class="ctas">${link(routes.journey[lang],t('All milestones','Yolculuğum'))}${link(routes.projects[lang],t('Project archive','Proje arşivi'))}</div>
@@ -587,8 +591,8 @@ const pairs=Object.entries({home:homes,...routes});
 // Only date substantial changes to both translations. Omit dates we cannot verify.
 const modified = {
   research:'2026-12-20', studio:'2026-12-20', teams:'2026-12-19',
-  home:'2026-12-21', demos:'2026-12-21', projects:'2026-12-21',
-  keyapp:'2026-12-21', bars:'2026-12-21', cv:'2026-12-21'
+  home:'2026-12-22', demos:'2026-12-22', projects:'2026-12-22',
+  agents:'2026-12-22', keyapp:'2026-12-22', bars:'2026-12-22', cv:'2026-12-22'
 };
 for(const [lang,L] of Object.entries(T)){
   const renderers={home:homePage,demos:()=>gallery(L,{layout,link,arrow:ARROW,vimg,ver,mail}),research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
@@ -609,7 +613,7 @@ ${Object.entries({...pair,'x-default':pair.en}).map(([lang,p])=>`    <xhtml:link
   </url>`)).join('\n')}
 </urlset>`);
 // Submit this cross-site index through the verified Domain property.
-const managed = new Set(['EMNS','UTI','The_Key','basira','who-put-this-here']);
+const managed = new Set(['Argus-Second-Eye','EMNS','UTI','The_Key','basira','who-put-this-here']);
 const standalone = new Set();
 const projectMaps = [SITE.origin+'/sitemap-demos.xml'];
 for (const [repo] of Object.entries(subdomains)) {
@@ -671,6 +675,10 @@ ${readingList(T.tr)}
 
 - [Sancak — play the browser RPG on itch.io (18+)](${itchGame})
 - [Sancak — overlapping saves and failed writes](${saveTests})
+- [Argus Second Eye — Windows task manager fork, read-only MCP and opt-in TCP history](${live('Argus-Second-Eye')})
+- [Argus Second Eye — örnek bağlantı sorgusu](${live('Argus-Second-Eye')}tr/#network)
+- [DollarBars — market replay, liquidity and order flow](${live('DollarBars')})
+- [The Key — Android planner and goal builder](${live('The_Key')})
 - [LLM Edge Bench — evaluation editor](${LIVE[2].url})
 - [LLM Edge Bench — source code](${LIVE[2].src})
 - [OdyssNet — interactive digit classifier](${live('OdyssNet')}#playground)

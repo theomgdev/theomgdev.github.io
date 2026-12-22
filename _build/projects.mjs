@@ -48,8 +48,12 @@ export const projects = [
     'Draw a digit. Watch a recurrent network refine its guess over ten steps. The browser model scored 98.45% on the MNIST test set.',
     'Bir rakam çiz. Sinir ağının on adımda tahminini nasıl değiştirdiğini izle. Tarayıcıdaki model MNIST testinde %98,45 doğruluğa ulaştı.',live('OdyssNet')+'#playground','odyss'),
   item('apps','DollarBars','DollarBars',
-    'Replay dollar-volume candles, test a DollarScript strategy and explore Growth Compass. I tested the same allocation engine on historical data from 21 markets.',
-    'Hacim mumlarını yeniden oynat, DollarScript ile strateji dene ve Growth Compass’ı incele. Uygulamadaki portföy dağılımı kodunu 21 piyasanın geçmiş verileriyle sınadım.',LIVE[1].url,'bars'),
+    'Replay a session, map liquidity and compare buyer and seller activity. I tested Growth Compass on 65 markets, including 44 held out during development.',
+    'Bir seansı yeniden oynat, likidite haritasını aç ve alıcılarla satıcıların hareketlerini karşılaştır. Growth Compass’ı 44’ü geliştirme aşamasında kullanılmayan 65 piyasada sınadım.',LIVE[1].url,'bars'),
+  {...item('apps','Argus Second Eye','Argus-Second-Eye',
+    'Which app connected before the slowdown ended? In my fork of the Argus task manager for Windows, I added separate permissions for live connections and recorded TCP history over read-only MCP.',
+    'Bilgisayar yavaşladığında hangi uygulama nereye bağlandı? Windows görev yöneticisi Argus’tan çatalladığım sürümde, salt okunur MCP üzerinden canlı bağlantılara ve TCP geçmişine erişim için ayrı izinler ekledim.',
+    live('Argus-Second-Eye')), sample:'#network', stack:'Windows · Rust · MCP'},
   item('ai','Keel','keel',
     'A portable AGENTS.md for coding agents. It asks what a change costs the next maintainer and whether a test would catch a plausible mistake.',
     'Kodlama ajanları için taşınabilir bir AGENTS.md. Değişikliğin bakım maliyetini ve yazılan testin gerçek bir hatayı yakalayıp yakalamayacağını sorgulatıyor.'),
@@ -82,12 +86,14 @@ export const projects = [
 ];
 
 export function projectUrl(project,lang) {
+  if (project.sample) return project.demo+(lang==='tr'?'tr/':'');
   if (!project.page) return project.url;
   return routes[project.page][lang] + (project.fragment ? '#'+project.fragment : '');
 }
 
 export function demoUrl(project,lang) {
   const url=project.demo;
+  if (project.sample) return url+(lang==='tr'?'tr/':'')+project.sample;
   if (!url || lang!=='tr') return url;
   if (project.page==='odyss') return url.replace('#','?lang=tr#');
   return ['research','keyapp'].includes(project.page) ? url+'tr/' : url;

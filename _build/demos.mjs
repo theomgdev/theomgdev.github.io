@@ -14,6 +14,9 @@ const order = [
   ['sancak','games','Sancak',
     'Choose English (beta) on the title screen. Start a campaign, pick a port and see what’s worth trading across the sea. 18+.',
     'Orta Çağ Anadolu’sundan esinlenen bir dünyada sefere çık. Bir liman seç ve hangi malları denizaşırı taşımaya değeceğine bak. 18+.'],
+  ['Argus-Second-Eye','tools','Argus Second Eye',
+    'Which address did sync.exe reach at 14:30? Switch to “Now” to see what a live query misses. This example uses sample data. No Windows installation needed.',
+    'sync.exe saat 14.30’da hangi adrese bağlandı? “Şu an”a geçip canlı sorgunun neyi kaçırdığını gör. Örnek verilerle çalışır, kurulum gerekmez.'],
   ['basira','models','Basira',
     'Pause the conveyor. Switch from locating a box to reading its label with OCR. This simulation shows what a Python script sees.',
     'Bandı durdur. Kutunun konumunu bulduktan sonra OCR’a geçip etiketini oku. Bu simülasyon bir Python betiğinin ne gördüğünü gösteriyor.'],
@@ -68,9 +71,9 @@ export function gallery(L,{layout,link,arrow,vimg,ver,mail}) {
     const p=byPath.get(id);
     if (!p) throw Error('Unknown demo '+id);
     const url=demoUrl(p,lang);
-    const localized=lang==='tr' && (p.page==='research'||['sancak','Charlie7','The_Key','OdyssNet','sample-ol'].includes(id));
+    const localized=lang==='tr' && (p.sample||p.page==='research'||['sancak','Charlie7','The_Key','OdyssNet','sample-ol'].includes(id));
     const shot=vimg('/assets/img/demos/'+id+(localized?'-tr':'')+'.jpg');
-    const action=id==='sancak'?t('Play','Oyna'):t('Open demo','Demoyu aç');
+    const action=p.sample?t('Try example','Örneği dene'):id==='sancak'?t('Play','Oyna'):t('Open demo','Demoyu aç');
     entries.push({'@type':'ListItem',position:i+1,name,url});
     return `<article id="${id}" data-topic="${group}">
       <a class="screen" href="${url}" aria-label="${action} · ${name}">
@@ -80,7 +83,7 @@ export function gallery(L,{layout,link,arrow,vimg,ver,mail}) {
       <button type="button" data-enlarge hidden aria-label="${t('Enlarge screenshot','Görüntüyü büyüt')} · ${name}">${t('Enlarge','Büyüt')} <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7V2h5M9 2h5v5M14 9v5H9M7 14H2V9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button></div>
       <h2><a href="${url}">${name}</a></h2>
       <p>${t(en,tr)}</p>
-      <div class="links">${link(url,action,'textlink',arrow)}${p.page?link(projectUrl(p,lang),t('Story','Ayrıntılar')):''}${link(p.url,'GitHub','textlink',arrow)}</div>
+      <div class="links">${link(url,action,'textlink',arrow)}${p.sample?link(projectUrl(p,lang),t('Windows app','Windows uygulaması')):p.page?link(projectUrl(p,lang),t('Story','Ayrıntılar')):''}${link(p.url,'GitHub','textlink',arrow)}</div>
     </article>`;
   }).join('');
   const title=t('Live demos','Canlı demolar');

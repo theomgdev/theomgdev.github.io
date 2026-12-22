@@ -48,6 +48,10 @@ Contact Cahit directly at [cahit@cahitkarahan.com](mailto:cahit@cahitkarahan.com
 
 - [Sancak — play the browser RPG on itch.io (18+)](https://theomgdev.itch.io/sancak)
 - [Sancak — overlapping saves and failed writes](https://github.com/theomgdev/sancak/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37)
+- [Argus Second Eye — Windows task manager fork, read-only MCP and opt-in TCP history](https://argussecondeye.cahitkarahan.com/)
+- [Argus Second Eye — örnek bağlantı sorgusu](https://argussecondeye.cahitkarahan.com/tr/#network)
+- [DollarBars — market replay, liquidity and order flow](https://dollarbars.cahitkarahan.com/)
+- [The Key — Android planner and goal builder](https://thekey.cahitkarahan.com/)
 - [LLM Edge Bench — evaluation editor](https://bench.cahitkarahan.com/)
 - [LLM Edge Bench — source code](https://github.com/theomgdev/llm-edge-bench)
 - [OdyssNet — interactive digit classifier](https://odyssnet.cahitkarahan.com/#playground)

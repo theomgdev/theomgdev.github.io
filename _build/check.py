@@ -131,7 +131,7 @@ with sync_playwright() as pw:
             static.locator('.camera-view:visible').evaluate('img=>img.decode()')
         assert static.locator('#assets').count()==1
         static.goto(urljoin(base, '/demos/' if home=='/' else '/tr/demolar/'))
-        assert static.locator('.demo-grid .screen:visible').count()==14
+        assert static.locator('.demo-grid .screen:visible').count()==15
         if home=='/':
             gallery = static.locator('.demo-grid a.screen').evaluate_all('els=>els.map(e=>e.href)')
             assert {urldefrag(url).url for url in gallery} == demos | dedicated
@@ -210,13 +210,16 @@ with sync_playwright() as pw:
         demos='/demos/' if home=='/' else '/tr/demolar/'
         visit(demos)
         targets=page.locator('.demo-grid .screen').evaluate_all('els=>els.map(a=>a.href)')
-        assert len(set(targets))==14
+        assert len(set(targets))==15
+        argus='https://argussecondeye.cahitkarahan.com/'+('' if home=='/' else 'tr/')
+        assert argus+'#network' in targets
+        assert page.locator(f'#Argus-Second-Eye .links a[href="{argus}"]').count()==1
         page.locator('.screen img').evaluate_all(
             "imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
-        for topic,count in [('models',4),('tools',3),('papers',3),('charts',2),('games',2)]:
+        for topic,count in [('models',4),('tools',4),('papers',3),('charts',2),('games',2)]:
             page.click(f'[data-topic-button="{topic}"]')
             assert page.locator('.demo-grid article:visible').count()==count
-            assert page.locator('.demo-nav output').inner_text()==f'{count} / 14'
+            assert page.locator('.demo-nav output').inner_text()==f'{count} / 15'
         page.reload()
         assert page.locator('.demo-grid article:visible').count()==2
         page.locator('#sancak [data-enlarge]').click()
@@ -229,12 +232,12 @@ with sync_playwright() as pw:
         page.click('.lang a')
         assert page.url.endswith('?topic=games') and page.locator('.demo-grid article:visible').count()==2
         visit(archive+'?filter=demo')
-        assert page.locator('.record:visible').count()==14
+        assert page.locator('.record:visible').count()==15
         assert page.locator('.record:visible a[href="https://theomgdev.itch.io/sancak"]').count()==1
         for target in targets:
             assert page.locator(f'.record:visible .links a[href="{target}"]').count()==1, target
         page.click('[data-filter="all"]')
-        assert page.locator('.record:visible').count()==75
+        assert page.locator('.record:visible').count()==76
         page.click('[data-filter="wip"]')
         assert page.locator('.record:visible').count()==24
         page.locator('.record:visible h2 a').first.click()

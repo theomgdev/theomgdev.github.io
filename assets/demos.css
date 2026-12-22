@@ -27,8 +27,8 @@
 }
 .demo-grid article { display:flex; flex-direction:column; grid-column:span 2; scroll-margin-block:24px }
 @media(min-width:1061px) {
-  .demo-grid:is([data-topic=all],:not([data-topic])) article:nth-child(-n+2),
-  .demo-grid:is([data-topic=games],[data-topic=models],[data-topic=charts]) article { grid-column:span 3 }
+  .demo-grid:is([data-topic=all],:not([data-topic])) article:nth-child(-n+6),
+  .demo-grid:is([data-topic=games],[data-topic=models],[data-topic=charts],[data-topic=tools]) article { grid-column:span 3 }
 }
 .demo-grid .screen { background:var(--rule); outline:1px solid #17171525; outline-offset:-1px }
 .demo-grid .screen:is(:hover,:focus-visible) { outline:3px solid #c33a00; outline-offset:3px }
