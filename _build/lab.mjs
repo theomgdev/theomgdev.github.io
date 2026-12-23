@@ -8,6 +8,9 @@ export const prototypes = [
   work('retiarius','Retiarius','lab','2026','PyTorch · MNIST',
     'I tested whether a network of 16 small modules could keep reading handwritten digits when parts failed. The answer depended on what failed.',
     '16 küçük modülden oluşan bir ağın, bazı parçaları devre dışı kaldığında el yazısı rakamları okuyup okuyamadığını ölçtüm. Sonuç, hangi parçanın bozulduğuna göre değişti.'),
+  work('koz','KÖZ','play','2026','MMORPG',
+    'I asked AI to build a game overnight. The first morning I found a wall bug and spent 720 gold. Watch the playtest while the game is in development.',
+    'Yapay zekâdan bir gecede oyun yapmasını istedim. Sabah bir duvar hatası buldum, bir de 720 altın harcadım. Oyun geliştirme aşamasında, ilk oynanış kaydı yayında.'),
   work('neural-dreams','Neural Dreams','play','2026','WebGL2 · GLSL · CPPN',
     'I put a neural network inside a fragment shader. Up to 262,144 particles trace its contours. Dragging bends the flow, and a click gives the network a new set of weights. These are four frames I saved from the simulation.',
     'Piksel rengini hesaplayan küçük bir sinir ağını doğrudan ekran kartında çalıştırdım. Ağın ürettiği alanın çizgilerini 262.144’e kadar parçacık izliyor. Sürükleyince akış bükülüyor, tıklayınca ağırlıklar değişiyor. Aşağıda simülasyondan kaydettiğim dört kare var.'),
@@ -124,7 +127,7 @@ function dreams(t,arrow) {
   </figure>`;
 }
 
-export function notebook({t,htmlLang:lang},{mail,archive,link,arrow}) {
+export function notebook({t,htmlLang:lang},{mail,archive,link,arrow,koz}) {
   const title=t('Prototypes & experiments','Prototipler ve deneyler');
   const description=t('Explore private builds and unfinished experiments. The years mark when I worked on each idea. Ask for a walkthrough of any project.',
     'Özel prototiplerimden ve tamamlanmamış deneylerimden bir seçki. Tarihler, her fikir üzerinde çalıştığım dönemi gösteriyor. Merak ettiğin projeyi birlikte inceleyebiliriz.');
@@ -134,7 +137,7 @@ export function notebook({t,htmlLang:lang},{mail,archive,link,arrow}) {
     <nav class="note-index" aria-label="${t('Prototypes','Prototipler')}">${prototypes.map(p=>`<a href="#${p.fragment}">${name(p)}</a>`).join('')}</nav>
     ${prototypes.map(p=>`<article id="${p.fragment}"><div class="note-line"><div>
       <span class="kicker">WIP${p.year?' · '+p.year:''}</span><h2>${name(p)}</h2><small>${p.stack}</small></div>
-      <div><p>${p.d[lang]}</p><div class="links">${link(mail(t('Walkthrough request','Prototip inceleme talebi')+' · '+name(p),t('Hi Cahit, I’d like to see how you built ','Merhaba Cahit, ')+name(p)+t('. I’m especially interested in…',' çalışmanı görmek istiyorum. Özellikle merak ettiğim konu…')),t('Request a walkthrough','Sunum iste'),'textlink',arrow)}</div></div></div>
+      <div><p>${p.d[lang]}</p><div class="links">${p.fragment==='koz'?link(koz,t('Watch the playtest','İlk oynanışı izle')):''}${link(mail(t('Walkthrough request','Prototip inceleme talebi')+' · '+name(p),t('Hi Cahit, I’d like to see how you built ','Merhaba Cahit, ')+name(p)+t('. I’m especially interested in…',' çalışmanı görmek istiyorum. Özellikle merak ettiğim konu…')),t('Request a walkthrough','Sunum iste'),'textlink',arrow)}</div></div></div>
       ${p.fragment==='retiarius'?experiment(t):p.fragment==='neural-dreams'?dreams(t,arrow):''}</article>`).join('')}</div>`;
   return {title,description,body};
 }

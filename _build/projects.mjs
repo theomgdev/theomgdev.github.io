@@ -18,6 +18,7 @@ export const routes = {
   agents: { en: '/ai-engineering/', tr: '/tr/yapay-zeka/' },
   cv: { en: '/cv/', tr: '/tr/ozgecmis/' },
   odyss: { en: '/odyssnet/', tr: '/tr/odyssnet/' },
+  koz: { en: '/koz/', tr: '/tr/koz/' },
   sancak: { en: '/projects/sancak/', tr: '/tr/projeler/sancak/' },
   charlie: { en: '/projects/charlie7/', tr: '/tr/projeler/charlie7/' },
   keyapp: { en: '/projects/the-key/', tr: '/tr/projeler/the-key/' },
@@ -82,7 +83,7 @@ export const projects = [
   item('play','LifeEngine Extended',extended,'Merged contribution. I extended world events with multiplication and division controls.','Kabul edilen katkı. Dünya olaylarına çarpma ve bölme seçenekleri ekledim.'),
   item('more','Paper Search MCP','paper-search-mcp/commit/dcb0f70','Fork patch. I fixed how the Zenodo and HAL connectors preserve author lists.','Çataldaki düzeltme. Zenodo ve HAL bağlayıcılarının yazar listelerini korumasını sağladım.'),
   ...from(TOOLS,'more').map(p=>p.name==='who-put-this-here'?{...p,name:'Who Put This Here?',group:'lab',page:'research',fragment:'rules'}:p),
-  ...prototypes
+  ...prototypes.map(p=>p.fragment==='koz'?{...p,page:'koz',fragment:''}:p)
 ];
 
 export function projectUrl(project,lang) {

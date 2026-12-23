@@ -1,3 +1,4 @@
+import { kozPage, screening } from './koz.mjs';
 import { subdomains, live } from './domains.mjs';
 // node _build/build.mjs writes the bilingual portfolio to the Pages root.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
@@ -35,7 +36,8 @@ const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="c
 function head(L, { title, description, path, noindex = false, alt = { en: '/', tr: '/tr/' }, ogType = 'profile', gameImage = false }) {
   const url = SITE.origin + path;
   const feature = ['journey','city','studio','research','lab','teams','demos',...studies].find(k=>routes[k][L.htmlLang]===path);
-  const og = gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
+  const film = path===routes.koz[L.htmlLang];
+  const og = film ? SITE.origin+'/assets/img/koz.jpg' : gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
 <head>
@@ -58,9 +60,9 @@ ${noindex ? '' : `<link rel="describedby" href="/llms.txt" type="text/plain">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${og}">
-<meta property="og:image:width" content="${gameImage ? 1600 : 1200}">
-<meta property="og:image:height" content="${gameImage ? 900 : 630}">
-<meta property="og:image:alt" content="${esc(gameImage ? gameCopy[L.htmlLang].river : feature ? title : L.ogAlt)}">
+<meta property="og:image:width" content="${film ? 1920 : gameImage ? 1600 : 1200}">
+<meta property="og:image:height" content="${film ? 1080 : gameImage ? 900 : 630}">
+<meta property="og:image:alt" content="${esc(film ? title : gameImage ? gameCopy[L.htmlLang].river : feature ? title : L.ogAlt)}">
 <meta property="og:locale" content="${L.locale}">
 <meta property="og:locale:alternate" content="${L.htmlLang === 'en' ? 'tr_TR' : 'en_US'}">
 ${ogType === 'profile' ? `<meta property="profile:first_name" content="Cahit">
@@ -184,9 +186,11 @@ ${header(L, false, other)}
     ${s('use', '05', O.s5, O.s5h, O.s5p)}
     <figure class="code"><pre><code>${hl(ODYSS_CODE)}</code></pre><figcaption>${O.codeCap}</figcaption></figure>
     <p class="more">${O.more}</p>
-    <p class="more">${L.t('On my RTX 3060 Ti I split the knowledge table across GPU memory, RAM and disk. Over 2,000 distillation steps, peak VRAM fell from 3.00 to 1.49 GiB. Throughput dropped about 1% and held-out KL stayed at 1.854. The disk data was cached in memory.',
-      'RTX 3060 Ti üzerinde bilgi tablosunu ekran kartı belleği, RAM ve disk arasında paylaştırdım. 2.000 damıtma adımında tepe VRAM kullanımı 3,00 GiB’den 1,49 GiB’ye indi. Hız yaklaşık %1 düştü, doğrulama verisindeki KL değeri 1,854’te kaldı. Disk verisi bellekte önbelleğe alınmıştı.')}</p>
-    <div class="links">${link(F.url+'/blob/main/research/runs/2026-12-19-memory-arms.md',L.t('Read the run log','Deney kaydını oku'))}${link(routes.research[lang],L.t('Three independent papers','Üç bağımsız araştırma'))}${link(routes.charlie[lang],'Charlie7')}</div>
+    <p class="more">${L.t('On my RTX 3060 Ti, splitting the table across GPU memory, RAM and disk cut peak VRAM from 3.00 to 1.49 GiB over 2,000 steps. Disk reads were cached. The table included test text, so I use that run only to measure resource costs.',
+      'RTX 3060 Ti’da tabloyu GPU, RAM ve diske bölünce 2.000 adımda tepe VRAM kullanımı 3,00 GiB’den 1,49 GiB’ye indi. Disk verisi önbellekteydi. Tabloya test metni de girdiği için bu deneyden yalnızca kaynak maliyetini aktarıyorum.')}</p>
+    <p class="more">${L.t('In a separate run I kept the test text out of both training and table construction. After 20.48 million tokens, a table learned from scratch matched the teacher most closely across five configurations. KL fell from 1.247 without a table to 1.078, at a cost of 12.2 minutes instead of 5.3. This measures agreement with the teacher, not answer quality.',
+      'Ayrı bir deneyde test metnini hem eğitimden hem tablo hazırlığından ayırdım. 20,48 milyon token sonunda beş yapılandırma içinde öğretmen modele en çok sıfırdan öğrenen tablo yaklaştı. Tablosuz koşuda 1,247 olan KL değeri 1,078’e düştü. Süre 5,3 dakikadan 12,2’ye çıktı. KL burada öğrencinin öğretmenin tahminlerine ne kadar yaklaştığını ölçüyor. Yanıt kalitesi ayrı bir soru.')}</p>
+    <div class="links">${link(F.url+'/blob/main/research/runs/2026-12-23-scale-20m'+L.t('','_TR')+'.md',L.t('Compare all five runs','Beş koşuyu karşılaştır'))}${link(F.url+'/blob/main/research/runs/2026-12-19-memory-arms.md',L.t('Memory measurements','Bellek ölçümleri'))}${link(routes.research[lang],L.t('Three independent papers','Üç bağımsız araştırma'))}${link(routes.charlie[lang],'Charlie7')}</div>
     <div class="ctas"><a class="btn pri" href="${F.url}" rel="noopener">${O.ctaGh} ${ARROW}</a><a class="btn" href="${home}#contact">${L.nav.contact}</a></div>
   </div>
 </section>
@@ -240,6 +244,7 @@ ${header(L,false,other)}
     <article class="sk-close"><h3>${C.chapters[2][0]}</h3><p>${C.chapters[2][1]}</p><p>${C.note}</p>
       <p>${L.t('Sail between harbours, join a guild and follow your family history. You can also play offline after the first load and export your save to another device.','Limanlar arasında ticaret yap, bir loncaya katıl ve ailenin geçmişini izle. İlk yüklemeden sonra çevrimdışı oynayabilir, oyun kaydını başka bir cihaza taşıyabilirsin.')}</p>
       <div class="ctas">${play}<a class="btn" href="${L.path}#work">${C.back}</a></div>
+      <p><a href="${routes.koz[lang]}">${L.t('Watch my first playtest of KÖZ, an MMORPG prototype','MMORPG prototipim KÖZ’ün ilk oynanışını izle')} ↗</a></p>
     </article>
   </div></section>
 </main>
@@ -297,7 +302,7 @@ const person={
   '@type':'Person','@id':SITE.origin+'/#person',name:SITE.name,url:SITE.origin+'/',
   alternateName:SITE.handle,jobTitle:'Senior Full-Stack Engineer', email:SITE.email,
   homeLocation:{'@type':'City',name:'Ankara',containedInPlace:{'@type':'Country',name:'Türkiye'}},
-  knowsLanguage:['en','tr'],sameAs:[SITE.github,SITE.linkedin,itch,SITE.youtube,SITE.x,shop,trades],
+  knowsLanguage:['en','tr'],sameAs:[SITE.github,SITE.linkedin,itch,SITE.youtube,SITE.tiktok,SITE.instagram,SITE.x,shop,trades],
   knowsAbout:['Software project rescue','Technical leadership','Programming education','Web application deployment','AI agents','LLM evaluation','PyTorch','CUDA','React','WebGL','Node.js','Prompt engineering','Blender','WooCommerce']
 };
 const site={'@type':'WebSite','@id':SITE.origin+'/#website',url:SITE.origin+'/',name:SITE.name,inLanguage:['en','tr'],author:{'@id':person['@id']}};
@@ -313,6 +318,7 @@ function layout(L,key,title,description,body,entity) {
   }
   if(!home) graph.push({'@type':'BreadcrumbList',itemListElement:[SITE.name,title].map((name,i)=>({'@type':'ListItem',position:i+1,name,item:i?url:SITE.origin+L.path}))});
   return `${head(L,{path,title,description,alt,ogType:profile?'profile':'website'})}
+${home||key==='koz'?`<link rel="stylesheet" href="/assets/koz.css?v=${ver('assets/koz.css')}">`:''}
 ${home||key==='studio'?`<link rel="stylesheet" href="/assets/studio.css?v=${ver('assets/studio.css')}">`:''}
 ${key==='research'?`<link rel="stylesheet" href="/assets/research.css?v=${ver('assets/research.css')}">`:''}
 ${['teams','demos'].includes(key)?`<link rel="stylesheet" href="/assets/${key}.css?v=${ver('assets/'+key+'.css')}">`:''}
@@ -338,6 +344,8 @@ function contact(L) {
     <div class="socials">${socials}
       <a rel="me" href="${itch}" aria-label="itch.io" title="itch.io"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10v11h18V10M4 3h16l2 5q-2 4-5 1-3 3-5 0-2 3-5 0-3 3-5-1zM6 16h6m-3-3v6m6-2h1m1-3h1"/></svg></a>
       <a rel="me" href="${SITE.youtube}" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M4 4.8Q12 4 20 4.8Q23.5 5.2 23.5 12T20 19.2Q12 20 4 19.2Q.5 18.8.5 12T4 4.8M10 8.4v7.2l6-3.6z"/></svg></a>
+      <a rel="me" href="${SITE.instagram}" aria-label="Instagram" title="Instagram">${glyph('<rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".5"/>')}</a>
+      <a rel="me" href="${SITE.tiktok}" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13 2h3.8c.3 2.9 2.1 4.6 5.1 5v3.7a10 10 0 0 1-5.1-1.5v6.5A7 7 0 1 1 10 9v3.8a3.2 3.2 0 1 0 3 3z"/></svg></a>
       <a rel="me" href="${SITE.x}" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3h5l13 18h-5zM21 3l-7.7 8.3M3 21l7.7-8.3"/></svg></a>
     </div></div>
   </div></section>`;
@@ -380,6 +388,7 @@ function homePage(L) {
       return `<article><div class="tag">${tag}</div><h3>${link(p.page||p.sample?projectUrl(p,lang):demoUrl(p,lang),name,'project-title')}</h3><p>${p.d[lang]}</p></article>`;
     }).join('')}</div>
     <script defer src="/assets/core.js?v=${ver('assets/core.js')}"></script>
+    ${screening(L)}
     ${preview(L,routes.studio[lang],arrow)}
     <div class="more-projects">${link(routes.projects[lang],t('Explore all projects','Tüm projeleri keşfet'),'btn')}${link(routes.lab[lang],t('Prototypes & experiments','Prototipler ve deneyler')+' ('+prototypes.length+')')}</div>
   </section>`;
@@ -473,7 +482,7 @@ function city(L) {
 
 
 function lab(L) {
-  const {title,description,body}=notebook(L,{mail,archive:routes.projects[L.htmlLang],link,arrow:ARROW});
+  const {title,description,body}=notebook(L,{mail,koz:routes.koz[L.htmlLang],archive:routes.projects[L.htmlLang],link,arrow:ARROW});
   return layout(L,'lab',title+L.t(' · AI & Software',' · Yapay zekâ ve yazılım')+' | Cahit Karahan',description,body+contact(L));
 }
 
@@ -591,11 +600,12 @@ const pairs=Object.entries({home:homes,...routes});
 // Only date substantial changes to both translations. Omit dates we cannot verify.
 const modified = {
   research:'2026-12-20', studio:'2026-12-20', teams:'2026-12-19',
-  home:'2026-12-22', demos:'2026-12-22', projects:'2026-12-22',
+  home:'2026-12-23', demos:'2026-12-22', projects:'2026-12-23',
+  sancak:'2026-12-23', koz:'2026-12-23', lab:'2026-12-23', odyss:'2026-12-23',
   agents:'2026-12-22', keyapp:'2026-12-22', bars:'2026-12-22', cv:'2026-12-22'
 };
 for(const [lang,L] of Object.entries(T)){
-  const renderers={home:homePage,demos:()=>gallery(L,{layout,link,arrow:ARROW,vimg,ver,mail}),research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
+  const renderers={home:homePage,koz:()=>kozPage(L,{layout,link}),demos:()=>gallery(L,{layout,link,arrow:ARROW,vimg,ver,mail}),research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
   for (const key of studies) renderers[key]=()=>study(L,key,{link,layout,mail,ver});
   for(const [key,render] of Object.entries(renderers)){
     const path=(key==='home'?homes:routes[key])[lang];
@@ -642,6 +652,7 @@ function readingList({htmlLang:lang,t}) {
     projects: t('Project archive, including experiments and contributions','Deneyler ve katkılar dahil proje arşivi'),
     sancak: t('Sancak — browser game and save reliability','Sancak — tarayıcı oyunu ve kayıt güvenilirliği'),
     charlie:t('Charlie7 — statistical language modelling','Charlie7 — istatistiksel dil modelleme'),
+    koz:t('KÖZ — first playtest of an MMORPG prototype','KÖZ — MMORPG prototipinin ilk oynanışı'),
     keyapp:t('The Key — Android planner rebuild','The Key — Android planlayıcıyı yenilemek'),
     bars:t('DollarBars — market replay and simulated trading','DollarBars — seans tekrarı ve sanal işlemler'),
     city: t('Kentin Hikayeleri — leading an offline Android project','Kentin Hikayeleri — çevrimdışı Android uygulamasında ekip liderliği'),

@@ -7,6 +7,7 @@ export const SITE = {
   alternateEmail: 'cksoftwaresystems@gmail.com',
   github: 'https://github.com/theomgdev',
   linkedin: 'https://www.linkedin.com/in/omgdev/',
+  tiktok: 'https://www.tiktok.com/@theomgdev',
   instagram: 'https://www.instagram.com/dynamitemuhendis/',
   youtube: 'https://www.youtube.com/@cahit.karahan',
   x: 'https://x.com/dynamicmuhendis',

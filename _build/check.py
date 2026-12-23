@@ -13,7 +13,7 @@ root = Path(__file__).resolve().parent.parent
 base = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173/'
 origin = 'https://cahitkarahan.com'
 pages = [urlparse(n.text).path for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-assert len(set(pages)) == len(pages) == 34
+assert len(set(pages)) == len(pages) == 36
 errors = []
 anchors = {}
 links = set()
@@ -168,6 +168,11 @@ with sync_playwright() as pw:
         for href in page.locator('a[href]').evaluate_all('els=>els.map(e=>e.getAttribute("href"))'):
             if href.startswith(('#','/')):
                 links.add(urljoin(origin+path,href))
+        if path in ('/koz/', '/tr/koz/'):
+            assert page.locator('.reel .cut').count()==3
+            assert page.locator('.reel a[href*="/shorts/"], .reel a[href*="/reel/"], .reel a[href*="/video/"]').count()==10
+            assert page.locator('.first-take a[href="https://youtu.be/7dzJgiPcKS0"]').count()==2
+            assert page.locator('meta[property="og:image"]').get_attribute('content').endswith('/assets/img/koz.jpg')
         for w in [320,390,768,1024,1440]:
             page.set_viewport_size({'width':w,'height':850})
             overflow=page.evaluate('document.documentElement.scrollWidth - innerWidth')
@@ -237,12 +242,12 @@ with sync_playwright() as pw:
         for target in targets:
             assert page.locator(f'.record:visible .links a[href="{target}"]').count()==1, target
         page.click('[data-filter="all"]')
-        assert page.locator('.record:visible').count()==76
+        assert page.locator('.record:visible').count()==77
         page.click('[data-filter="wip"]')
-        assert page.locator('.record:visible').count()==24
+        assert page.locator('.record:visible').count()==25
         page.locator('.record:visible h2 a').first.click()
         assert page.url.endswith('#retiarius')
-        assert page.locator('.notes article a[href^="mailto:"]').count()==24
+        assert page.locator('.notes article a[href^="mailto:"]').count()==25
         assert page.locator('.lang a').get_attribute('href').endswith('#retiarius')
         assert '92.79' in page.locator('[data-results]:visible').inner_text().replace(',','.')
         for level in ['25','75','50']:
