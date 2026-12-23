@@ -117,6 +117,20 @@ with sync_playwright() as pw:
         assert 0 < counts[0] < counts[1] < counts[2] < 54*36
         static.keyboard.press('ArrowLeft')
         assert static.locator('#width-1').is_checked()
+        static.goto(urljoin(base,home+'koz/'))
+        cuts=static.locator('.reel .cut')
+        for cut in cuts.all():
+            assert cut.locator('a[href*="/shorts/"]').count()==1
+            assert cut.locator('a[href*="/reel/"]').count()==1
+            assert cut.locator('a[href*="/video/"]').count()==1
+            minutes,seconds=map(int,cut.locator('time').inner_text().split(':'))
+            assert cut.locator('a.skipto').get_attribute('href').endswith('?t='+str(minutes*60+seconds))
+        assert static.locator('.reel .follow a[rel=me]').count()==3
+        static.goto(urljoin(base,home+'odyssnet/'))
+        results=static.locator('main').inner_text().replace(',','.')
+        assert '1.854' not in results and '1.078' in results and '1.247' in results
+        report='2026-12-23-scale-20m'+('_TR' if home=='/tr/' else '')+'.md'
+        assert static.locator(f'a[href$="{report}"]').count()==1
         research = '/research/' if home=='/' else '/tr/arastirma/'
         static.goto(urljoin(base,research))
         assert static.locator('.rs-paper').count()==3
@@ -234,7 +248,10 @@ with sync_playwright() as pw:
         assert page.locator('#shot-title').inner_text()=='Sancak'
         page.keyboard.press('Escape')
         assert page.locator('#sancak [data-enlarge]:focus').count()
+        translated = '/tr/demolar/' if home=='/' else '/demos/'
         page.click('.lang a')
+        page.wait_for_url(urljoin(base,translated)+'?topic=games')
+        page.locator('.demo-grid[data-topic="games"]').wait_for(state='visible')
         assert page.url.endswith('?topic=games') and page.locator('.demo-grid article:visible').count()==2
         visit(archive+'?filter=demo')
         assert page.locator('.record:visible').count()==15
