@@ -29,7 +29,7 @@ export function kozPage(L,{layout,link}) {
     <div class="first-take"><div>
       <span class="kicker">MMORPG · ${t('Prototype','Prototip')} · 23.12.2026</span>
       <h1>KÖZ</h1>
-      <p>${t('My brother and I were talking about Metin2 and Knight Online when he asked, “Why don’t you make one?”','Kardeşimle Metin2 ve Knight Online’dan konuşuyorduk. “Sen niye böyle bir şey yapmıyorsun?” dedi.')}</p>
+      <p>${t('My older brother and I were talking about Metin2 and Knight Online when he asked, “Why don’t you make one?”','Abimle Metin2 ve Knight Online’dan konuşuyorduk. “Sen niye böyle bir şey yapmıyorsun?” dedi.')}</p>
       <p>${t('Before bed I asked AI to research what people loved about those games and build one. Next morning I hit record to show a friend what happened.','Yatmadan önce yapay zekâdan insanların bu oyunlarda neyi sevdiğini araştırıp bir oyun yapmasını istedim. Sabah bir arkadaşıma göstermek için kayda girdim.')}</p>
       <div class="links">${link(video,t('Watch on YouTube','YouTube’da izle'),'btn pri')}${link(fullTik,'TikTok')}</div>
     </div><figure><a href="${video}">${image(t('Play the first KÖZ session on YouTube','KÖZ’ün ilk oynanışını YouTube’da aç'))}</a>
