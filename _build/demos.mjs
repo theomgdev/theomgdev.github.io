@@ -11,6 +11,9 @@ const groups = {
 
 // Use the repository name as the key. One practical first step per demo.
 const order = [
+  ['koz','games','KÖZ',
+    'Open beta. Choose “Come to the Fire” and head out for your first hunt. Can you earn enough for your first +1 at the forge? Free, no sign-up.',
+    'Açık beta. “Ateşe Yaklaş”ı seç ve ilk avına çık. Demircide ilk +1 için gereken altını toplayabilecek misin? Ücretsiz, kayıt gerekmiyor.'],
   ['sancak','games','Sancak',
     'Choose English (beta) on the title screen. Start a campaign, pick a port and see what’s worth trading across the sea. 18+.',
     'Orta Çağ Anadolu’sundan esinlenen bir dünyada sefere çık. Bir liman seç ve hangi malları denizaşırı taşımaya değeceğine bak. 18+.'],
@@ -60,7 +63,7 @@ const order = [
 
 const demos = projects.filter(p=>p.demo);
 export const demoCount = demos.length;
-const byPath = new Map(demos.map(p=>[new URL(p.url).pathname.split('/').pop(),p]));
+const byPath = new Map(demos.map(p=>[p.url ? new URL(p.url).pathname.split('/').pop() : p.page,p]));
 if (new Set(order.map(row=>row[0])).size !== demoCount || order.length !== demoCount)
   throw Error('Add each live project to the demo index once.');
 
@@ -71,9 +74,9 @@ export function gallery(L,{layout,link,arrow,vimg,ver,mail}) {
     const p=byPath.get(id);
     if (!p) throw Error('Unknown demo '+id);
     const url=demoUrl(p,lang);
-    const localized=lang==='tr' && (p.sample||p.page==='research'||['sancak','Charlie7','The_Key','OdyssNet','sample-ol'].includes(id));
+    const localized=lang==='tr' && (p.sample||p.page==='research'||['koz','sancak','Charlie7','The_Key','OdyssNet','sample-ol'].includes(id));
     const shot=vimg('/assets/img/demos/'+id+(localized?'-tr':'')+'.jpg');
-    const action=p.sample?t('Try example','Örneği dene'):id==='sancak'?t('Play','Oyna'):t('Open demo','Demoyu aç');
+    const action=p.sample?t('Try example','Örneği dene'):['sancak','koz'].includes(id)?t('Play','Oyna'):t('Open demo','Demoyu aç');
     entries.push({'@type':'ListItem',position:i+1,name,url});
     return `<article id="${id}" data-topic="${group}">
       <a class="screen" href="${url}" aria-label="${action} · ${name}">
@@ -83,7 +86,7 @@ export function gallery(L,{layout,link,arrow,vimg,ver,mail}) {
       <button type="button" data-enlarge hidden aria-label="${t('Enlarge screenshot','Görüntüyü büyüt')} · ${name}">${t('Enlarge','Büyüt')} <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7V2h5M9 2h5v5M14 9v5H9M7 14H2V9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button></div>
       <h2><a href="${url}">${name}</a></h2>
       <p>${t(en,tr)}</p>
-      <div class="links">${link(url,action,'textlink',arrow)}${p.sample?link(projectUrl(p,lang),t('Windows app','Windows uygulaması')):p.page?link(projectUrl(p,lang),t('Story','Ayrıntılar')):''}${link(p.url,'GitHub','textlink',arrow)}</div>
+      <div class="links">${link(url,action,'textlink',arrow)}${p.sample?link(projectUrl(p,lang),t('Windows app','Windows uygulaması')):p.page?link(projectUrl(p,lang),t('Story','Ayrıntılar')):''}${p.url?link(p.url,'GitHub','textlink',arrow):''}</div>
     </article>`;
   }).join('');
   const title=t('Live demos','Canlı demolar');
@@ -92,8 +95,8 @@ export function gallery(L,{layout,link,arrow,vimg,ver,mail}) {
   const body=`<div class="wrap demo-index">
     <div class="demo-head"><div><div class="kicker">Cahit Karahan</div>
       <h1>${title}</h1></div>
-      <div><p>${t('Draw a seven for OdyssNet or teach Charlie7 to write. Pick a screenshot to try the project in your browser.',
-      'OdyssNet’e bir yedi çiz ya da Charlie7’ye yazmayı öğret. İstediğin projeyi tarayıcıda denemek için görsele dokun.')}</p>
+      <div><p>${t('Play KÖZ, draw a seven for OdyssNet or teach Charlie7 to write. Pick a screenshot to try the project in your browser.',
+      'KÖZ’de ilk avına çık, OdyssNet’e bir yedi çiz ya da Charlie7’ye yazmayı öğret. İstediğin projeyi tarayıcıda denemek için görsele dokun.')}</p>
       ${link(routes.projects[lang],t('All projects','Tüm projeler')+' ('+projects.length+')')}</div></div>
     <nav class="demo-nav" aria-label="${t('Filter demos','Demoları süz')}" hidden>
     ${Object.entries(groups).map(([id,label])=>`<button type="button" data-topic-button="${id}" aria-pressed="${id==='all'}">${t(...label)}</button>`).join('')}

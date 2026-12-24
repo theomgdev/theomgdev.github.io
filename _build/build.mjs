@@ -1,4 +1,4 @@
-import { kozPage, screening } from './koz.mjs';
+import { kozPage, screening, kozShot } from './koz.mjs';
 import { subdomains, live } from './domains.mjs';
 // node _build/build.mjs writes the bilingual portfolio to the Pages root.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
@@ -37,7 +37,7 @@ function head(L, { title, description, path, noindex = false, alt = { en: '/', t
   const url = SITE.origin + path;
   const feature = ['journey','city','studio','research','lab','teams','demos',...studies].find(k=>routes[k][L.htmlLang]===path);
   const film = path===routes.koz[L.htmlLang];
-  const og = film ? SITE.origin+'/assets/img/koz.jpg' : gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
+  const og = film ? SITE.origin+kozShot(L.htmlLang) : gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
 <head>
@@ -60,8 +60,8 @@ ${noindex ? '' : `<link rel="describedby" href="/llms.txt" type="text/plain">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${og}">
-<meta property="og:image:width" content="${film ? 1920 : gameImage ? 1600 : 1200}">
-<meta property="og:image:height" content="${film ? 1080 : gameImage ? 900 : 630}">
+<meta property="og:image:width" content="${film ? 1280 : gameImage ? 1600 : 1200}">
+<meta property="og:image:height" content="${film ? 720 : gameImage ? 900 : 630}">
 <meta property="og:image:alt" content="${esc(film ? title : gameImage ? gameCopy[L.htmlLang].river : feature ? title : L.ogAlt)}">
 <meta property="og:locale" content="${L.locale}">
 <meta property="og:locale:alternate" content="${L.htmlLang === 'en' ? 'tr_TR' : 'en_US'}">
@@ -244,7 +244,7 @@ ${header(L,false,other)}
     <article class="sk-close"><h3>${C.chapters[2][0]}</h3><p>${C.chapters[2][1]}</p><p>${C.note}</p>
       <p>${L.t('Sail between harbours, join a guild and follow your family history. You can also play offline after the first load and export your save to another device.','Limanlar arasında ticaret yap, bir loncaya katıl ve ailenin geçmişini izle. İlk yüklemeden sonra çevrimdışı oynayabilir, oyun kaydını başka bir cihaza taşıyabilirsin.')}</p>
       <div class="ctas">${play}<a class="btn" href="${L.path}#work">${C.back}</a></div>
-      <p><a href="${routes.koz[lang]}">${L.t('Watch my first playtest of KÖZ, an MMORPG prototype','MMORPG prototipim KÖZ’ün ilk oynanışını izle')} ↗</a></p>
+      <p><a href="${routes.koz[lang]}">${L.t('Play my other RPG, KÖZ, in open beta','Diğer oyunum KÖZ’ü açık betada oyna')} ↗</a></p>
     </article>
   </div></section>
 </main>
@@ -508,7 +508,7 @@ function archive(L){
     return `<article class="record" data-group="${p.group}${p.wip?' wip':(p.fragment&&p.page!=='research'&&p.year!=='2026')||p.page==='city'?' earlier':''}${p.demo?' demo':''}">
       <div class="tag">${p.wip?'<b class="wip">WIP</b> ':''}${t(...categories[p.group])}${p.year?' · '+p.year:''}</div>
       <div><h2><a href="${href}">${projectName(p,lang)}</a></h2><p>${p.d[lang]}</p>${p.stack?'<small class="tools-used">'+p.stack+'</small>':''}</div>
-      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(demoUrl(p,lang),p.sample?t('Try example','Örneği dene'):p.page==='research'?t('Try experiment','Deneyi aç'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.page==='sancak'?link(itchGame,'itch.io','textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
+      <div class="links">${p.page?link(href,t('Details','Detay')):''}${p.demo?link(demoUrl(p,lang),p.page==='koz'?t('Play open beta','Açık betayı oyna'):p.sample?t('Try example','Örneği dene'):p.page==='research'?t('Try experiment','Deneyi aç'):p.page==='keyapp'?t('App site','Uygulama sitesi'):t('Live demo','Canlı demo'),'textlink',ARROW):''}${p.page==='sancak'?link(itchGame,'itch.io','textlink',ARROW):''}${p.url?link(p.url,p.source||(p.url===horror?'AppBrain':'GitHub'),'textlink',ARROW):''}</div>
     </article>`;
   }).join('');
   const body=`<section class="wrap section">
@@ -600,8 +600,8 @@ const pairs=Object.entries({home:homes,...routes});
 // Only date substantial changes to both translations. Omit dates we cannot verify.
 const modified = {
   research:'2026-12-20', studio:'2026-12-20', teams:'2026-12-19',
-  home:'2026-12-23', demos:'2026-12-22', projects:'2026-12-23',
-  sancak:'2026-12-23', koz:'2026-12-23', lab:'2026-12-23', odyss:'2026-12-23',
+  home:'2026-12-24', demos:'2026-12-24', projects:'2026-12-24',
+  sancak:'2026-12-24', koz:'2026-12-24', lab:'2026-12-24', odyss:'2026-12-23',
   agents:'2026-12-22', keyapp:'2026-12-22', bars:'2026-12-22', cv:'2026-12-22'
 };
 for(const [lang,L] of Object.entries(T)){
@@ -652,7 +652,7 @@ function readingList({htmlLang:lang,t}) {
     projects: t('Project archive, including experiments and contributions','Deneyler ve katkılar dahil proje arşivi'),
     sancak: t('Sancak — browser game and save reliability','Sancak — tarayıcı oyunu ve kayıt güvenilirliği'),
     charlie:t('Charlie7 — statistical language modelling','Charlie7 — istatistiksel dil modelleme'),
-    koz:t('KÖZ — first playtest of an MMORPG prototype','KÖZ — MMORPG prototipinin ilk oynanışı'),
+    koz:t('KÖZ — free browser MMORPG in open beta and first playtest','KÖZ — ücretsiz tarayıcı MMORPG’si, açık beta ve ilk oynanış'),
     keyapp:t('The Key — Android planner rebuild','The Key — Android planlayıcıyı yenilemek'),
     bars:t('DollarBars — market replay and simulated trading','DollarBars — seans tekrarı ve sanal işlemler'),
     city: t('Kentin Hikayeleri — leading an offline Android project','Kentin Hikayeleri — çevrimdışı Android uygulamasında ekip liderliği'),
@@ -684,6 +684,7 @@ ${readingList(T.tr)}
 
 ## Source code and demos
 
+- [KÖZ — play the open beta in your browser](${live('koz')})
 - [Sancak — play the browser RPG on itch.io (18+)](${itchGame})
 - [Sancak — overlapping saves and failed writes](${saveTests})
 - [Argus Second Eye — Windows task manager fork, read-only MCP and opt-in TCP history](${live('Argus-Second-Eye')})

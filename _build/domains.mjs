@@ -1,4 +1,5 @@
 export const subdomains = {
+  "koz": "koz",
   "sancak": "sancak",
   "Argus-Second-Eye": "argussecondeye",
   "OdyssNet": "odyssnet",

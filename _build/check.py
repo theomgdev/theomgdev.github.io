@@ -118,6 +118,9 @@ with sync_playwright() as pw:
         static.keyboard.press('ArrowLeft')
         assert static.locator('#width-1').is_checked()
         static.goto(urljoin(base,home+'koz/'))
+        play='https://koz.cahitkarahan.com/'+('?lang=en' if home=='/' else '')
+        assert static.locator(f'.reel .first-take .btn[href="{play}"]').count()==1
+        assert static.locator('.reel .beta-note').inner_text().find('50')>=0
         cuts=static.locator('.reel .cut')
         for cut in cuts.all():
             assert cut.locator('a[href*="/shorts/"]').count()==1
@@ -145,10 +148,10 @@ with sync_playwright() as pw:
             static.locator('.camera-view:visible').evaluate('img=>img.decode()')
         assert static.locator('#assets').count()==1
         static.goto(urljoin(base, '/demos/' if home=='/' else '/tr/demolar/'))
-        assert static.locator('.demo-grid .screen:visible').count()==15
+        assert static.locator('.demo-grid .screen:visible').count()==16
         if home=='/':
             gallery = static.locator('.demo-grid a.screen').evaluate_all('els=>els.map(e=>e.href)')
-            assert {urldefrag(url).url for url in gallery} == demos | dedicated
+            assert {urldefrag(url).url.removesuffix('?lang=en') for url in gallery} == demos | dedicated
         assert not static.locator('[data-enlarge]:visible,.demo-nav:visible').count()
     static.close()
     print('Crawl policy, sitemap, llms.txt and four JS-free service pages passed')
@@ -186,7 +189,7 @@ with sync_playwright() as pw:
             assert page.locator('.reel .cut').count()==3
             assert page.locator('.reel a[href*="/shorts/"], .reel a[href*="/reel/"], .reel a[href*="/video/"]').count()==10
             assert page.locator('.first-take a[href="https://youtu.be/7dzJgiPcKS0"]').count()==2
-            assert page.locator('meta[property="og:image"]').get_attribute('content').endswith('/assets/img/koz.jpg')
+            assert page.locator('meta[property="og:image"]').get_attribute('content').endswith('/assets/img/demos/koz-tr.jpg' if path.startswith('/tr/') else '/assets/img/demos/koz.jpg')
         for w in [320,390,768,1024,1440]:
             page.set_viewport_size({'width':w,'height':850})
             overflow=page.evaluate('document.documentElement.scrollWidth - innerWidth')
@@ -229,21 +232,23 @@ with sync_playwright() as pw:
         demos='/demos/' if home=='/' else '/tr/demolar/'
         visit(demos)
         targets=page.locator('.demo-grid .screen').evaluate_all('els=>els.map(a=>a.href)')
-        assert len(set(targets))==15
+        assert len(set(targets))==16
+        assert targets[0]=='https://koz.cahitkarahan.com/'+('?lang=en' if home=='/' else '')
+        assert not page.locator('#koz a[href*="github.com"]').count()
         argus='https://argussecondeye.cahitkarahan.com/'+('' if home=='/' else 'tr/')
         assert argus+'#network' in targets
         assert page.locator(f'#Argus-Second-Eye .links a[href="{argus}"]').count()==1
         page.locator('.screen img').evaluate_all(
             "imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
-        for topic,count in [('models',4),('tools',4),('papers',3),('charts',2),('games',2)]:
+        for topic,count in [('models',4),('tools',4),('papers',3),('charts',2),('games',3)]:
             page.click(f'[data-topic-button="{topic}"]')
             assert page.locator('.demo-grid article:visible').count()==count
-            assert page.locator('.demo-nav output').inner_text()==f'{count} / 15'
+            assert page.locator('.demo-nav output').inner_text()==f'{count} / 16'
         page.reload()
-        assert page.locator('.demo-grid article:visible').count()==2
+        assert page.locator('.demo-grid article:visible').count()==3
         page.locator('#sancak [data-enlarge]').click()
         page.keyboard.press('ArrowLeft')
-        assert page.locator('.demo-viewer a').get_attribute('href')=='https://alienlife.cahitkarahan.com/'
+        assert page.locator('.demo-viewer a').get_attribute('href')==targets[0]
         page.keyboard.press('ArrowRight')
         assert page.locator('#shot-title').inner_text()=='Sancak'
         page.keyboard.press('Escape')
@@ -252,19 +257,19 @@ with sync_playwright() as pw:
         page.click('.lang a')
         page.wait_for_url(urljoin(base,translated)+'?topic=games')
         page.locator('.demo-grid[data-topic="games"]').wait_for(state='visible')
-        assert page.url.endswith('?topic=games') and page.locator('.demo-grid article:visible').count()==2
+        assert page.url.endswith('?topic=games') and page.locator('.demo-grid article:visible').count()==3
         visit(archive+'?filter=demo')
-        assert page.locator('.record:visible').count()==15
+        assert page.locator('.record:visible').count()==16
         assert page.locator('.record:visible a[href="https://theomgdev.itch.io/sancak"]').count()==1
         for target in targets:
             assert page.locator(f'.record:visible .links a[href="{target}"]').count()==1, target
         page.click('[data-filter="all"]')
         assert page.locator('.record:visible').count()==77
         page.click('[data-filter="wip"]')
-        assert page.locator('.record:visible').count()==25
+        assert page.locator('.record:visible').count()==24
         page.locator('.record:visible h2 a').first.click()
         assert page.url.endswith('#retiarius')
-        assert page.locator('.notes article a[href^="mailto:"]').count()==25
+        assert page.locator('.notes article a[href^="mailto:"]').count()==24
         assert page.locator('.lang a').get_attribute('href').endswith('#retiarius')
         assert '92.79' in page.locator('[data-results]:visible').inner_text().replace(',','.')
         for level in ['25','75','50']:

@@ -2,8 +2,10 @@
 .screening{margin:4rem 0;padding-block:2rem;border-block:1px solid var(--rule)}
 .screening img,.first-take img{display:block;width:100%;height:auto}
 .screening h3,.reel h2{font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.12;letter-spacing:-.04em;margin:.6rem 0}
-.screening strong{display:block;margin-top:1rem}
-.screening:hover strong,.reel .takes a:hover,.reel .skipto:hover{color:#b93409;text-decoration:underline}
+.screening .links,.reel .ending .links,.reel .beta-note{margin-top:1.3rem;flex-wrap:wrap}
+.reel .beta-note{font-size:.94rem}
+.reel .pilot{border-top:1px solid var(--rule);padding-top:var(--gap);grid-template-columns:1fr 1fr}
+.reel .takes a:hover,.reel .skipto:hover{color:#b93409;text-decoration:underline}
 .reel{padding-block:clamp(40px,6vw,100px)}
 .first-take{grid-template-columns:4fr 6fr;margin-bottom:var(--gap)}
 .first-take h1{font-size:clamp(5rem,10vw,10rem);line-height:1;letter-spacing:-.075em;margin:.5rem 0 1.1rem}
@@ -21,7 +23,7 @@
 .ending .takes,.ending .textlink{margin-top:1rem}
 .reel .follow{padding-top:1rem;border-top:1px solid var(--rule)}
 @media(max-width:780px){
- .screening,.first-take,.reel .ending{grid-template-columns:1fr;gap:1.4rem}
+ .screening,.first-take,.reel .pilot,.reel .ending{grid-template-columns:1fr;gap:1.4rem}
  .reel .takes{gap:0 .8rem;font-size:.94rem}
  .reel .cut{gap:.4rem}
  .reel .follow{display:block}

@@ -14,7 +14,7 @@ Contact Cahit directly at [cahit@cahitkarahan.com](mailto:cahit@cahitkarahan.com
 - [Project archive, including experiments and contributions](https://cahitkarahan.com/projects/)
 - [Sancak — browser game and save reliability](https://cahitkarahan.com/projects/sancak/)
 - [Charlie7 — statistical language modelling](https://cahitkarahan.com/projects/charlie7/)
-- [KÖZ — first playtest of an MMORPG prototype](https://cahitkarahan.com/koz/)
+- [KÖZ — free browser MMORPG in open beta and first playtest](https://cahitkarahan.com/koz/)
 - [The Key — Android planner rebuild](https://cahitkarahan.com/projects/the-key/)
 - [DollarBars — market replay and simulated trading](https://cahitkarahan.com/projects/dollarbars/)
 - [Kentin Hikayeleri — leading an offline Android project](https://cahitkarahan.com/projects/kentin-hikayeleri/)
@@ -35,7 +35,7 @@ Contact Cahit directly at [cahit@cahitkarahan.com](mailto:cahit@cahitkarahan.com
 - [Deneyler ve katkılar dahil proje arşivi](https://cahitkarahan.com/tr/projeler/)
 - [Sancak — tarayıcı oyunu ve kayıt güvenilirliği](https://cahitkarahan.com/tr/projeler/sancak/)
 - [Charlie7 — istatistiksel dil modelleme](https://cahitkarahan.com/tr/projeler/charlie7/)
-- [KÖZ — MMORPG prototipinin ilk oynanışı](https://cahitkarahan.com/tr/koz/)
+- [KÖZ — ücretsiz tarayıcı MMORPG’si, açık beta ve ilk oynanış](https://cahitkarahan.com/tr/koz/)
 - [The Key — Android planlayıcıyı yenilemek](https://cahitkarahan.com/tr/projeler/the-key/)
 - [DollarBars — seans tekrarı ve sanal işlemler](https://cahitkarahan.com/tr/projeler/dollarbars/)
 - [Kentin Hikayeleri — çevrimdışı Android uygulamasında ekip liderliği](https://cahitkarahan.com/tr/projeler/kentin-hikayeleri/)
@@ -48,6 +48,7 @@ Contact Cahit directly at [cahit@cahitkarahan.com](mailto:cahit@cahitkarahan.com
 
 ## Source code and demos
 
+- [KÖZ — play the open beta in your browser](https://koz.cahitkarahan.com/)
 - [Sancak — play the browser RPG on itch.io (18+)](https://theomgdev.itch.io/sancak)
 - [Sancak — overlapping saves and failed writes](https://github.com/theomgdev/sancak/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37)
 - [Argus Second Eye — Windows task manager fork, read-only MCP and opt-in TCP history](https://argussecondeye.cahitkarahan.com/)

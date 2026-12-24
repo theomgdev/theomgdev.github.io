@@ -51,6 +51,10 @@ export const projects = [
   item('apps','DollarBars','DollarBars',
     'Replay a session, map liquidity and compare buyer and seller activity. I tested Growth Compass on 65 markets, including 44 held out during development.',
     'Bir seansı yeniden oynat, likidite haritasını aç ve alıcılarla satıcıların hareketlerini karşılaştır. Growth Compass’ı 44’ü geliştirme aşamasında kullanılmayan 65 piyasada sınadım.',LIVE[1].url,'bars'),
+  {group:'play',name:'KÖZ',page:'koz',demo:live('koz'),year:'2026',stack:'MMORPG · WebGPU',d:{
+    en:'Open beta. Ride into a world inspired by Central Asian folklore. Hunt wolves, trade at the night market and try your first +1 at the forge. Free in the browser, no sign-up.',
+    tr:'Açık beta. Orta Asya masallarından ilham alan bir dünyada kurt avla, gece pazarından alışveriş yap, demircide ilk +1’ini dene. Tarayıcıda ücretsiz, kayıt gerekmiyor.'
+  }},
   {...item('apps','Argus Second Eye','Argus-Second-Eye',
     'Which app connected before the slowdown ended? In my fork of the Argus task manager for Windows, I added separate permissions for live connections and recorded TCP history over read-only MCP.',
     'Bilgisayar yavaşladığında hangi uygulama nereye bağlandı? Windows görev yöneticisi Argus’tan çatalladığım sürümde, salt okunur MCP üzerinden canlı bağlantılara ve TCP geçmişine erişim için ayrı izinler ekledim.',
@@ -83,7 +87,7 @@ export const projects = [
   item('play','LifeEngine Extended',extended,'Merged contribution. I extended world events with multiplication and division controls.','Kabul edilen katkı. Dünya olaylarına çarpma ve bölme seçenekleri ekledim.'),
   item('more','Paper Search MCP','paper-search-mcp/commit/dcb0f70','Fork patch. I fixed how the Zenodo and HAL connectors preserve author lists.','Çataldaki düzeltme. Zenodo ve HAL bağlayıcılarının yazar listelerini korumasını sağladım.'),
   ...from(TOOLS,'more').map(p=>p.name==='who-put-this-here'?{...p,name:'Who Put This Here?',group:'lab',page:'research',fragment:'rules'}:p),
-  ...prototypes.map(p=>p.fragment==='koz'?{...p,page:'koz',fragment:''}:p)
+  ...prototypes
 ];
 
 export function projectUrl(project,lang) {
@@ -95,6 +99,7 @@ export function projectUrl(project,lang) {
 export function demoUrl(project,lang) {
   const url=project.demo;
   if (project.sample) return url+(lang==='tr'?'tr/':'')+project.sample;
+  if (project.page==='koz' && lang==='en') return url+'?lang=en';
   if (!url || lang!=='tr') return url;
   if (project.page==='odyss') return url.replace('#','?lang=tr#');
   return ['research','keyapp'].includes(project.page) ? url+'tr/' : url;
