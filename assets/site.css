@@ -300,12 +300,12 @@ code .s{color:#bad7aa}
   .mast,.site,.btn,.skip,body:before{display:none}
   body{background:white}
   .resume{width:100%;padding:0;max-width:none}
-  .resume,.resume p,.resume article>span,.resume article>a,.details{font-size:9.25pt;line-height:1.25;color:#282825}
+  .resume,.resume p,.resume article>span,.resume article>a,.details{font-size:9.25pt;line-height:1.21;color:#282825}
   .resume h1{font-size:32pt}
-  .resume h2{font-size:14pt;margin:9pt 0 4pt}
+  .resume h2{font-size:14pt;margin:7pt 0 3pt}
   .resume .section-head{margin-bottom:6pt}
   .resume .section-head+h2{font-size:12pt}
-  .resume article{display:grid;grid-template-columns:21% 1fr;padding:1.6pt 0;gap:8pt;break-inside:avoid}
+  .resume article{display:grid;grid-template-columns:21% 1fr;padding:1.2pt 0;gap:6pt;break-inside:avoid}
   .resume article>span,.resume article>a{margin:0}
   .details{font-size:8.4pt;gap:8pt;margin:6pt 0}
   .resume h3{font-size:10.5pt;margin:0 0 2pt}

@@ -50,6 +50,7 @@ Contact Cahit directly at [cahit@cahitkarahan.com](mailto:cahit@cahitkarahan.com
 
 ## Source code and demos
 
+- [KÖZ — bilingual browser game on itch.io](https://theomgdev.itch.io/koz)
 - [KÖZ — play the open beta in your browser](https://koz.cahitkarahan.com/)
 - [Sancak — play the browser RPG on itch.io (18+)](https://theomgdev.itch.io/sancak)
 - [Sancak — overlapping saves and failed writes](https://github.com/theomgdev/sancak/blob/51f331d24f6bb9d0e8c816bb3480b6fc38048b88/tests/trade-save.test.mjs#L21-L37)

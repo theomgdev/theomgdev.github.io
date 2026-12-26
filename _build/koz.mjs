@@ -36,8 +36,8 @@ export function kozPage(L,{layout,link,ver}) {
       <span class="kicker">MMORPG · ${t('Open beta','Açık beta')}</span>
       <h1>KÖZ</h1>
       <p>${t('The road out of Demirkapı leads to your first wolf hunt. Spend your gold at the night market, then take your chances at the forge.','Demirkapı’dan çıkıp ilk kurt avına katıl. Kazandığın altınla gece pazarına uğra, sonra demircide şansını dene.')}</p>
-      <div class="links">${link(play,t('Play KÖZ','KÖZ’ü oyna'),'btn pri')}${link('#twins',t('Watch the duel','Düelloyu izle'))}${link('#gallery',t('Gallery','Galeri'))}</div>
-      <p class="beta-note">${t('Free in your browser. No sign-up. The first pilot server had room for 50 players at a time.','Tarayıcıda ücretsiz. Kayıt gerekmiyor. İlk pilot sunucunun kapasitesi aynı anda 50 oyuncuydu.')}</p>
+      <div class="links">${link(play,t('Play KÖZ','KÖZ’ü oyna'),'btn pri')}${link('#twins',t('Watch the duel','Düelloyu izle'))}${link('#gallery',t('Gallery','Galeri'))}${link('https://theomgdev.itch.io/koz','itch.io')}</div>
+      <p class="beta-note">${t('Free in your browser. No sign-up. Return on the same site and browser to find your character. The first pilot server held 50 players.','Tarayıcıda ücretsiz. Kayıt gerekmiyor. Kahramanına dönmek için aynı siteyi ve tarayıcıyı kullan. İlk pilot sunucu 50 kişilikti.')}</p>
     </div><figure>${titleScreen(lang,t('Open KÖZ · Children of the Sky Anvil','KÖZ’ü aç · Gök Örs’ün Çocukları'),'eager')}</figure></div>
     <div class="first-take pilot" id="twins"><div>
       <span class="kicker">25.12.2026 · 21:16</span>

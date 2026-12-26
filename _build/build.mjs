@@ -363,7 +363,7 @@ function homePage(L) {
       <h2>${L.role}</h2>
       <p>${t('I taught myself to code at 12. I build AI agents independently and help teams ship stalled software. I led a mobile project and taught programming to about 20 students.','12 yaşımda kendi kendime kod yazmayı öğrendim. Bağımsız olarak yapay zekâ ajanları geliştiriyor, ekiplerle yarım kalan projeleri yayına alıyorum. Bir mobil projede ekibe liderlik ettim, yaklaşık 20 öğrenciye programlama öğrettim.')}</p>
       <div class="hero-actions">${link('#work',t('View projects','Projeleri incele'),'btn hot',down)}${link(routes.teams[lang],t('How I work with teams','Ekiple nasıl çalışıyorum?'))}</div>
-      <div class="socials">${socials}<a class="film-link" href="${routes.videos[lang]}">${t('Watch my videos','Videolarımı izle')} ↗</a></div>
+      <div class="socials">${socials}<a class="film-link" href="${routes.videos[lang]}">${t('Watch my videos','Videolarımı izle')} ↗</a><a class="film-link" href="${live('koz')}${lang==='en'?'?lang=en':''}">${t('Play KÖZ','KÖZ’ü oyna')} ↗</a></div>
     </div>
     <figure class="island">
       <img src="/assets/img/island.webp" srcset="/assets/img/island-sm.webp 640w, /assets/img/island.webp 1254w" sizes="(max-width:760px) 92vw, (max-width:1440px) 45vw, 650px" width="1254" height="1254" fetchpriority="high" alt="${t('An Anatolian hilltop fortress growing out of circuit boards and cables','Devre kartları ve kabloların üstünde yükselen bir Anadolu kalesi')}">
@@ -580,6 +580,8 @@ function resume(L){
     ${timeline(L).map(([year,name,text,url])=>`<article><span>${year}</span><div><h3>${url?link(url,name,'',ARROW):name}</h3><p>${text}</p></div></article>`).join('')}
     <h2>${t('Current engineering projects','Güncel mühendislik projeleri')}</h2>
     ${[
+      ['koz','KÖZ',t('Shipped an AI-assisted WebGPU MMORPG with a Rust server to open beta.','WebGPU ve Rust ile geliştirdiğim çok oyunculu RPG’yi açık betaya taşıdım.')],
+      ['videos','YouTube',t('I playtest my games and share lessons from 17 years of coding.','Oyunlarımı denerken teknik kararlarımı ve 17 yılda öğrendiklerimi anlatıyorum.')],
       ['agents','LLM Edge Bench',t('Built blind model comparisons and rubric scoring. I design fallback policies for Hermes and OmniRoute.','Kör model karşılaştırması ve ölçüt bazlı puanlama geliştirdim. Hermes ve OmniRoute için yedek model kuralları tasarlıyorum.')],
       ['Argus-Second-Eye','Argus Second Eye',t('Added opt-in TCP history to a Windows task manager fork and exposed it to AI assistants via read-only MCP.','Argus’un bağımsız sürümüne isteğe bağlı TCP geçmişi ve MCP ile sorgulama ekledim.')],
       ['sancak','Sancak',t('Built a procedural WebGL role-playing game. I fixed overlapping saves and wrote regression tests to protect player progress.','WebGL rol yapma oyunumda çakışan kayıtları düzelttim ve regresyon testleri yazdım.')],
@@ -605,7 +607,7 @@ const modified = {
   research:'2026-12-20', studio:'2026-12-20', teams:'2026-12-19',
   home:'2026-12-26', videos:'2026-12-26', demos:'2026-12-24', projects:'2026-12-24',
   sancak:'2026-12-24', koz:'2026-12-26', lab:'2026-12-24', odyss:'2026-12-23',
-  agents:'2026-12-22', keyapp:'2026-12-22', bars:'2026-12-22', cv:'2026-12-22'
+  agents:'2026-12-22', keyapp:'2026-12-22', bars:'2026-12-22', cv:'2026-12-26'
 };
 for(const [lang,L] of Object.entries(T)){
   const renderers={home:homePage,videos:()=>videos(L,{layout,link}),koz:()=>kozPage(L,{layout,link,ver}),demos:()=>gallery(L,{layout,link,arrow:ARROW,vimg,ver,mail}),research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
@@ -688,6 +690,7 @@ ${readingList(T.tr)}
 
 ## Source code and demos
 
+- [KÖZ — bilingual browser game on itch.io](https://theomgdev.itch.io/koz)
 - [KÖZ — play the open beta in your browser](${live('koz')})
 - [Sancak — play the browser RPG on itch.io (18+)](${itchGame})
 - [Sancak — overlapping saves and failed writes](${saveTests})

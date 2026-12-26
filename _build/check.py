@@ -357,7 +357,7 @@ with sync_playwright() as pw:
         assert page.locator('.history article').count()==13
         visit('/cv/' if home=='/' else '/tr/ozgecmis/')
         assert 'Kentin Hikayeleri' in page.locator('.resume article').first.inner_text()
-        assert 'OmniRoute' in page.locator('.resume').inner_text()
+        assert all(name in page.locator('.resume').inner_text() for name in ('OmniRoute','KÖZ','YouTube'))
         visit(ai)
         output=page.locator('form output')
         submit=page.locator('button[type=submit]')
