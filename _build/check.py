@@ -13,7 +13,7 @@ root = Path(__file__).resolve().parent.parent
 base = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173/'
 origin = 'https://cahitkarahan.com'
 pages = [urlparse(n.text).path for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-assert len(set(pages)) == len(pages) == 36
+assert len(set(pages)) == len(pages) == 38
 errors = []
 anchors = {}
 links = set()
@@ -117,7 +117,16 @@ with sync_playwright() as pw:
         assert 0 < counts[0] < counts[1] < counts[2] < 54*36
         static.keyboard.press('ArrowLeft')
         assert static.locator('#width-1').is_checked()
+        static.goto(urljoin(base,home+('videos/' if home=='/' else 'videolar/')))
+        assert static.locator('.film-row').count()==3
+        assert static.locator('.chapters a').count()==14
+        assert static.locator('.reel-links a').count()==9
+        for a in static.locator('.chapters a').all():
+            minutes, seconds=map(int,a.locator('time').inner_text().split(':'))
+            assert a.get_attribute('href').endswith('?t='+str(60*minutes+seconds))
         static.goto(urljoin(base,home+'koz/'))
+        assert static.locator('.koz-gallery li a').count()==8
+        assert static.locator('#twins a[href="https://youtu.be/s941Rt5T614?t=906"]').count()==1
         play='https://koz.cahitkarahan.com/'+('?lang=en' if home=='/' else '')
         assert static.locator(f'.reel .first-take .btn[href="{play}"]').count()==1
         assert static.locator('.reel .beta-note').inner_text().find('50')>=0
@@ -187,6 +196,18 @@ with sync_playwright() as pw:
                 links.add(urljoin(origin+path,href))
         if path in ('/koz/', '/tr/koz/'):
             assert page.locator('.reel .cut').count()==3
+            page.set_viewport_size({'width':390,'height':820})
+            opener=page.locator('.koz-gallery li a').first
+            opener.click()
+            counter=page.locator('.koz-gallery dialog[open] output')
+            assert counter.inner_text()=='1 / 8'
+            page.keyboard.press('ArrowLeft')
+            assert counter.inner_text()=='8 / 8'
+            page.locator('.koz-gallery dialog img').evaluate('img=>img.decode()')
+            page.locator('.koz-gallery [data-step="1"]').click()
+            assert counter.inner_text()=='1 / 8'
+            page.keyboard.press('Escape')
+            assert opener.evaluate('a=>a===document.activeElement')
             assert page.locator('.reel a[href*="/shorts/"], .reel a[href*="/reel/"], .reel a[href*="/video/"]').count()==10
             assert page.locator('.first-take a[href="https://youtu.be/7dzJgiPcKS0"]').count()==2
             assert page.locator('meta[property="og:image"]').get_attribute('content').endswith('/assets/img/demos/koz-tr.jpg' if path.startswith('/tr/') else '/assets/img/demos/koz.jpg')
@@ -197,7 +218,7 @@ with sync_playwright() as pw:
         print(path, 'checked')
     for url in sorted(links):
         u = urlparse(url)
-        if u.path.startswith(('/assets/img/studio/','/assets/img/dreams/','/assets/img/demos/')) or u.path=='/assets/retiarius.csv':
+        if u.path.startswith(('/assets/img/studio/','/assets/img/dreams/','/assets/img/demos/','/assets/img/koz/')) or u.path=='/assets/retiarius.csv':
             assert (root/u.path.lstrip('/')).is_file(),url
         elif u.path.endswith('.pdf'):
             response=page.request.get(urljoin(base,u.path))

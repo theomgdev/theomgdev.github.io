@@ -1,3 +1,5 @@
+import { galleryKoz } from './koz-gallery.mjs';
+import { watch, duel, twinsCover } from './videos.mjs';
 import { SITE } from './content.mjs';
 import { routes, demoUrl, projects } from './projects.mjs';
 
@@ -10,18 +12,18 @@ export const kozShot=lang=>'/assets/img/demos/koz'+(lang==='tr'?'-tr':'')+'.jpg'
 const titleScreen=(lang,alt,loading='lazy')=>`<a href="${demoUrl(game,lang)}"><img src="${kozShot(lang)}" width="1280" height="720" alt="${alt}" loading="${loading}"></a>`;
 export function screening({t,htmlLang:lang}) {
   return `<article class="screening">
-    ${titleScreen(lang,t('Play KÖZ in your browser','KÖZ’ü tarayıcıda oyna'))}<div><span class="kicker">KÖZ · MMORPG · ${t('Open beta','Açık beta')}</span>
-    <h3>${t('I got my first +1. Your turn.','Ben ilk +1’imi bastım. Sıra sende.')}</h3>
-    <p>${t('I went in to test a wall and ended up hunting wolves for gold. Meet me at the forge. No download or sign-up.','Bir duvarı test edecektim, kendimi altın için kurt avlarken buldum. Demircide buluşalım. İndirme yok, kayıt yok.')}</p>
+    <a href="${routes.koz[lang]}#gallery"><img src="/assets/img/koz/gece-koy.jpg" width="1600" height="900" loading="lazy" alt="${t('Village lights · See eight frames from KÖZ','Köy ışıkları · Sekiz karede KÖZ’ü keşfet')}"></a><div><span class="kicker">KÖZ · MMORPG · ${t('Open beta','Açık beta')}</span>
+    <h3>${t('I gave my twin gear. Then we dueled.','İkizime eşya verdim. Sonra düelloya girdik.')}</h3>
+    <p>${t('I wanted a fair fight. I may have been a little too generous. Try my game in your browser or watch what happened.','Düello adil olsun istedim. Galiba biraz fazla cömert davrandım. Sen de tarayıcıdan oyuna gir ya da başıma gelenleri izle.')}</p>
     <div class="links"><a class="btn pri" href="${demoUrl(game,lang)}">${t('Play KÖZ','KÖZ’ü oyna')} ↗</a>
-    <a class="textlink" href="${routes.koz[lang]}#first-run">${t('Watch the first run','İlk oynanışı izle')} →</a></div></div></article>`;
+    <a class="textlink" href="${routes.koz[lang]}#twins">${t('Watch the duel','Düelloyu izle')} →</a></div></div></article>`;
 }
 
-export function kozPage(L,{layout,link}) {
+export function kozPage(L,{layout,link,ver}) {
   const {t,htmlLang:lang}=L;
   const play=demoUrl(game,lang);
   const title=t('KÖZ | Play the free browser MMORPG in open beta · Cahit Karahan','KÖZ | Ücretsiz tarayıcı MMORPG’si açık betada · Cahit Karahan');
-  const description=t('Play KÖZ, a free online RPG inspired by Central Asian folklore. Join the open beta in your browser without signing up, or watch Cahit Karahan’s first playtest.','Orta Asya masallarından ilham alan çevrim içi rol yapma oyunu KÖZ’ün açık betasına katıl. Kayıt olmadan tarayıcıda ücretsiz oyna veya ilk oynanışı izle.');
+  const description=t('Play KÖZ, a free online RPG inspired by Central Asian folklore. Join the open beta in your browser without signing up, or watch me duel my twin.','Orta Asya masallarından ilham alan çevrim içi rol yapma oyunu KÖZ’ün açık betasına katıl. Kayıt olmadan tarayıcıda ücretsiz oyna veya ikizimle düellomuzu izle.');
   const cuts=[
     [168,t('The wall that made my day','Hata buldum diye sevindim'),t('Good. There’s still some work left for me.','Oh be, bize de biraz iş kalsın.'),'16VI1vFQIiY','7722555588411952402','DhTL2Q5Bv_3'],
     [180,t('“Whoa.”','“Oha.”'),t('I change a graphics setting and lose my train of thought.','Grafik ayarını değiştirince ne diyeceğimi unutuyorum.'),'Dt9qxgwzt5Q','7722554670924729608','DhTLqtghsSu'],
@@ -34,9 +36,18 @@ export function kozPage(L,{layout,link}) {
       <span class="kicker">MMORPG · ${t('Open beta','Açık beta')}</span>
       <h1>KÖZ</h1>
       <p>${t('The road out of Demirkapı leads to your first wolf hunt. Spend your gold at the night market, then take your chances at the forge.','Demirkapı’dan çıkıp ilk kurt avına katıl. Kazandığın altınla gece pazarına uğra, sonra demircide şansını dene.')}</p>
-      <div class="links">${link(play,t('Play KÖZ','KÖZ’ü oyna'),'btn pri')}${link('#first-run',t('Watch first','Önce izle'))}</div>
-      <p class="beta-note">${t('Free in your browser. No sign-up. The pilot server supports up to 50 players at once.','Tarayıcıda ücretsiz. Kayıt gerekmiyor. Pilot sunucuda aynı anda en fazla 50 kişi oynayabiliyor.')}</p>
+      <div class="links">${link(play,t('Play KÖZ','KÖZ’ü oyna'),'btn pri')}${link('#twins',t('Watch the duel','Düelloyu izle'))}${link('#gallery',t('Gallery','Galeri'))}</div>
+      <p class="beta-note">${t('Free in your browser. No sign-up. The first pilot server had room for 50 players at a time.','Tarayıcıda ücretsiz. Kayıt gerekmiyor. İlk pilot sunucunun kapasitesi aynı anda 50 oyuncuydu.')}</p>
     </div><figure>${titleScreen(lang,t('Open KÖZ · Children of the Sky Anvil','KÖZ’ü aç · Gök Örs’ün Çocukları'),'eager')}</figure></div>
+    <div class="first-take pilot" id="twins"><div>
+      <span class="kicker">25.12.2026 · 21:16</span>
+      <h2>${t('A rematch with my twin. No potions.','İkizimle rövanş. Bu kez iksir yok.')}</h2>
+      <p>${t('At level 10 I went after a level 24 Tepegöz. Then my twin Mücahit joined me. We traded gear, went hunting and settled on one rule for the rematch.','10. seviyede gidip 24. seviye Tepegöz’e sataştım. Sonra ikizim Mücahit geldi. Takas yaptık, ava çıktık, rövanşın kuralını da koyduk.')}</p>
+      <div class="links">${link(watch(duel)+'?t=906',t('15:06 · Watch the duel','15:06 · Düelloyu izle'),'btn pri')}${link(routes.videos[lang]+'#koz-2',t('All chapters','Bölüm başlıkları'))}</div>
+    </div><figure><a href="${watch(duel)}"><img src="${twinsCover}" width="1672" height="941" alt="${t('Watch the full second session on YouTube','İkinci oynanışın tamamını YouTube’da izle')}" loading="lazy"></a>
+    <figcaption>${t('Full episode · Turkish audio','Tam bölüm · Türkçe ses')}</figcaption></figure></div>
+    ${galleryKoz(L)}
+    <script defer src="/assets/koz-gallery.js?v=${ver('assets/koz-gallery.js')}"></script>
     <div class="first-take pilot" id="first-run"><div>
       <span class="kicker">23.12.2026 · 08:16</span>
       <h2>${t('It started with my brother.','Her şey abimin bir sorusuyla başladı.')}</h2>
@@ -61,8 +72,12 @@ export function kozPage(L,{layout,link}) {
     '@type':'VideoGame','@id':game.demo+'#game',name:'KÖZ',description,url:game.demo,image:SITE.origin+kozShot(lang),
     gamePlatform:'Web browser',genre:'MMORPG',inLanguage:['tr','en'],isAccessibleForFree:true,playMode:'https://schema.org/MultiPlayer',
     author:{'@id':SITE.origin+'/#person'},potentialAction:{'@type':'PlayAction',target:play},
-    video:{'@type':'VideoObject',name:'Ben Uyurken Yapay Zekâ Bir MMORPG Yaptı | KÖZ',description:t('My first morning in KÖZ, from the wall bug to my first +1.','KÖZ’de duvar hatasından ilk +1’e uzanan ilk sabahım.'),thumbnailUrl:SITE.origin+cover,
+    video:[{'@type':'VideoObject',name:'Yapay Zekâyla Yaptığım Oyunda Bana Bile Torpil Yok | KÖZ',
+    description:t('I take on Tepegöz and duel my twin in KÖZ.','KÖZ’de Tepegöz’e meydan okuyup ikizimle düelloya giriyorum.'),
+    thumbnailUrl:SITE.origin+twinsCover,url:watch(duel),embedUrl:'https://www.youtube.com/embed/'+duel,
+    uploadDate:'2026-12-25',duration:'PT21M16S',inLanguage:'tr',creator:{'@id':SITE.origin+'/#person'}},
+    {'@type':'VideoObject',name:'Ben Uyurken Yapay Zekâ Bir MMORPG Yaptı | KÖZ',description:t('My first morning in KÖZ, from the wall bug to my first +1.','KÖZ’de duvar hatasından ilk +1’e uzanan ilk sabahım.'),thumbnailUrl:SITE.origin+cover,
     url:video,sameAs:fullTik,embedUrl:'https://www.youtube.com/embed/7dzJgiPcKS0',uploadDate:'2026-12-23',
-    duration:'PT8M16S',inLanguage:'tr',creator:{'@id':SITE.origin+'/#person'}}
+    duration:'PT8M16S',inLanguage:'tr',creator:{'@id':SITE.origin+'/#person'}}]
   });
 }

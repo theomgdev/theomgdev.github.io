@@ -79,6 +79,8 @@ button{cursor:pointer}
 .hero .btn:hover svg{transform:translateY(3px)}
 .socials{gap:21px;flex-wrap:wrap}
 .intro>.socials{margin-top:1.35rem}
+.socials .film-link{font-size:.94rem;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:851px) and (max-width:1230px){.mast nav{gap:clamp(10px,1.4vw,18px);margin-right:2vw}.mast .actions{gap:14px}.mast nav a{font-size:.88rem}}
 .hero-actions .textlink{font-size:.94rem}
 @media print{.resume h2 svg{display:none}}
 .socials a{display:grid;place-items:center;min-width:28px;min-height:44px}
@@ -236,8 +238,8 @@ code .s{color:#bad7aa}
   .dark .wrap{grid-template-columns:1fr 1fr;gap:28px}
   .split{grid-template-columns:.75fr 1.25fr}
 }
-@media(max-width:760px){
-  .wrap{width:89%}
+@media(max-width:850px){
+  .mast.wrap{width:89%}
   .mast{height:74px}
   .mast .btn{padding-inline:13px;gap:6px;min-height:40px}
   .actions{gap:17px}
@@ -248,6 +250,9 @@ code .s{color:#bad7aa}
   .mast nav{position:absolute;top:100%;left:-6.1%;width:112.2%;display:none;background:var(--paper);padding:10px 6% 24px;box-shadow:0 18px 18px -18px #0003}
   .mast:has([aria-expanded=true]) nav{display:grid;gap:0}
   .mast nav a{font-size:1.35rem;border-top:1px solid var(--rule);padding:18px 0}
+}
+@media(max-width:760px){
+  .wrap{width:89%}
   .hero{display:block;padding:42px 0 28px}
   .hero h1{font-size:min(20.6vw,116px);margin:22px 0 24px -.05em}
   .hero h2,:lang(tr) .hero h2{font-size:clamp(1.2rem,4.6vw,1.55rem);max-width:28ch}
@@ -321,7 +326,7 @@ code .s{color:#bad7aa}
 .experiment output{display:block;margin-top:24px;overflow-wrap:anywhere}
 .no-js #hamburger,.no-js .zoom,.no-js [data-copy]{display:none}
 @media(max-width:900px){.experiment{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){
+@media(max-width:850px){
   .no-js .mast{height:auto;flex-wrap:wrap;padding-top:12px}
   .no-js .mast nav{display:flex;flex-wrap:wrap;width:100%;position:static;order:3;box-shadow:none;padding:10px 0;justify-content:space-between;margin:0}
   .no-js .mast nav a{font-size:.86rem;border:0;padding:8px 0}
@@ -508,7 +513,7 @@ html:not(.no-js) [data-results]>strong{display:none}
 @media(max-width:480px){.dreams .angles{column-gap:9px}.dreams .angles a{font-size:.77rem}}
 
 /* Studio navigation and research links share the mobile menu on small tablets. */
-@media (min-width:761px) and (max-width:1000px){
+@media (min-width:851px) and (max-width:1000px){
   .mast nav{gap:12px;margin-right:16px}
   .mast nav a{font-size:.81rem}
   .mast .actions{gap:12px}

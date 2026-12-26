@@ -29,3 +29,22 @@
  .reel .follow{display:block}
  .reel .follow a{margin-left:.6rem}
 }
+
+.koz-gallery{border-top:1px solid var(--rule);padding-top:var(--gap);margin-block:var(--gap)}
+.koz-gallery ol{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+.koz-gallery li a{display:block;cursor:zoom-in;font-weight:650}
+.koz-gallery li img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.koz-gallery li span{display:block;padding:.6rem 0}
+.koz-gallery b,.koz-gallery output{font:600 .86rem var(--mono);color:#ae3005;margin-right:.4rem}
+.koz-gallery a:hover span{text-decoration:underline;text-underline-offset:4px}
+.koz-gallery dialog{margin:auto;padding:0 1rem;width:min(94vw,1540px);max-height:95dvh;border:0;background:var(--paper);color:var(--ink)}
+.koz-gallery dialog::backdrop{background:#100d09dc}
+.koz-gallery dialog div{display:flex;align-items:center;justify-content:space-between;padding-block:.35rem}
+.koz-gallery button{background:none;border:0;min-height:44px;min-width:44px;font:inherit;color:inherit;cursor:pointer;font-weight:650}
+.koz-gallery button:hover{color:#ae3005}
+.koz-gallery button[autofocus]{font-size:1.75rem}
+.koz-gallery dialog img{width:100%;max-height:60dvh;height:auto;display:block;object-fit:contain;background:#171310}
+.koz-gallery dialog p{margin:.65rem 0;max-width:none}
+html:has(.koz-gallery dialog[open]){overflow:hidden}
+@media(max-width:860px){.koz-gallery ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.koz-gallery li span{font-size:.9rem}}
+@media(max-width:480px){.koz-gallery dialog{padding-inline:.6rem;font-size:.88rem}.koz-gallery li b{display:none}}

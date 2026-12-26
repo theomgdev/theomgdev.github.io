@@ -18,6 +18,7 @@ export const routes = {
   agents: { en: '/ai-engineering/', tr: '/tr/yapay-zeka/' },
   cv: { en: '/cv/', tr: '/tr/ozgecmis/' },
   odyss: { en: '/odyssnet/', tr: '/tr/odyssnet/' },
+  videos: { en: '/videos/', tr: '/tr/videolar/' },
   koz: { en: '/koz/', tr: '/tr/koz/' },
   sancak: { en: '/projects/sancak/', tr: '/tr/projeler/sancak/' },
   charlie: { en: '/projects/charlie7/', tr: '/tr/projeler/charlie7/' },

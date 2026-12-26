@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://cahitkarahan.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://cahitkarahan.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://cahitkarahan.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cahitkarahan.com/"/>
   </url>
   <url>
     <loc>https://cahitkarahan.com/tr/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://cahitkarahan.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://cahitkarahan.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cahitkarahan.com/"/>
@@ -177,15 +177,29 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cahitkarahan.com/odyssnet/"/>
   </url>
   <url>
+    <loc>https://cahitkarahan.com/videos/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cahitkarahan.com/videos/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://cahitkarahan.com/tr/videolar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cahitkarahan.com/videos/"/>
+  </url>
+  <url>
+    <loc>https://cahitkarahan.com/tr/videolar/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cahitkarahan.com/videos/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://cahitkarahan.com/tr/videolar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cahitkarahan.com/videos/"/>
+  </url>
+  <url>
     <loc>https://cahitkarahan.com/koz/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://cahitkarahan.com/koz/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://cahitkarahan.com/tr/koz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cahitkarahan.com/koz/"/>
   </url>
   <url>
     <loc>https://cahitkarahan.com/tr/koz/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://cahitkarahan.com/koz/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://cahitkarahan.com/tr/koz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cahitkarahan.com/koz/"/>

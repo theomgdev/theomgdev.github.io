@@ -1,3 +1,4 @@
+import { videos, adviceCover } from './videos.mjs';
 import { kozPage, screening, kozShot } from './koz.mjs';
 import { subdomains, live } from './domains.mjs';
 // node _build/build.mjs writes the bilingual portfolio to the Pages root.
@@ -37,7 +38,8 @@ function head(L, { title, description, path, noindex = false, alt = { en: '/', t
   const url = SITE.origin + path;
   const feature = ['journey','city','studio','research','lab','teams','demos',...studies].find(k=>routes[k][L.htmlLang]===path);
   const film = path===routes.koz[L.htmlLang];
-  const og = film ? SITE.origin+kozShot(L.htmlLang) : gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
+  const collection = path===routes.videos[L.htmlLang];
+  const og = collection ? SITE.origin+adviceCover : film ? SITE.origin+kozShot(L.htmlLang) : gameImage ? SITE.origin + '/assets/img/sancak/river.jpg' : `${SITE.origin}/assets/og-${feature ? feature+'-' : ''}${L.htmlLang}.png`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
 <head>
@@ -60,9 +62,9 @@ ${noindex ? '' : `<link rel="describedby" href="/llms.txt" type="text/plain">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${og}">
-<meta property="og:image:width" content="${film ? 1280 : gameImage ? 1600 : 1200}">
-<meta property="og:image:height" content="${film ? 720 : gameImage ? 900 : 630}">
-<meta property="og:image:alt" content="${esc(film ? title : gameImage ? gameCopy[L.htmlLang].river : feature ? title : L.ogAlt)}">
+<meta property="og:image:width" content="${collection ? 1920 : film ? 1280 : gameImage ? 1600 : 1200}">
+<meta property="og:image:height" content="${collection ? 1080 : film ? 720 : gameImage ? 900 : 630}">
+<meta property="og:image:alt" content="${esc(film || collection ? title : gameImage ? gameCopy[L.htmlLang].river : feature ? title : L.ogAlt)}">
 <meta property="og:locale" content="${L.locale}">
 <meta property="og:locale:alternate" content="${L.htmlLang === 'en' ? 'tr_TR' : 'en_US'}">
 ${ogType === 'profile' ? `<meta property="profile:first_name" content="Cahit">
@@ -283,6 +285,7 @@ function header(L,home,other) {
   <a href="${path}" class="logo" aria-label="Cahit Karahan">${logo}</a>
   <nav id="menu" aria-label="${t('Main','Ana menü')}">
     ${['work','services'].map(id=>`<a href="${root}#${id}">${n[id]}</a>`).join('')}
+    <a href="${routes.videos[lang]}">${t('Videos','Videolar')}</a>
     <a href="${routes.research[lang]}">${t('Research','Araştırma')}</a>
     <a href="${routes.studio[lang]}">${t('3D studio','3B atölye')}</a>
     <a href="${routes.journey[lang]}">${n.about}</a>
@@ -309,7 +312,7 @@ const site={'@type':'WebSite','@id':SITE.origin+'/#website',url:SITE.origin+'/',
 function layout(L,key,title,description,body,entity) {
   const {htmlLang:lang,switchLang}=L,home=key==='home',alt=home?homes:routes[key],path=alt[lang];
   const profile=home||key==='cv',url=SITE.origin+path;
-  const page = {'@type':profile?'ProfilePage':['projects','research','demos'].includes(key)?'CollectionPage':'WebPage', '@id':url+'#page',author:{'@id':person['@id']},url,name:title,description,inLanguage:lang,isPartOf:{'@id':site['@id']},mainEntity:entity||{'@id':person['@id']}};
+  const page = {'@type':profile?'ProfilePage':['projects','research','demos','videos'].includes(key)?'CollectionPage':'WebPage', '@id':url+'#page',author:{'@id':person['@id']},url,name:title,description,inLanguage:lang,isPartOf:{'@id':site['@id']},mainEntity:entity||{'@id':person['@id']}};
   const graph=[site,person,page];
   if(home){
     const services=['rescue','agents'].map(k=>serviceEntity(L,k,offerCopy(L.t,k)));
@@ -321,7 +324,7 @@ function layout(L,key,title,description,body,entity) {
 ${home||key==='koz'?`<link rel="stylesheet" href="/assets/koz.css?v=${ver('assets/koz.css')}">`:''}
 ${home||key==='studio'?`<link rel="stylesheet" href="/assets/studio.css?v=${ver('assets/studio.css')}">`:''}
 ${key==='research'?`<link rel="stylesheet" href="/assets/research.css?v=${ver('assets/research.css')}">`:''}
-${['teams','demos'].includes(key)?`<link rel="stylesheet" href="/assets/${key}.css?v=${ver('assets/'+key+'.css')}">`:''}
+${['teams','demos','videos'].includes(key)?`<link rel="stylesheet" href="/assets/${key}.css?v=${ver('assets/'+key+'.css')}">`:''}
 ${home||studies.includes(key)?`<link rel="stylesheet" href="/assets/studies.css?v=${ver('assets/studies.css')}">`:''}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>
 </head><body class="${key}">${header(L,home,alt[switchLang])}
@@ -360,7 +363,7 @@ function homePage(L) {
       <h2>${L.role}</h2>
       <p>${t('I taught myself to code at 12. I build AI agents independently and help teams ship stalled software. I led a mobile project and taught programming to about 20 students.','12 yaşımda kendi kendime kod yazmayı öğrendim. Bağımsız olarak yapay zekâ ajanları geliştiriyor, ekiplerle yarım kalan projeleri yayına alıyorum. Bir mobil projede ekibe liderlik ettim, yaklaşık 20 öğrenciye programlama öğrettim.')}</p>
       <div class="hero-actions">${link('#work',t('View projects','Projeleri incele'),'btn hot',down)}${link(routes.teams[lang],t('How I work with teams','Ekiple nasıl çalışıyorum?'))}</div>
-      <div class="socials">${socials}</div>
+      <div class="socials">${socials}<a class="film-link" href="${routes.videos[lang]}">${t('Watch my videos','Videolarımı izle')} ↗</a></div>
     </div>
     <figure class="island">
       <img src="/assets/img/island.webp" srcset="/assets/img/island-sm.webp 640w, /assets/img/island.webp 1254w" sizes="(max-width:760px) 92vw, (max-width:1440px) 45vw, 650px" width="1254" height="1254" fetchpriority="high" alt="${t('An Anatolian hilltop fortress growing out of circuit boards and cables','Devre kartları ve kabloların üstünde yükselen bir Anadolu kalesi')}">
@@ -600,12 +603,12 @@ const pairs=Object.entries({home:homes,...routes});
 // Only date substantial changes to both translations. Omit dates we cannot verify.
 const modified = {
   research:'2026-12-20', studio:'2026-12-20', teams:'2026-12-19',
-  home:'2026-12-24', demos:'2026-12-24', projects:'2026-12-24',
-  sancak:'2026-12-24', koz:'2026-12-24', lab:'2026-12-24', odyss:'2026-12-23',
+  home:'2026-12-26', videos:'2026-12-26', demos:'2026-12-24', projects:'2026-12-24',
+  sancak:'2026-12-24', koz:'2026-12-26', lab:'2026-12-24', odyss:'2026-12-23',
   agents:'2026-12-22', keyapp:'2026-12-22', bars:'2026-12-22', cv:'2026-12-22'
 };
 for(const [lang,L] of Object.entries(T)){
-  const renderers={home:homePage,koz:()=>kozPage(L,{layout,link}),demos:()=>gallery(L,{layout,link,arrow:ARROW,vimg,ver,mail}),research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
+  const renderers={home:homePage,videos:()=>videos(L,{layout,link}),koz:()=>kozPage(L,{layout,link,ver}),demos:()=>gallery(L,{layout,link,arrow:ARROW,vimg,ver,mail}),research:papers,teams:()=>teamPage(L,{layout,link,mail}),lab,studio,journey,city,projects:archive,agents:service,rescue:service,cv:resume,odyss:()=>odyssPage(lang),sancak:()=>gamePage(lang)};
   for (const key of studies) renderers[key]=()=>study(L,key,{link,layout,mail,ver});
   for(const [key,render] of Object.entries(renderers)){
     const path=(key==='home'?homes:routes[key])[lang];
@@ -652,7 +655,8 @@ function readingList({htmlLang:lang,t}) {
     projects: t('Project archive, including experiments and contributions','Deneyler ve katkılar dahil proje arşivi'),
     sancak: t('Sancak — browser game and save reliability','Sancak — tarayıcı oyunu ve kayıt güvenilirliği'),
     charlie:t('Charlie7 — statistical language modelling','Charlie7 — istatistiksel dil modelleme'),
-    koz:t('KÖZ — free browser MMORPG in open beta and first playtest','KÖZ — ücretsiz tarayıcı MMORPG’si, açık beta ve ilk oynanış'),
+    videos:t('Videos — learning to code with AI and playing KÖZ','Videolar — yapay zekâ çağında yazılım ve KÖZ'),
+    koz:t('KÖZ — open beta, two playtests and a visual journal','KÖZ — açık beta, iki bölüm ve görsel günlük'),
     keyapp:t('The Key — Android planner rebuild','The Key — Android planlayıcıyı yenilemek'),
     bars:t('DollarBars — market replay and simulated trading','DollarBars — seans tekrarı ve sanal işlemler'),
     city: t('Kentin Hikayeleri — leading an offline Android project','Kentin Hikayeleri — çevrimdışı Android uygulamasında ekip liderliği'),
